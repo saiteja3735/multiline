@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Aadhaar Services</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f0f2f5;
+    }
+    header {
+      background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2em;
+    }
+    .back-button {
+      display: block;
+      margin: 20px auto;
+      width: fit-content;
+      padding: 10px 20px;
+      background: #2c5364;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      text-align: center;
+    }
+    .back-button:hover {
+      background: #1b2e3c;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 30px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 25px;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+    .card .icon {
+      font-size: 40px;
+      color: #2c5364;
+      margin-bottom: 10px;
+    }
+    .card h3 {
+      margin-bottom: 10px;
+      color: #2c5364;
+    }
+    .card p {
+      font-size: 14px;
+      color: #555;
+    }
+    .card a {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #2c5364;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+    .card a:hover {
+      background: #1b2e3c;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Aadhaar Services</h1>
+    <p>Explore all UIDAI services below</p>
+  </header>
+
+  <a href="onlineservicesdashboard.html" class="back-button"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+
+  <div class="container">
+    <div class="card">
+      <div class="icon"><i class="fas fa-sync-alt"></i></div>
+      <h3>Update Aadhaar</h3>
+      <p>Change your address, mobile number, or other details online.</p>
+      <a href="https://uidai.gov.in/my-aadhaar/update-aadhaar.html" target="_blank">Visit Site</a>
+    </div>
+    <div class="card">
+      <div class="icon"><i class="fas fa-download"></i></div>
+      <h3>Download e-Aadhaar</h3>
+      <p>Get a digital copy of your Aadhaar card instantly.</p>
+      <a href="https://myaadhaar.uidai.gov.in/genricDownloadAadhaar/en" target="_blank">Visit Site</a>
+    </div>
+
+    <div class="card">
+      <div class="icon"><i class="fas fa-chart-line"></i></div>
+      <h3>Check Aadhaar Update Status</h3>
+      <p>Track your Aadhaar application or update request.</p>
+      <a href="https://myaadhaar.uidai.gov.in/CheckAadhaarStatus/en" target="_blank">Visit Site</a>
+    </div>
+    <div class="card">
+      <div class="icon"><i class="fas fa-id-card"></i></div>
+      <h3>Order Aadhaar PVC Card</h3>
+      <p>Request a durable, wallet-sized Aadhaar card with secure QR code and hologram.</p>
+      <a href="https://myaadhaar.uidai.gov.in/genricPVC/en" target="_blank">Order Now</a>
+    </div>
+    <div class="card">
+      <div class="icon"><i class="fas fa-truck"></i></div>
+      <h3>Check PVC Card Order Status</h3>
+      <p>Track the delivery status of your Aadhaar PVC card using SRN and Aadhaar number.</p>
+      <a href="https://myaadhaar.uidai.gov.in/checkStatus/en" target="_blank">Track Status</a>
+    </div>
+    <div class="card">
+      <div class="icon"><i class="fas fa-headset"></i></div>
+      <h3>Support & Helpdesk</h3>
+      <p>Contact UIDAI for queries, complaints, or assistance.</p>
+      <a href="https://uidai.gov.in/contact-support.html" target="_blank">Visit Site</a>
+    </div>
+  </div>
+</body>
+</html>

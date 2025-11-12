@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#6a11cb">
+  <title>Doctor Consultancy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --primary-gradient: linear-gradient(135deg, #6a11cb, #2575fc);
+      --primary-color: #2563eb;
+      --primary-dark: #1d4ed8;
+      --text-color: #1f2937;
+      --text-light: #6b7280;
+      --light-gray: #f9fafb;
+      --white: #ffffff;
+      --border: #e5e7eb;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow: 0 4px 6px rgba(0,0,0,0.05);
+      --shadow-md: 0 10px 15px rgba(0,0,0,0.1);
+      --shadow-lg: 0 20px 25px rgba(0,0,0,0.15);
+      --border-radius: 12px;
+      --border-radius-lg: 16px;
+      --transition: all 0.3s ease;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--light-gray);
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+    }
+    
+    /* Improved Sidebar */
+    .sidebar {
+      width: 100%;
+      background: var(--primary-gradient);
+      color: var(--white);
+      padding: 1rem;
+      position: relative;
+      z-index: 100;
+    }
+    
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    
+    .sidebar h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .menu-toggle {
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0.25rem;
+      border-radius: 4px;
+      transition: var(--transition);
+    }
+    
+    .menu-toggle:hover {
+      background: rgba(255,255,255,0.1);
+    }
+    
+    .nav-container {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    
+    .nav-container.active {
+      max-height: 500px;
+    }
+    
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.8rem 1rem;
+      margin: 0.5rem 0;
+      border-radius: var(--border-radius);
+      color: var(--white);
+      text-decoration: none;
+      transition: var(--transition);
+      background: rgba(255,255,255,.08);
+    }
+    
+    .nav-btn:hover, .nav-btn:focus {
+      background: rgba(255,255,255,.15);
+      transform: translateX(4px);
+    }
+    
+    .nav-btn i {
+      width: 20px;
+      text-align: center;
+    }
+    
+    /* Main Content */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .header {
+      background: var(--white);
+      padding: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    
+    .header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+      min-width: max-content;
+    }
+    
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--primary-color);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    
+    .content {
+      padding: 1.25rem;
+      flex: 1;
+    }
+    
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.25rem;
+      color: var(--text-color);
+    }
+    
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+    
+    .search-container {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+    }
+    
+    .search-container i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-light);
+      z-index: 2;
+    }
+    
+    .filters input, 
+    .filters select {
+      padding: 0.75rem 0.75rem 0.75rem 40px;
+      border: 1px solid var(--border);
+      border-radius: var(--border-radius);
+      width: 100%;
+      font-family: inherit;
+      background: var(--white);
+      transition: var(--transition);
+      font-size: 0.95rem;
+      box-shadow: var(--shadow-sm);
+    }
+    
+    .filters input:focus, 
+    .filters select:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    
+    .filters select {
+      padding-left: 0.75rem;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236b7280'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'%3E%3C/path%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px center;
+      background-size: 16px;
+    }
+    
+    /* Doctor Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    
+    .doc-card {
+      background: var(--white);
+      border-radius: var(--border-radius-lg);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    
+    .doc-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .slider {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #f3f4f6, #e5e7eb);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .slide.active {
+      opacity: 1;
+    }
+    
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .slider-placeholder {
+      color: #9ca3af;
+      font-size: 3rem;
+    }
+    
+    .doc-body {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    
+    .doc-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+      color: var(--text-color);
+    }
+    
+    .pill {
+      display: inline-block;
+      background: #eef2ff;
+      color: #3730a3;
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8rem;
+      margin-bottom: 0.75rem;
+      font-weight: 500;
+      align-self: flex-start;
+    }
+    
+    .addr {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      margin-bottom: 0.5rem;
+      line-height: 1.4;
+    }
+    
+    .fee {
+      font-weight: 600;
+      color: var(--primary-color);
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+    }
+    
+    .btn {
+      padding: 0.75rem;
+      border-radius: var(--border-radius);
+      border: none;
+      background: var(--primary-color);
+      color: var(--white);
+      cursor: pointer;
+      font-weight: 600;
+      width: 100%;
+      font-family: inherit;
+      transition: var(--transition);
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    
+    .btn:hover, .btn:focus {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #111827;
+      color: var(--white);
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--border-radius);
+      opacity: 0;
+      transform: translateY(40px);
+      transition: 0.3s;
+      z-index: 1000;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      max-width: 90%;
+    }
+    
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .toast.error {
+      background: #dc2626;
+    }
+    
+    .toast.success {
+      background: #059669;
+    }
+    
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 1rem;
+      animation: fadeIn 0.3s ease;
+    }
+    
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    .modal {
+      background: var(--white);
+      border-radius: var(--border-radius-lg);
+      max-width: 500px;
+      width: 100%;
+      overflow: hidden;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      animation: slideUp 0.3s ease;
+    }
+    
+    @keyframes slideUp {
+      from { 
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to { 
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .modal-header {
+      padding: 1.25rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      background: var(--white);
+      z-index: 10;
+    }
+    
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--text-color);
+    }
+    
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--text-light);
+      padding: 0.25rem;
+      border-radius: 4px;
+      transition: var(--transition);
+    }
+    
+    .modal-close:hover, .modal-close:focus {
+      background: #f3f4f6;
+      color: #374151;
+    }
+    
+    .modal-body {
+      padding: 1.5rem;
+      display: grid;
+      gap: 1rem;
+    }
+    
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .form-group label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-color);
+    }
+    
+    input, select, textarea {
+      padding: 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--border-radius);
+      width: 100%;
+      font-family: inherit;
+      background: var(--white);
+      transition: var(--transition);
+      font-size: 0.95rem;
+    }
+    
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    }
+    
+    textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+    
+    .radio-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    
+    .radio-option input[type="radio"] {
+      width: auto;
+    }
+    
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      padding: 0 1.5rem 1.5rem;
+      flex-wrap: wrap;
+    }
+    
+    .btn-cancel {
+      background: #f3f4f6;
+      color: #374151;
+    }
+    
+    .btn-cancel:hover, .btn-cancel:focus {
+      background: #e5e7eb;
+    }
+    
+    /* Loading state */
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    /* Empty state */
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--text-light);
+    }
+    
+    .empty-state i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      opacity: 0.5;
+    }
+    
+    .empty-state p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+    
+    /* Responsive Design */
+    /* Small devices (landscape phones, 576px and up) */
+    @media (min-width: 576px) {
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      
+      .filters {
+        flex-direction: row;
+      }
+      
+      .filters select {
+        min-width: 180px;
+      }
+    }
+    
+    /* Medium devices (tablets, 768px and up) */
+    @media (min-width: 768px) {
+      body {
+        flex-direction: row;
+      }
+      
+      .sidebar {
+        width: 280px;
+        min-height: 100vh;
+        position: sticky;
+        top: 0;
+      }
+      
+      .menu-toggle {
+        display: none;
+      }
+      
+      .nav-container {
+        max-height: none;
+        overflow: visible;
+      }
+      
+      .content {
+        padding: 1.5rem;
+      }
+      
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    /* Large devices (desktops, 992px and up) */
+    @media (min-width: 992px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    /* Extra large devices (large desktops, 1200px and up) */
+    @media (min-width: 1200px) {
+      .grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    
+    /* Very small screens (less than 400px) */
+    @media (max-width: 400px) {
+      .sidebar {
+        padding: 0.75rem;
+      }
+      
+      .nav-btn {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.9rem;
+      }
+      
+      .content {
+        padding: 1rem;
+      }
+      
+      .modal-body {
+        padding: 1rem;
+      }
+      
+      .modal-actions {
+        padding: 0 1rem 1rem;
+        flex-direction: column;
+      }
+      
+      .modal-actions button {
+        width: 100%;
+      }
+    }
+    
+    /* Mobile optimizations */
+    @media (max-width: 767px) {
+      .header {
+        padding: 0.75rem;
+      }
+      
+      .slider {
+        height: 160px;
+      }
+      
+      .doc-body {
+        padding: 1.25rem;
+      }
+    }
+    
+    /* Improve focus states for accessibility */
+    button:focus,
+    input:focus,
+    select:focus,
+    textarea:focus,
+    a:focus {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
+    }
+    
+    /* Reduce motion for users who prefer it */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2><i class="fa-solid fa-stethoscope"></i> Medical</h2>
+      <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+    </div>
+    <nav class="nav-container">
+      <a href="medicaldashboard.html" class="nav-btn"><i class="fa-solid fa-home"></i> Dashboard</a>
+      <a href="op-booking.html" class="nav-btn"><i class="fa-solid fa-hospital-user"></i> OP Booking</a>
+      <a href="consultancy.html" class="nav-btn"><i class="fa-solid fa-user-doctor"></i> Consultancy</a>
+      <a href="orders.html" class="nav-btn"><i class="fa-solid fa-list"></i> Orders</a>
+      <a href="../index.html" id="logoutBtn" class="nav-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <header class="header">
+      <h1 id="welcome">Online Doctor Consultancy</h1>
+      <div class="user-avatar" id="avatarInitial">U</div>
+    </header>
+    
+    <section class="content">
+      <h2 class="section-title">Available Doctors</h2>
+      
+      <div class="filters">
+        <div class="search-container">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="searchInput" type="text" placeholder="Search doctor or hospital...">
+        </div>
+        <select id="specSelect">
+          <option value="">All Specializations</option>
+        </select>
+      </div>
+      
+      <div id="docGrid" class="grid">
+        <div class="empty-state">
+          <i class="fa-solid fa-spinner fa-spin"></i>
+          <p>Loading doctors...</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast">
+    <i class="fa-solid fa-circle-check"></i>
+    <span id="toastMsg"></span>
+  </div>
+
+  <!-- Booking Modal -->
+  <div id="bookingBackdrop" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalDocName">Book Appointment</h3>
+        <button id="closeModal" class="modal-close" aria-label="Close modal">✕</button>
+      </div>
+      
+      <div class="modal-body">
+        <div class="form-group">
+          <label for="patName">Patient Name</label>
+          <input id="patName" placeholder="Enter patient name">
+        </div>
+        
+        <div class="form-group">
+          <label for="patMobile">Patient Mobile</label>
+          <input id="patMobile" type="tel" placeholder="Enter mobile number">
+        </div>
+        
+        <div class="form-group">
+          <label for="patAge">Age</label>
+          <input type="number" id="patAge" placeholder="Enter age" min="1" max="120">
+        </div>
+        
+        <div class="form-group">
+          <label for="patProblem">Problem</label>
+          <textarea id="patProblem" rows="3" placeholder="Describe the problem"></textarea>
+        </div>
+        
+        <div class="form-group">
+          <label>Emergency</label>
+          <div class="radio-group">
+            <label class="radio-option">
+              <input type="radio" name="patEmergency" value="Yes"> Yes
+            </label>
+            <label class="radio-option">
+              <input type="radio" name="patEmergency" value="No" checked> No
+            </label>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="consultDateTime">Date & Time</label>
+          <input type="datetime-local" id="consultDateTime">
+        </div>
+        
+        <div class="form-group">
+          <label for="consultMode">Consultation Mode</label>
+          <select id="consultMode">
+            <option value="video">Video Call</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="modal-actions">
+        <button id="cancelBooking" class="btn btn-cancel">Cancel</button>
+        <button id="confirmBooking" class="btn">
+          <i class="fa-solid fa-calendar-check"></i> Book Appointment
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getFirestore, collection, getDocs, addDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+const firebaseConfig = {
+      apiKey: "AIzaSyCJ4T33_iDYz0RBCLP6AU10QTfOr6ycCts",
+      authDomain: "multiline-59141.firebaseapp.com",
+      projectId: "multiline-59141",
+      storageBucket: "multiline-59141.firebasestorage.app",
+      messagingSenderId: "355983086595",
+      appId: "1:355983086595:web:7248e240abd5f978a5aa36",
+      measurementId: "G-V46XB4P0CD"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Get user data from localStorage
+    const userMobile = localStorage.getItem("mobile") || "";
+    const userEmail = localStorage.getItem("email") || "";
+    const userName = localStorage.getItem("name") || "";
+
+    // Set user info in header
+    if (userName) {
+      document.getElementById("welcome").innerText = `Hello, ${userName}`;
+      document.getElementById("avatarInitial").innerText = userName.charAt(0).toUpperCase();
+    }
+
+    // Logout functionality
+    document.getElementById("logoutBtn").addEventListener("click", e => {
+      e.preventDefault();
+      localStorage.clear();
+      window.location.href = "../index.html";
+    });
+
+    // Mobile menu toggle
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navContainer = document.querySelector('.nav-container');
+    
+    menuToggle.addEventListener('click', () => {
+      navContainer.classList.toggle('active');
+    });
+
+    // Close menu when clicking outside on mobile
+    document.addEventListener('click', (e) => {
+      if (window.innerWidth < 768 && 
+          !e.target.closest('.sidebar') && 
+          !e.target.closest('.menu-toggle') &&
+          navContainer.classList.contains('active')) {
+        navContainer.classList.remove('active');
+      }
+    });
+
+    const docGrid = document.getElementById("docGrid");
+    const specSelect = document.getElementById("specSelect");
+    const searchInput = document.getElementById("searchInput");
+    let allDoctors = [];
+    let bookingDoctorId = null;
+
+    // Toast notification function
+    function showToast(msg, type = '') {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toastMsg");
+      
+      toastMsg.innerText = msg;
+      toast.className = 'toast';
+      
+      if (type) {
+        toast.classList.add(type);
+      }
+      
+      // Set appropriate icon
+      const icon = toast.querySelector('i');
+      if (type === 'error') {
+        icon.className = 'fa-solid fa-circle-exclamation';
+      } else if (type === 'success') {
+        icon.className = 'fa-solid fa-circle-check';
+      } else {
+        icon.className = 'fa-solid fa-circle-info';
+      }
+      
+      toast.classList.add("show");
+      
+      setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3000);
+    }
+
+    // Load doctors from Firebase
+    async function loadDoctors() {
+      try {
+        const snap = await getDocs(collection(db, "onlineConsultations"));
+        allDoctors = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        
+        if (allDoctors.length === 0) {
+          docGrid.innerHTML = `
+            <div class="empty-state">
+              <i class="fa-solid fa-user-md"></i>
+              <p>No doctors available at the moment</p>
+            </div>
+          `;
+          return;
+        }
+        
+        renderSpecFilter();
+        renderDoctors(allDoctors);
+      } catch (error) {
+        console.error("Error loading doctors:", error);
+        showToast("Failed to load doctors", "error");
+        docGrid.innerHTML = `
+          <div class="empty-state">
+            <i class="fa-solid fa-exclamation-triangle"></i>
+            <p>Failed to load doctors. Please try again.</p>
+          </div>
+        `;
+      }
+    }
+
+    // Render specialization filter dropdown
+    function renderSpecFilter() {
+      const specs = [...new Set(allDoctors.map(d => (d.specialisation || "").trim()).filter(Boolean))].sort();
+      specSelect.innerHTML = '<option value="">All Specializations</option>' + 
+        specs.map(s => `<option value="${s}">${s}</option>`).join('');
+    }
+
+    // Filter doctors based on search and specialization
+    function filterDoctors() {
+      const term = searchInput.value.toLowerCase();
+      const spec = specSelect.value;
+      
+      const filtered = allDoctors.filter(d => {
+        const matchSpec = !spec || d.specialisation === spec;
+        const hay = (`${d.doctorName || ''} ${d.hospitalName || ''} ${d.specialisation || ''}`).toLowerCase();
+        return matchSpec && hay.includes(term);
+      });
+      
+      renderDoctors(filtered);
+    }
+
+    // Add event listeners for filtering
+    searchInput.addEventListener("input", filterDoctors);
+    specSelect.addEventListener("change", filterDoctors);
+
+    // Render doctors in the grid
+    function renderDoctors(list) {
+      if (!list.length) {
+        docGrid.innerHTML = `
+          <div class="empty-state">
+            <i class="fa-solid fa-search"></i>
+            <p>No doctors match your search criteria</p>
+          </div>
+        `;
+        return;
+      }
+      
+      docGrid.innerHTML = list.map(d => {
+        const imgs = [d.doctorImgUrl || "", d.hospitalImgUrl || ""].filter(Boolean);
+        const hasImages = imgs.length > 0;
+        
+        return `
+          <article class="doc-card" data-id="${d.id}">
+            <div class="slider">
+              ${hasImages ? 
+                imgs.map((src, i) => `
+                  <div class="slide ${i === 0 ? 'active' : ''}">
+                    <img src="${src}" alt="${d.doctorName}" onerror="this.style.display='none'">
+                  </div>
+                `).join("") : 
+                `<div class="slide active"><div class="slider-placeholder"><i class="fa-solid fa-user-md"></i></div></div>`
+              }
+            </div>
+            <div class="doc-body">
+              <div class="doc-name">Dr. ${d.doctorName}</div>
+              <span class="pill">${d.specialisation || "General"}</span>
+              <div class="addr">${d.hospitalName || "Clinic"}${d.pincode ? `, Pincode: ${d.pincode}` : ""}</div>
+              <div class="fee">Fee: ₹${d.fee || "0"}</div>
+              <button class="btn" data-action="book">
+                <i class="fa-solid fa-calendar-plus"></i> Book Now
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+      
+      initCards();
+    }
+
+    // Initialize card interactions
+    function initCards() {
+      docGrid.querySelectorAll(".doc-card").forEach(card => {
+        const slides = card.querySelectorAll(".slide");
+        if (slides.length > 1) {
+          let idx = 0;
+          setInterval(() => {
+            slides[idx].classList.remove("active");
+            idx = (idx + 1) % slides.length;
+            slides[idx].classList.add("active");
+          }, 3000);
+        }
+        
+        card.querySelector("[data-action='book']").addEventListener("click", () => openBooking(card.dataset.id));
+      });
+    }
+
+    // Modal functionality
+    const backdrop = document.getElementById("bookingBackdrop");
+    const closeModal = document.getElementById("closeModal");
+    const cancelBooking = document.getElementById("cancelBooking");
+    
+    closeModal.onclick = () => backdrop.style.display = "none";
+    cancelBooking.onclick = () => backdrop.style.display = "none";
+    
+    // Close modal when clicking outside
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) {
+        backdrop.style.display = "none";
+      }
+    });
+    
+    // Close modal with Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && backdrop.style.display === 'flex') {
+        backdrop.style.display = 'none';
+      }
+    });
+
+    // Open booking modal
+    function openBooking(id) {
+      bookingDoctorId = id;
+      const doctor = allDoctors.find(x => x.id === id);
+      
+      if (!doctor) {
+        showToast("Doctor not found", "error");
+        return;
+      }
+      
+      document.getElementById("modalDocName").innerText = `Book Dr. ${doctor.doctorName}`;
+      
+      // Pre-fill patient details if available
+      if (userName) {
+        document.getElementById("patName").value = userName;
+      }
+      if (userMobile) {
+        document.getElementById("patMobile").value = userMobile;
+      }
+      
+      // Set minimum datetime to current time
+      const now = new Date();
+      const localDateTime = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+      document.getElementById("consultDateTime").min = localDateTime;
+      
+      backdrop.style.display = "flex";
+    }
+
+    // Confirm booking
+    document.getElementById("confirmBooking").addEventListener("click", async function() {
+      const button = this;
+      const originalText = button.innerHTML;
+      
+      // Show loading state
+      button.innerHTML = '<div class="loading"></div> Booking...';
+      button.disabled = true;
+      
+      try {
+        const dateTime = document.getElementById("consultDateTime").value;
+        const patName = document.getElementById("patName").value.trim();
+        const patMobile = document.getElementById("patMobile").value.trim();
+        const patAge = document.getElementById("patAge").value.trim();
+        const patProblem = document.getElementById("patProblem").value.trim();
+        const patEmergency = document.querySelector("input[name='patEmergency']:checked").value;
+        const mode = document.getElementById("consultMode").value;
+        
+        // Validation
+        if (!patName || !patMobile || !dateTime) {
+          showToast("Please fill all required fields", "error");
+          button.innerHTML = originalText;
+          button.disabled = false;
+          return;
+        }
+        
+        const doctor = allDoctors.find(x => x.id === bookingDoctorId);
+        if (!doctor) {
+          showToast("Doctor not found", "error");
+          button.innerHTML = originalText;
+          button.disabled = false;
+          return;
+        }
+        
+        // Create booking record
+        await addDoc(collection(db, "orders"), {
+          type: "consultancy",
+          name: patName,
+          mobile: patMobile,
+          age: patAge,
+          problem: patProblem,
+          emergency: patEmergency,
+          doctorId: doctor.id,
+          doctorName: doctor.doctorName,
+          specialisation: doctor.specialisation || "",
+          hospitalName: doctor.hospitalName || "",
+          pincode: doctor.pincode || "",
+          fee: doctor.fee || 0,
+          mode: mode,
+          scheduledAt: new Date(dateTime).toISOString(),
+          status: "pending",
+          createdAt: new Date().toISOString(),
+          userMobile: userMobile,
+          userEmail: userEmail,
+          userName: userName
+        });
+        
+        // Reset form and close modal
+        document.getElementById("patProblem").value = "";
+        document.getElementById("patAge").value = "";
+        backdrop.style.display = "none";
+        
+        showToast("Appointment booked successfully!", "success");
+      } catch (error) {
+        console.error("Booking error:", error);
+        showToast("Failed to book appointment", "error");
+      } finally {
+        button.innerHTML = originalText;
+        button.disabled = false;
+      }
+    });
+
+    // Initialize the page
+    loadDoctors();
+  </script>
+</body>
+</html>

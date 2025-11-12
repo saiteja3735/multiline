@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Busify — Bus Operators</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  
+  <style>
+    :root {
+      --brand-1: #0757e1;
+      --brand-2: #7799ba;
+      --surface: #ffffff;
+      --surface-secondary: #f8faff;
+      --text: #111827;
+      --text-light: #6b7280;
+      --success: #10b981;
+      --error: #ef4444;
+      --radius: 16px;
+      --radius-sm: 8px;
+      --shadow: 0 4px 12px rgba(0,0,0,.08);
+      --transition: 0.3s ease;
+    }
+    [data-theme="dark"] {
+      --surface: #1e1e2f;
+      --surface-secondary: #2c2c3e;
+      --text: #f9fafb;
+      --text-light: #9ca3af;
+      --shadow: 0 4px 12px rgba(0,0,0,.5);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg,#f6f8ff,#eef2ff);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      overflow-x: hidden;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background: linear-gradient(160deg,var(--brand-2),var(--brand-1));
+      color: #fff;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      padding: 24px 20px;
+      overflow-y: auto;
+      transform: translateX(-100%);
+      transition: transform var(--transition);
+      z-index: 1000;
+      box-shadow: 2px 0 12px rgba(0,0,0,0.1);
+    }
+    .sidebar.active { transform: translateX(0); }
+    .sidebar-close { 
+      display: none; 
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    /* Enhanced Brand Section */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 36px;
+      padding: 12px;
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.1);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: var(--transition);
+    }
+    .brand:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+    .brand-logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: linear-gradient(135deg, #ffffff, #e0e7ff);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    .brand-logo img {
+      width: 80%;
+      height: 80%;
+      object-fit: contain;
+    }
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.2;
+    }
+    .brand-tagline {
+      font-size: 0.7rem;
+      opacity: 0.8;
+      margin-top: 2px;
+      font-weight: 500;
+    }
+
+    .nav { display: flex; flex-direction: column; gap: 8px; }
+    .nav a {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 14px; border-radius: var(--radius-sm);
+      text-decoration: none; color: rgba(255,255,255,0.95);
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .nav a:hover { background: rgba(255,255,255,0.15); }
+    .nav a.active { background: rgba(255,255,255,0.25); color: #fff; }
+    .nav-divider { height: 1px; background: rgba(255,255,255,0.2); margin: 12px 0; }
+
+    /* Main */
+    .main {
+      flex: 1;
+      margin-left: 0;
+      display: flex;
+      flex-direction: column;
+      transition: margin-left var(--transition);
+      width: 100%;
+    }
+    .header {
+      background: var(--surface);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 0;
+      z-index: 900;
+    }
+    .welcome { font-weight: 700; font-size: 1.1rem; flex: 1 1 100%; }
+    @media (min-width:768px){ .welcome{flex:initial;} }
+
+    .userbox { display: flex; align-items: center; gap: 16px; }
+    .userbox-text { font-size: 0.85rem; color: var(--success); background: rgba(16,185,129,0.1); padding: 4px 10px; border-radius: 20px; }
+    .avatar { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg,#60a5fa,#2563eb); color: #fff; font-weight: 700; }
+
+    /* Content */
+    .content { padding: 24px; }
+
+    /* Bus booking specific styles */
+    h1 {
+      text-align: center;
+      margin: 30px 0 12px;
+      font-size: 2.2rem;
+      font-weight: 800;
+      background: linear-gradient(135deg,var(--brand-1),var(--brand-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    p.subtitle {
+      text-align: center;
+      color: var(--text-light);
+      margin-bottom: 40px;
+      font-size: 1.1rem;
+      max-width: 650px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+    }
+
+    .operators {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      width: 100%;
+      max-width: 1200px;
+      padding: 10px;
+      margin: 0 auto;
+    }
+    .op-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .op-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+    }
+    .logo-container {
+      background: #f0fdfa;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 140px;
+      width: 100%;
+      margin-bottom: 20px;
+      transition: var(--transition);
+    }
+    .op-card:hover .logo-container {
+      background: #e0f7fa;
+      transform: scale(1.05);
+    }
+    .op-card img {
+      max-height: 80px;
+      max-width: 180px;
+      object-fit: contain;
+    }
+    .meta {
+      font-weight: 700;
+      font-size: 1.3rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .muted {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-light);
+      margin: 60px 0 20px;
+      font-size: 14px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(0,0,0,0.1);
+    }
+
+    /* Toast */
+    .toast { position: fixed; bottom: 24px; right: 24px; background: var(--surface); padding: 14px 20px; border-radius: var(--radius); box-shadow: var(--shadow); display: flex; gap: 10px; align-items: center; transform: translateY(100px); opacity: 0; transition: var(--transition); z-index: 2000; font-size: 0.95rem; max-width: 320px; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast.success { border-left: 4px solid var(--success); }
+    .toast.error { border-left: 4px solid var(--error); }
+
+    /* Mobile Toggle */
+    .menu-toggle { display: flex; align-items: center; justify-content: center; position: fixed; top: 16px; left: 16px; background: linear-gradient(135deg,var(--brand-2),var(--brand-1)); border: none; border-radius: 50%; width: 44px; height: 44px; color: #fff; z-index: 1100; cursor: pointer; box-shadow: var(--shadow);}
+    .overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 900; }
+    .overlay.active { display: block; }
+
+    .btn { display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px; border-radius: var(--radius-sm); background: var(--surface-secondary); border: 1px solid #e5e9ff; cursor: pointer; transition: var(--transition); font-size: 0.9rem; font-weight: 500; }
+    .btn:hover { background: #e6edff; }
+    .btn.primary { background: linear-gradient(135deg,var(--brand-2),var(--brand-1)); color: #fff; border: none; }
+
+    @media (min-width: 768px) {
+      .sidebar { transform: translateX(0); }
+      .main { margin-left: 240px; }
+      .menu-toggle { display: none; }
+      .sidebar-close { display: none; }
+    }
+
+    @media (max-width: 767px) {
+      .sidebar-close { display: block; }
+      .operators { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      .header { padding: 12px 16px; }
+      .content { padding: 16px; }
+      h1 { font-size: 1.8rem; }
+      .userbox { gap: 10px; }
+      .userbox-text { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Mobile Menu Toggle -->
+  <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+  <div class="overlay" id="overlay"></div>
+
+  <div class="app-container">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button>
+      <div class="brand">
+        <div class="brand-logo"><img src="https://res.cloudinary.com/dai1kdjom/image/upload/v1756625852/image_eurmpc.png" alt="MultiLine Logo"></div>
+        <div class="brand-text">
+          <h1>MultiLine</h1>
+          <div class="brand-tagline">All Services, One Platform</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="../medical/medicaldashboard.html"><i class="fas fa-heartbeat"></i><span>Medical</span></a>
+        <a href="../food/fooddashboard.html"><i class="fas fa-utensils"></i><span>Food</span></a>
+        <a href="../clothing/clothingdashboard.html"><i class="fas fa-tshirt"></i><span>Clothing</span></a>
+        <a href="../onlinesevices/onlineservicesdashboard.html"><i class="fas fa-globe"></i><span>Online Services</span></a>
+        <a class="active" href="ticketbookingdashboard.html"><i class="fas fa-ticket-alt"></i><span>Ticket Booking</span></a>
+        <a href="#"><i class="fas fa-praying-hands"></i><span>Temple Services</span></a>
+        <a href="#"><i class="fas fa-hard-hat"></i><span>Worker Rental</span></a>
+        <a href="#"><i class="fas fa-laptop"></i><span>Electronics</span></a>
+        <a href="../profile.html"><i class="fas fa-user"></i><span>Profile</span></a>
+        <div class="nav-divider"></div>
+        <a id="logoutBtn" href="#"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+      </nav>
+    </aside>
+
+    <!-- Main -->
+    <main class="main" id="main">
+      <header class="header">
+        <div class="welcome" id="welcome">Welcome, <span>User</span> 👋</div>
+        <div class="userbox">
+          <span class="userbox-text">No hidden charges</span>
+          <div class="avatar" id="avatarInitial">U</div>
+          <button id="themeToggle" class="btn">🌙</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <h1>MultiLine — Trusted Bus Operators</h1>
+        <p class="subtitle">Choose your preferred travel service and book tickets directly from their official websites.</p>
+        
+        <section class="operators">
+          <a class="op-card" href="https://www.saibalajitravels.in/" target="_blank" rel="noopener noreferrer">
+            <div class="logo-container">
+              <img src="https://res.cloudinary.com/dhaams4mk/image/upload/v1760029619/qg2fyutwjnp8ji2qbnc8.png" alt="Saibalaji Travels Logo" onerror="this.style.display='none'">
+            </div>
+            <div class="meta">Saibalaji Travels</div>
+            <div class="muted">South India Express Services</div>
+          </a>
+
+          <a class="op-card" href="https://www.vkaveribus.com/index.html" target="_blank" rel="noopener noreferrer">
+            <div class="logo-container">
+              <img src="https://res.cloudinary.com/dhaams4mk/image/upload/v1760029736/djhu6tiuht2dz0ql5ey7.png" alt="VKA VeriBus Logo" onerror="this.style.display='none'">
+            </div>
+            <div class="meta">VkaveriBus</div>
+            <div class="muted">Regional and Long-haul</div>
+          </a>
+
+          <a class="op-card" href="https://www.flixbus.in/" target="_blank" rel="noopener noreferrer">
+            <div class="logo-container">
+              <img src="https://cdn-cf.cms.flixbus.com/drupal-assets/ogimage/flixbus.png" alt="FlixBus Logo" onerror="this.style.display='none'">
+            </div>
+            <div class="meta">FlixBus</div>
+            <div class="muted">Intercity Coach Operator</div>
+          </a>
+
+          <a class="op-card" href="https://www.orangetravels.in/#/" target="_blank" rel="noopener noreferrer">
+            <div class="logo-container">
+              <img src="https://res.cloudinary.com/dhaams4mk/image/upload/v1760030077/lzykdciebs9dcjwbiecv.png" alt="Orange Travels Logo" onerror="this.style.display='none'">
+            </div>
+            <div class="meta">Orange Travels</div>
+            <div class="muted">Pan-India Routes</div>
+          </a>
+        </section>
+
+        <footer>
+          © 2025 Busify | Links redirect to official operator websites.
+        </footer>
+      </section>
+    </main>
+  </div>
+  
+  <!-- Toast -->
+  <div id="toast" class="toast"><i class="fas fa-check-circle"></i><span id="toastMessage"></span></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCJ4T33_iDYz0RBCLP6AU10QTfOr6ycCts",
+      authDomain: "multiline-59141.firebaseapp.com",
+      projectId: "multiline-59141",
+      storageBucket: "multiline-59141.firebasestorage.app",
+      messagingSenderId: "355983086595",
+      appId: "1:355983086595:web:7248e240abd5f978a5aa36",
+      measurementId: "G-V46XB4P0CD"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Sidebar toggle
+    const sidebar = document.getElementById("sidebar"),
+          menuToggle = document.getElementById("menuToggle"),
+          sidebarClose = document.getElementById("sidebarClose"),
+          overlay = document.getElementById("overlay");
+    
+    function toggleSidebar() {
+      sidebar.classList.toggle("active");
+      overlay.classList.toggle("active");
+      document.body.style.overflow = sidebar.classList.contains("active") ? "hidden" : "";
+    }
+    
+    menuToggle.addEventListener("click", toggleSidebar);
+    sidebarClose.addEventListener("click", toggleSidebar);
+    overlay.addEventListener("click", toggleSidebar);
+
+    // Toast
+    function showToast(msg) {
+      const toast = document.getElementById("toast"),
+            toastMsg = document.getElementById("toastMessage");
+      toastMsg.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+
+    // Dark mode toggle
+    const themeToggle = document.getElementById("themeToggle");
+    if (localStorage.getItem("theme") === "dark") {
+      document.documentElement.setAttribute("data-theme", "dark");
+      themeToggle.textContent = "☀️";
+    }
+    
+    themeToggle.addEventListener("click", () => {
+      const current = document.documentElement.getAttribute("data-theme");
+      if (current === "dark") {
+        document.documentElement.removeAttribute("data-theme");
+        localStorage.setItem("theme", "light");
+        themeToggle.textContent = "🌙";
+      } else {
+        document.documentElement.setAttribute("data-theme", "dark");
+        localStorage.setItem("theme", "dark");
+        themeToggle.textContent = "☀️";
+      }
+    });
+
+    // Load user
+    const urlParams = new URLSearchParams(location.search);
+    let mobile = urlParams.get("mobile") || localStorage.getItem("mobile");
+    if (mobile) localStorage.setItem("mobile", mobile);
+
+    async function loadUser() {
+      if (!mobile) return;
+      try {
+        const snap = await getDoc(doc(db, "users", mobile));
+        if (snap.exists()) {
+          const u = snap.data();
+          const name = u.name || "User";
+          document.getElementById("welcome").innerHTML = `Welcome, <span>${name}</span> 👋`;
+          document.getElementById("avatarInitial").textContent = name.charAt(0).toUpperCase();
+        }
+      } catch (err) {
+        console.error("Error loading user:", err);
+      }
+    }
+
+    // Logout
+    document.getElementById("logoutBtn").addEventListener("click", e => {
+      e.preventDefault();
+      localStorage.removeItem("mobile");
+      localStorage.removeItem("theme");
+      showToast("Logged out successfully");
+      setTimeout(() => { window.location.href = "index.html"; }, 1200);
+    });
+
+    // Initialize
+    loadUser();
+  </script>
+</body>
+</html>

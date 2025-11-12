@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Medical Dashboard - MultiLine</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #dbeafe;
+      --primary-gradient: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      --secondary: #10b981;
+      --secondary-light: #d1fae5;
+      --accent: #3b82f6;
+      --warning: #f59e0b;
+      --warning-light: #fef3c7;
+      --danger: #ef4444;
+      --danger-light: #fee2e2;
+      --surface: #ffffff;
+      --surface-secondary: #f8fafc;
+      --surface-dark: #f1f5f9;
+      --text-dark: #111827;
+      --text-muted: #6b7280;
+      --text-light: #9ca3af;
+      --border: #e5e7eb;
+      --border-light: #f3f4f6;
+      --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      --card-shadow-hover: 0 10px 30px rgba(0, 0, 0, 0.1);
+      --radius: 16px;
+      --radius-sm: 8px;
+      --radius-lg: 20px;
+      --transition: all 0.3s ease;
+      --transition-slow: all 0.5s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #f0f4ff 0%, #f8fafc 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      display: flex;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .app-container { display: flex; width: 100%; min-height: 100vh; position: relative; }
+    .sidebar {
+      width: 280px; min-height: 100vh;
+      background: var(--primary-gradient); color: #fff;
+      padding: 24px 16px; flex-shrink: 0; transition: var(--transition);
+      box-shadow: var(--card-shadow); z-index: 1000; position: fixed; top: 0; left: 0; bottom: 0;
+      overflow-y: auto;
+    }
+    .sidebar-header { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; padding: 0 8px; }
+    .sidebar-icon {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.15);
+      display: grid; place-items: center; font-size: 1.2rem; transition: var(--transition);
+    }
+    .sidebar-header:hover .sidebar-icon { transform: rotate(10deg); background: rgba(255, 255, 255, 0.2); }
+    .sidebar-header h2 { font-size: 1.4rem; font-weight: 700; }
+    .nav-container { display: flex; flex-direction: column; gap: 8px; }
+    .nav-btn {
+      display: flex; align-items: center; gap: 12px;
+      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.08); border-radius: var(--radius-sm);
+      text-decoration: none; color: rgba(255, 255, 255, 0.9);
+      font-weight: 500; transition: var(--transition); position: relative; overflow: hidden;
+    }
+    .nav-btn:before {
+      content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transition: var(--transition-slow);
+    }
+    .nav-btn:hover:before { left: 100%; }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.15); transform: translateX(4px); }
+    .cart-badge { background: var(--secondary); color: white; border-radius: 50%; width: 20px; height: 20px;
+      display: grid; place-items: center; font-size: 0.7rem; font-weight: 600; margin-left: auto; }
+
+    .menu-toggle {
+      display: none; position: fixed; top: 20px; left: 20px; z-index: 2000;
+      background: var(--primary); color: white; border: none; border-radius: 50%;
+      width: 50px; height: 50px; font-size: 1.2rem; cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); transition: var(--transition);
+    }
+    .menu-toggle:hover { transform: scale(1.05); box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2); }
+
+    .main { flex: 1; display: flex; flex-direction: column; min-width: 0; margin-left: 280px; transition: var(--transition); }
+    .header {
+      background: var(--surface); padding: 18px 32px 18px 24px;
+      display: flex; justify-content:space-between; align-items: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(10px); background-color: rgba(255, 255, 255, 0.95);
+    }
+    .header h1 { font-size: 1.6rem; font-weight: 700; color: var(--text-dark); display: flex; align-items: center; gap: 10px; }
+    .user-info { display: flex; align-items: center; gap: 16px; }
+    .user-avatar {
+      width: 46px; height: 46px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff; display: grid; place-items: center;
+      font-weight: 600; font-size: 1.1rem; transition: var(--transition); cursor: pointer;
+    }
+    .user-avatar:hover { transform: scale(1.05); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2); }
+    .content { padding: 28px; flex: 1; }
+
+    .section-title {
+      font-size: 1.6rem; font-weight: 700; margin: 8px 0 24px;
+      position: relative; display: inline-block; color: var(--text-dark);
+    }
+    .section-title:after {
+      content: ""; position: absolute; left: 0; bottom: -8px;
+      width: 50px; height: 4px; border-radius: 4px; background: var(--primary-gradient);
+      transition: var(--transition);
+    }
+    .section-title:hover:after { width: 100%; }
+    .greeting { font-size: 1.1rem; color: var(--text-muted); margin-bottom: 32px; line-height: 1.8; }
+
+    .search-container { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+    .search-box { flex: 1; min-width: 250px; position: relative; }
+    .search-input {
+      width: 100%; padding: 14px 20px 14px 48px;
+      border: 1px solid var(--border); border-radius: var(--radius);
+      font-family: 'Inter', sans-serif; font-size: 1rem;
+      background: var(--surface); transition: var(--transition);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+    .search-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 4px 16px rgba(37, 99, 235, 0.1); }
+    .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+    .filter-btn {
+      display: flex; align-items: center; gap: 8px;
+      padding: 14px 20px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); font-family: 'Inter', sans-serif; font-weight: 500;
+      cursor: pointer; transition: var(--transition);
+    }
+    .filter-btn:hover { background: var(--primary-light); border-color: var(--primary); color: var(--primary); }
+
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-bottom: 40px; }
+    .service-card { 
+      background: var(--surface); border-radius: var(--radius); padding: 24px; box-shadow: var(--card-shadow);
+      transition: var(--transition); display: flex; flex-direction: column; align-items: flex-start; position: relative; overflow: hidden; 
+      animation: fadeIn 0.6s ease-out forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .service-card:nth-child(1) { animation-delay: 0.1s; }
+    .service-card:nth-child(2) { animation-delay: 0.2s; }
+    .service-card:nth-child(3) { animation-delay: 0.3s; }
+    .service-card:hover { transform: translateY(-5px); box-shadow: var(--card-shadow-hover); }
+    .service-icon { width: 54px; height: 54px; border-radius: 12px; background: rgba(37, 99, 235, 0.1);
+      color: var(--primary); display: grid; place-items: center; font-size: 1.4rem; margin-bottom: 16px; }
+    .service-card h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 8px; }
+    .service-btn { 
+      padding: 10px 18px; background: var(--primary); color: white; border: none; border-radius: var(--radius-sm);
+      font-weight: 500; cursor: pointer; transition: var(--transition); 
+      position: relative;
+      overflow: hidden;
+    }
+    .service-btn:after { content:''; position:absolute; top:50%; left:50%; width:5px; height:5px; background:rgba(255,255,255,0.5); opacity:0; border-radius:100%; transform:scale(1,1) translate(-50%); transform-origin:50% 50%; }
+    .service-btn:hover:after { animation:ripple 1s ease-out; }
+    .service-btn a { color: white; text-decoration: none; }
+
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+    .product-card { 
+      background: var(--surface); border-radius: var(--radius); overflow: hidden; box-shadow: var(--card-shadow);
+      transition: var(--transition); display: flex; flex-direction: column; position: relative;
+      animation: fadeIn 0.6s ease-out forwards;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    .product-card:hover { transform: translateY(-5px); box-shadow: var(--card-shadow-hover); }
+    .product-badge { position: absolute; top: 12px; right: 12px; background: var(--secondary); color: white;
+      padding: 4px 10px; border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: 600; z-index: 2; }
+    .product-image { width: 100%; height: 180px; object-fit: contain; background: #f9fafb; padding: 16px; transition: var(--transition); }
+    .product-card:hover .product-image { transform: scale(1.05); }
+    .product-info { padding: 20px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
+    .product-title { font-size: 1.1rem; font-weight: 600; margin: 0; }
+    .product-description { color: var(--text-muted); font-size: 0.9rem; line-height: 1.5; flex: 1; }
+    .product-price { font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
+    .product-original-price { text-decoration: line-through; color: var(--text-muted); font-size: 0.9rem; }
+    .product-discount { color: var(--secondary); font-size: 0.9rem; font-weight: 600; }
+    .product-actions { display: flex; gap: 12px; margin-top: 16px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px;
+      border-radius: var(--radius-sm); font-weight: 500; cursor: pointer; transition: var(--transition);
+      font-size: 0.95rem; border: 1px solid var(--border); background: var(--surface-secondary); }
+    .btn:hover { background: #e6edff; transform: translateY(-2px); }
+    .btn-primary { background: var(--primary); color: white; border: none; flex: 1; }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .toast { position: fixed; bottom: 24px; right: 24px; background: var(--surface); color: var(--text-dark);
+      padding: 16px 20px; border-radius: var(--radius); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      display: flex; align-items: center; gap: 12px; z-index: 1000; transform: translateY(100px); opacity: 0; transition: all 0.3s ease; }
+    .toast.show { transform: translateY(0); opacity: 1; }
+    .toast-success { border-left: 4px solid var(--secondary); }
+    .toast i { color: var(--secondary); font-size: 1.2rem; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px);} to { opacity: 1; transform: translateY(0);} }
+    @keyframes ripple { 0%{transform:scale(0,0);opacity:.5} 20%{transform:scale(25,25);opacity:.3} 100%{opacity:0;transform:scale(40,40)} }
+
+    .loading-spinner { display:inline-block; width:20px; height:20px; border:3px solid rgba(0,0,0,.1); border-radius:50%; border-top-color:#2563eb; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .filter-panel { background: var(--surface); border-radius: var(--radius); padding: 20px; margin-bottom: 24px; box-shadow: var(--card-shadow);
+      display: none; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; animation: fadeIn 0.3s ease-out; }
+    .filter-panel.show { display: grid; }
+    .filter-group { display: flex; flex-direction: column; gap: 8px; }
+    .filter-group label { font-weight: 500; color: var(--text-muted); font-size: 0.9rem; }
+    .filter-group select, .filter-group input { padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-family: 'Inter', sans-serif; }
+
+    .back-to-top { position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; border-radius: 50%; background: var(--primary); color: white; display: grid; place-items: center; cursor: pointer; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); opacity:0; visibility:hidden; transform:translateY(20px); transition: var(--transition); z-index: 999; }
+    .back-to-top.show{ opacity:1; visibility:visible; transform:translateY(0); }
+    .back-to-top:hover{ background: var(--primary-dark); transform: translateY(-5px); }
+
+    .empty-state { grid-column: 1 / -1; text-align: center; padding: 40px 20px; color: var(--text-muted); }
+    .empty-state i { font-size: 3rem; margin-bottom: 16px; opacity: 0.5; }
+
+    @media (max-width: 1200px) { .sidebar { width: 240px; } .main { margin-left: 240px; } }
+    @media (max-width: 992px) {
+      .sidebar { transform: translateX(-100%); width: 280px; }
+      .sidebar.active { transform: translateX(0); }
+      .main { margin-left: 0; }
+      .menu-toggle { display: grid; place-items: center; }
+      .header { padding: 16px 20px; }
+      .content { padding: 20px; }
+      .services-grid, .products-grid { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+    }
+    @media (max-width: 768px) {
+      .header h1 { font-size: 1.4rem; }
+      .search-container { flex-direction: column; }
+      .search-box { min-width: 100%; }
+      .services-grid, .products-grid { grid-template-columns: 1fr; gap: 20px; }
+      .section-title { font-size: 1.4rem; }
+      .greeting { font-size: 1rem; }
+      .product-actions { flex-direction: column; }
+      .btn { width: 100%; justify-content: center; }
+    }
+    @media (max-width: 576px) {
+      .header { padding: 14px 16px; flex-direction: column; align-items: flex-start; gap: 12px; }
+      .user-info { align-self: flex-end; }
+      .content { padding: 16px; }
+      .service-card, .product-card { padding: 20px; }
+      .toast { left: 16px; right: 16px; bottom: 16px; }
+      .back-to-top { bottom: 80px; right: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <button class="menu-toggle" id="menuToggle"><i class="fas fa-bars"></i></button>
+  <div class="app-container">
+    <div class="sidebar" id="sidebar">
+      <div class="sidebar-header"><div class="sidebar-icon"><i class="fas fa-heartbeat"></i></div><h2>Medical</h2></div>
+      <div class="nav-container">
+        <a href="#productsGrid" class="nav-btn"><i class="fas fa-pills"></i><span>Medicine Order</span></a>
+        <a href="orders.html" class="nav-btn"><i class="fas fa-file-medical"></i><span>Orders</span></a>
+        <a href="cart.html" class="nav-btn"><i class="fas fa-shopping-cart"></i><span>Cart</span><span class="cart-badge" id="cartCount">0</span></a>
+        <a href="../dashboard.html" class="nav-btn"><i class="fas fa-arrow-left"></i><span>Back</span></a>
+        <a href="../index.html" id="logoutBtn" class="nav-btn"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="header"><h1 id="welcome">Medical Dashboard</h1><div class="user-info"><div class="user-avatar" id="avatarInitial">U</div></div></div>
+      <div class="content">
+        <h2 class="section-title">Medical Services</h2>
+        <p class="greeting" id="greeting">Hello, explore our medical services and medicines!</p>
+        <div class="services-grid">
+          <div class="service-card"><div class="service-icon"><i class="fas fa-pills"></i></div><h3>Medicine Ordering</h3><p>Order prescribed medicines with fast delivery.</p><button class="service-btn"><a href="#productsGrid"><i class="fas fa-shopping-cart"></i> Order Now</a></button></div>
+          <!--<div class="service-card"><div class="service-icon"><i class="fas fa-user-md"></i></div><h3>Doctor Consultancy</h3><p>Book consultations with certified doctors.</p><button class="service-btn"><a href="consultancy.html"><i class="fas fa-calendar-check"></i> Book Now</a></button></div>-->
+          <div class="service-card"><div class="service-icon"><i class="fas fa-hospital"></i></div><h3>OP Booking</h3><p>Schedule outpatient appointments.</p><button class="service-btn"><a href="op-booking.html"><i class="fas fa-calendar-alt"></i> Schedule</a></button></div>
+        </div>
+
+        <h2 class="section-title">Available Medicines</h2>
+        <div class="search-container">
+          <div class="search-box"><i class="fas fa-search search-icon"></i>
+            <input type="text" id="searchInput" class="search-input" placeholder="Search medicines...">
+          </div>
+          <button class="filter-btn" id="filterToggle"><i class="fas fa-filter"></i> Filter</button>
+        </div>
+        
+        <div class="filter-panel" id="filterPanel">
+          <div class="filter-group">
+            <label for="categoryFilter">Category</label>
+            <select id="categoryFilter">
+              <option value="">All Categories</option>
+              <option value="tablet">Tablets</option>
+              <option value="pain">Pain Relief</option>
+              <option value="vitamin">Vitamins</option>
+              <option value="antibiotic">Antibiotics</option>
+              <option value="supplement">Supplements</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="priceFilter">Price Range</label>
+            <select id="priceFilter">
+              <option value="">All Prices</option>
+              <option value="0-100">Under ₹100</option>
+              <option value="100-500">₹100 - ₹500</option>
+              <option value="500-1000">₹500 - ₹1000</option>
+              <option value="1000+">Over ₹1000</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="sortBy">Sort By</label>
+            <select id="sortBy">
+              <option value="name">Name (A-Z)</option>
+              <option value="name-desc">Name (Z-A)</option>
+              <option value="price">Price (Low to High)</option>
+              <option value="price-desc">Price (High to Low)</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="availability">Availability</label>
+            <select id="availability">
+              <option value="">All</option>
+              <option value="in-stock">In Stock</option>
+              <option value="out-of-stock">Out of Stock</option>
+            </select>
+          </div>
+        </div>
+        
+        <div id="productsGrid" class="products-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></div>
+  <div id="toast" class="toast"><i class="fas fa-check-circle"></i><span id="toastMessage">Item added to cart</span></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getFirestore, doc, getDoc, collection, getDocs, query, orderBy } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+const firebaseConfig = {
+      apiKey: "AIzaSyCJ4T33_iDYz0RBCLP6AU10QTfOr6ycCts",
+      authDomain: "multiline-59141.firebaseapp.com",
+      projectId: "multiline-59141",
+      storageBucket: "multiline-59141.firebasestorage.app",
+      messagingSenderId: "355983086595",
+      appId: "1:355983086595:web:7248e240abd5f978a5aa36",
+      measurementId: "G-V46XB4P0CD"
+    };
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Utilities
+    const qs = (sel)=>document.querySelector(sel);
+
+    // Global state
+    let allProducts = [];
+    let filteredProducts = [];
+
+    function showToast(msg) {
+      const t = document.getElementById("toast"),
+            m = document.getElementById("toastMessage");
+      m.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3000);
+    }
+
+    function updateCartCount() {
+      const c = JSON.parse(localStorage.getItem("cart") || "[]");
+      const count = c.reduce((a, i) => a + (Number(i.quantity || 1)), 0);
+      const el = document.getElementById("cartCount");
+      if (el) el.textContent = count;
+    }
+
+    async function loadUser() {
+      const m = localStorage.getItem("mobile");
+      if (!m) return;
+      try{
+        const s = await getDoc(doc(db, "users", m));
+        if (s.exists()) {
+          const u = s.data(),
+                n = u.name || "User";
+          document.getElementById("welcome").innerHTML = `Welcome, ${n} 👋🏻`;
+          document.getElementById("greeting").innerText = `Hello ${n}, explore our medical services and medicines!`;
+          document.getElementById("avatarInitial").textContent = n.charAt(0).toUpperCase();
+        }
+      }catch(e){ console.warn("User load failed:", e); }
+    }
+    
+    async function loadProducts() {
+      const g = document.getElementById("productsGrid");
+      try {
+        g.innerHTML = `
+          <div class="empty-state">
+            <div class="loading-spinner"></div>
+            <p>Loading medicines...</p>
+          </div>
+        `;
+        
+        const qy = query(collection(db, "medicineProducts"), orderBy("pname")),
+              s = await getDocs(qy);
+              
+        if (s.empty) {
+          g.innerHTML = `
+            <div class="empty-state">
+              <i class="fas fa-pills"></i>
+              <p>No medicines available at the moment.</p>
+            </div>
+          `;
+          return;
+        }
+        
+        allProducts = [];
+        s.forEach(d => { allProducts.push({ id: d.id, ...d.data() }); });
+        
+        filteredProducts = [...allProducts];
+        renderProducts();
+        initSearch();
+        initFilters();
+        
+      } catch(e) {
+        console.error("Error loading products:", e);
+        g.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-exclamation-triangle"></i>
+            <p>Failed to load products. Please check your connection.</p>
+            <button class="btn btn-primary" onclick="window.loadProducts()" style="margin-top: 16px;">
+              <i class="fas fa-redo"></i> Try Again
+            </button>
+          </div>
+        `;
+      }
+    }
+    
+    function renderProducts() {
+      const g = document.getElementById("productsGrid");
+      if (filteredProducts.length === 0) {
+        g.innerHTML = `
+          <div class="empty-state">
+            <i class="fas fa-search"></i>
+            <p>No medicines match your filters.</p>
+            <button class="btn btn-primary" onclick="window.clearFilters()" style="margin-top: 16px;">
+              <i class="fas fa-times"></i> Clear Filters
+            </button>
+          </div>
+        `;
+        return;
+      }
+      
+      let h = "";
+      filteredProducts.forEach(p => {
+        const price = Number(p.pprice || 0);
+        const dis = p.originalPrice && p.originalPrice > price;
+        const per = dis ? Math.round(((p.originalPrice - price) / p.originalPrice) * 100) : 0;
+        const safeName = String(p.pname || "").replace(/'/g, "\\'");
+        const img = p.pimg || 'https://via.placeholder.com/300x200?text=Medicine';
+              
+        h += `
+          <div class="product-card" data-name="${(p.pname||'').toLowerCase()}" data-desc="${(p.pdescription || '').toLowerCase()}" data-cat="${(p.category || '').toLowerCase()}" data-price="${price}">
+            ${dis ? `<div class="product-badge">${per}% OFF</div>` : ""}
+            <img src="${img}" alt="${p.pname}" class="product-image" loading="lazy">
+            <div class="product-info">
+              <h3 class="product-title">${p.pname}</h3>
+              <p class="product-description">${p.pdescription || "No description available"}</p>
+              <div class="product-price">₹${price} ${dis ? `<span class="product-original-price">₹${p.originalPrice}</span><span class="product-discount">${per}% off</span>` : ""}</div>
+              <div class="product-actions">
+                <button class="btn" onclick="window.showProductDetails('${p.id}')"><i class="fas fa-info-circle"></i> Details</button>
+                <button class="btn btn-primary" onclick="window.addToCart(event, '${p.id}', '${safeName}', '${price}', '${img}')"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+              </div>
+            </div>
+          </div>
+        `;
+      });
+      g.innerHTML = h;
+      
+      // Animate products in
+      setTimeout(() => {
+        document.querySelectorAll('.product-card').forEach((card, index) => {
+          card.style.animationDelay = `${index * 0.06}s`;
+        });
+      }, 50);
+    }
+    
+    function initSearch() {
+      const i = document.getElementById("searchInput");
+      i.addEventListener("input", applyFilters);
+    }
+    
+    function initFilters() {
+      document.getElementById("filterToggle").addEventListener("click", () => {
+        document.getElementById("filterPanel").classList.toggle("show");
+      });
+      document.getElementById("categoryFilter").addEventListener("change", applyFilters);
+      document.getElementById("priceFilter").addEventListener("change", applyFilters);
+      document.getElementById("sortBy").addEventListener("change", applyFilters);
+      document.getElementById("availability").addEventListener("change", applyFilters);
+    }
+    
+    function applyFilters() {
+      const searchTerm = document.getElementById("searchInput").value.toLowerCase().trim();
+      const category = document.getElementById("categoryFilter").value;
+      const priceRange = document.getElementById("priceFilter").value;
+      const sortBy = document.getElementById("sortBy").value;
+      const availability = document.getElementById("availability").value;
+      
+      filteredProducts = allProducts.filter(p => {
+        const nameMatch = (p.pname||'').toLowerCase().includes(searchTerm);
+        const descMatch = (p.pdescription || '').toLowerCase().includes(searchTerm);
+        const catMatch = (p.category || '').toLowerCase().includes(searchTerm);
+        return nameMatch || descMatch || catMatch;
+      });
+      
+      if (category) {
+        filteredProducts = filteredProducts.filter(p => (p.category || '').toLowerCase() === category);
+      }
+      
+      if (priceRange) {
+        const endsPlus = priceRange.endsWith('+');
+        const [minStr, maxStr] = priceRange.split('-');
+        const min = parseInt(minStr);
+        const max = endsPlus ? Infinity : parseInt(maxStr);
+        filteredProducts = filteredProducts.filter(p => {
+          const price = Number(p.pprice || 0);
+          return price >= min && price <= max;
+        });
+      }
+      
+      switch(sortBy) {
+        case 'name': filteredProducts.sort((a, b) => (a.pname||'').localeCompare(b.pname||'')); break;
+        case 'name-desc': filteredProducts.sort((a, b) => (b.pname||'').localeCompare(a.pname||'')); break;
+        case 'price': filteredProducts.sort((a, b) => Number(a.pprice||0) - Number(b.pprice||0)); break;
+        case 'price-desc': filteredProducts.sort((a, b) => Number(b.pprice||0) - Number(a.pprice||0)); break;
+      }
+      
+      renderProducts();
+    }
+    
+    function clearFilters() {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("categoryFilter").value = "";
+      document.getElementById("priceFilter").value = "";
+      document.getElementById("sortBy").value = "name";
+      document.getElementById("availability").value = "";
+      filteredProducts = [...allProducts];
+      renderProducts();
+    }
+    
+    function addToCart(e, id, name, price, img) {
+      const c = JSON.parse(localStorage.getItem("cart") || "[]");
+      const existing = c.find(i => i.id === id);
+      if (existing) existing.quantity = Number(existing.quantity || 1) + 1;
+      else c.push({ id, name, price: Number(price), img, quantity: 1 });
+      localStorage.setItem("cart", JSON.stringify(c));
+      updateCartCount();
+      showToast(`${name} added to cart`);
+      
+      // a tiny click feedback
+      const btn = e?.currentTarget ?? e?.target;
+      if (btn) {
+        btn.disabled = true;
+        setTimeout(()=>{ btn.disabled = false; }, 400);
+      }
+    }
+    
+    function showProductDetails(id) {
+      const p = allProducts.find(prod => prod.id === id);
+      if (p) {
+        const price = Number(p.pprice || 0).toFixed(2);
+        alert(`${p.pname}\n\nPrice: ₹${price}\n\n${p.pdescription || "No description available"}`);
+      }
+    }
+    
+    // Attach functions to window for onclick handlers
+    window.loadProducts = loadProducts;
+    window.clearFilters = clearFilters;
+    window.addToCart = addToCart;
+    window.showProductDetails = showProductDetails;
+    
+    // Initialize the page
+    document.addEventListener("DOMContentLoaded", () => {
+      loadUser();
+      loadProducts();
+      updateCartCount();
+      
+      // Mobile menu toggle
+      document.getElementById("menuToggle").addEventListener("click", () => {
+        document.getElementById("sidebar").classList.toggle("active");
+      });
+      
+      // Back to top button
+      const btt = document.getElementById("backToTop");
+      window.addEventListener("scroll", () => {
+        btt.classList.toggle("show", window.scrollY > 300);
+      });
+      btt.addEventListener("click", () => {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      
+      // Logout button
+      document.getElementById("logoutBtn").addEventListener("click", (e) => {
+        e.preventDefault();
+        if (confirm("Are you sure you want to logout?")) {
+          localStorage.removeItem("mobile");
+          window.location.href = "../index.html";
+        }
+      });
+    });
+  </script>
+</body>
+</html>

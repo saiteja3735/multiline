@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Food Dashboard — MultiLine</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+       :root {
+      --sidebar-width: 230px;
+      --sidebar-bg: #1e293b;
+      --primary-color: #4a6cfa;
+      --hover-color: #334155;
+      --card-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      --multiline-gradient: linear-gradient(135deg, #4a6cfa 0%, #8a2be2 100%);
+      --footer-height: 60px;
+      --safe-area-inset-top: env(safe-area-inset-top, 0px);
+      --safe-area-inset-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-area-inset-left: env(safe-area-inset-left, 0px);
+      --safe-area-inset-right: env(safe-area-inset-right, 0px);
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body { 
+      font-family: 'Inter', sans-serif; 
+      background: #f8faff; 
+      padding-top: calc(56px + var(--safe-area-inset-top));
+      padding-bottom: calc(var(--footer-height) + var(--safe-area-inset-bottom));
+      padding-left: var(--safe-area-inset-left);
+      padding-right: var(--safe-area-inset-right);
+      margin: 0;
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    /* Brand Logo & Name Styling */
+    .brand-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 30px;
+      padding: 0 10px;
+    }
+    
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    
+    .brand-name {
+      font-weight: 700;
+      font-size: 1.5rem;
+      background: var(--multiline-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    /* Mobile First Approach */
+    .wrapper { 
+      display: flex; 
+      flex-direction: column;
+      flex: 1;
+    }
+    
+    /* Mobile Header */
+    .mobile-header {
+      display: none;
+      background: var(--sidebar-bg);
+      color: white;
+      padding: 12px 15px;
+      position: fixed;
+      top: var(--safe-area-inset-top);
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      align-items: center;
+      justify-content: space-between;
+      height: 56px;
+    }
+    
+    .mobile-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .mobile-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+    }
+    
+    .mobile-header h4 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 600;
+      background: var(--multiline-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .menu-toggle {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      transition: background-color 0.2s;
+    }
+    
+    .menu-toggle:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    /* Sidebar */
+    .sidebar {
+      width: var(--sidebar-width); 
+      background: var(--sidebar-bg); 
+      color: #fff;
+      display: flex; 
+      flex-direction: column;
+      padding: 20px 15px; 
+      position: fixed; 
+      top: var(--safe-area-inset-top); 
+      bottom: 0; 
+      left: 0;
+      z-index: 999;
+      transition: transform 0.3s ease;
+      overflow-y: auto;
+      height: calc(100vh - var(--safe-area-inset-top));
+    }
+    
+    .sidebar h4 { 
+      color: #fff; 
+      margin-bottom: 30px; 
+      text-align: center; 
+      font-weight: 700;
+      padding-bottom: 15px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .nav-btn {
+      color: #fff; 
+      text-decoration: none;
+      display: flex; 
+      align-items: center;
+      padding: 12px 15px;
+      border-radius: 8px; 
+      margin-bottom: 8px;
+      transition: all 0.2s;
+    }
+    
+    .nav-btn:hover { 
+      background: var(--hover-color); 
+      transform: translateX(5px);
+    }
+    
+    .nav-btn i {
+      margin-right: 10px;
+      width: 20px;
+      text-align: center;
+    }
+    
+    /* Main Content */
+    .main { 
+      flex: 1; 
+      padding: 20px;
+      width: 100%;
+      margin-left: 0;
+      transition: margin-left 0.3s ease;
+    }
+    
+    @media (min-width: 992px) {
+      .main {
+        margin-left: var(--sidebar-width);
+      }
+    }
+    
+    /* Page header */
+    .page-header {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 24px;
+      gap: 16px;
+    }
+    
+    @media (min-width: 768px) {
+      .page-header {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+    
+    .page-title {
+      font-weight: 700;
+      margin: 0;
+      font-size: 1.75rem;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .page-title::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: var(--multiline-gradient);
+      border-radius: 3px;
+    }
+    
+    /* Search box */
+    .search-container {
+      position: relative;
+      width: 100%;
+    }
+    
+    @media (min-width: 768px) {
+      .search-container {
+        width: 50%;
+      }
+    }
+    
+    .search-container i {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6c757d;
+      z-index: 1;
+    }
+    
+    .search-container input {
+      padding-left: 35px;
+      border-radius: 8px;
+      height: 44px;
+      border: 1px solid #ddd;
+      transition: all 0.3s;
+    }
+    
+    .search-container input:focus {
+      border-color: var(--primary-color);
+      box-shadow: 0 0 0 0.25rem rgba(74, 108, 250, 0.25);
+    }
+    
+    /* Restaurant cards */
+    .restaurant-card {
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      transition: all 0.3s ease;
+      height: 100%;
+      overflow: hidden;
+      border: none;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .restaurant-card:hover { 
+      transform: translateY(-4px); 
+      box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+    }
+    
+    .card-img-container {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-bottom: 60%; /* 3:2 aspect ratio */
+      overflow: hidden;
+    }
+    
+    .restaurant-card img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 16px 16px 0 0;
+      transition: transform 0.3s ease;
+    }
+    
+    .restaurant-card:hover img {
+      transform: scale(1.05);
+    }
+    
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      flex-grow: 1;
+    }
+    
+    .card-title {
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 1.1rem;
+    }
+    
+    .card-text {
+      font-size: 0.9rem;
+    }
+    
+    .card-body .btn {
+      margin-top: auto;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    
+    /* Restaurant grid */
+    .restaurant-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    
+    @media (min-width: 576px) {
+      .restaurant-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    
+    @media (min-width: 992px) {
+      .restaurant-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    
+    @media (min-width: 1200px) {
+      .restaurant-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    
+    /* Toast */
+    .toast-container { 
+      position: fixed; 
+      bottom: calc(80px + var(--safe-area-inset-bottom));
+      right: 20px; 
+      z-index: 2000; 
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    
+    .toast {
+      background: #fff; 
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+      padding: 12px 18px; 
+      display: flex; 
+      align-items: center; 
+      gap: 10px;
+      animation: fadeIn 0.3s ease;
+      max-width: 320px;
+      border-left: 4px solid var(--primary-color);
+    }
+    
+    @keyframes fadeIn { 
+      from { opacity:0; transform:translateY(20px);} 
+      to { opacity:1; transform:translateY(0);} 
+    }
+    
+    /* Menu Modal */
+    .modal-content {
+      border-radius: 16px;
+      overflow: hidden;
+      border: none;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    }
+    
+    .modal-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #eee;
+      background: var(--multiline-gradient);
+      color: white;
+    }
+    
+    .modal-title {
+      font-weight: 700;
+    }
+    
+    .modal-body {
+      padding: 20px;
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+    
+    /* Menu items in modal */
+    .menu-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #eee;
+      gap: 12px;
+      transition: transform 0.2s;
+    }
+    
+    .menu-item:hover {
+      transform: translateX(5px);
+    }
+    
+    .menu-item:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+    
+    .menu-item-img {
+      width: 80px;
+      height: 80px;
+      min-width: 80px;
+      object-fit: cover;
+      border-radius: 8px;
+      transition: transform 0.3s;
+    }
+    
+    .menu-item:hover .menu-item-img {
+      transform: scale(1.05);
+    }
+    
+    .menu-item-details {
+      flex-grow: 1;
+    }
+    
+    .menu-item-name {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    
+    .menu-item-description {
+      font-size: 0.875rem;
+      color: #6c757d;
+      margin-bottom: 4px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    
+    .menu-item-price {
+      font-weight: 600;
+      color: #28a745;
+    }
+    
+    .menu-item-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    
+    /* Add to Cart Button Animation */
+    .add-to-cart-btn {
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    
+    .add-to-cart-btn .cart-icon {
+      transition: transform 0.3s;
+    }
+    
+    .add-to-cart-btn:hover .cart-icon {
+      transform: scale(1.2);
+    }
+    
+    .add-to-cart-btn:active {
+      transform: scale(0.95);
+    }
+    
+    .add-to-cart-btn.adding {
+      animation: addPulse 0.5s;
+    }
+    
+    @keyframes addPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(40, 167, 69, 0.2); }
+      100% { transform: scale(1); }
+    }
+    
+    .cart-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #dc3545;
+      color: white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: bold;
+      animation: pulse 1.5s infinite;
+    }
+    
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+    
+    /* Loading states */
+    .loading-spinner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      color: #6c757d;
+    }
+    
+    .spinner-border {
+      width: 2.5rem;
+      height: 2.5rem;
+      margin-bottom: 16px;
+    }
+    
+    /* Empty states */
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    
+    .empty-state i {
+      font-size: 3rem;
+      margin-bottom: 16px;
+      color: #dee2e6;
+    }
+    
+    /* Footer Navigation */
+    .footer-nav {
+      position: fixed;
+      bottom: var(--safe-area-inset-bottom);
+      left: 0;
+      right: 0;
+      height: var(--footer-height);
+      background: white;
+      box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      z-index: 900;
+      padding: 0 10px;
+    }
+    
+    .footer-nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: #6c757d;
+      padding: 8px 12px;
+      border-radius: 8px;
+      transition: all 0.3s;
+      flex: 1;
+      max-width: 120px;
+      position: relative;
+    }
+    
+    .footer-nav-item:hover, .footer-nav-item.active {
+      color: var(--primary-color);
+      background-color: rgba(74, 108, 250, 0.1);
+    }
+    
+    .footer-nav-item i {
+      font-size: 1.2rem;
+      margin-bottom: 4px;
+    }
+    
+    .footer-nav-item span {
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    
+    /* Cart badge in footer */
+    .footer-cart-badge {
+      position: absolute;
+      top: 5px;
+      right: calc(50% - 40px);
+      background: #dc3545;
+      color: white;
+      border-radius: 50%;
+      width: 18px;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.65rem;
+      font-weight: bold;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 991px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      
+      .sidebar.active {
+        transform: translateX(0);
+      }
+      
+      .mobile-header {
+        display: flex;
+      }
+      
+      .overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0,0,0,0.5);
+        z-index: 998;
+      }
+      
+      .overlay.active {
+        display: block;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .main {
+        padding: 16px;
+      }
+      
+      .card-img-container {
+        padding-bottom: 65%; /* Slightly taller aspect ratio on mobile */
+      }
+      
+      .modal-body {
+        max-height: 50vh;
+      }
+      
+      .footer-nav-item {
+        padding: 8px 6px;
+      }
+      
+      .footer-nav-item i {
+        font-size: 1.1rem;
+      }
+      
+      .footer-nav-item span {
+        font-size: 0.7rem;
+      }
+    }
+    
+    @media (max-width: 576px) {
+      :root {
+        --sidebar-width: 85%;
+        --footer-height: 55px;
+      }
+      
+      .restaurant-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .menu-item {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .menu-item-actions {
+        align-items: center;
+        width: 100%;
+      }
+      
+      .menu-item-img {
+        width: 100%;
+        height: 150px;
+      }
+      
+      .toast {
+        max-width: calc(100vw - 40px);
+        right: 20px;
+        left: 20px;
+      }
+      
+      .footer-nav-item {
+        padding: 6px 4px;
+      }
+      
+      .footer-nav-item i {
+        font-size: 1rem;
+      }
+      
+      .footer-nav-item span {
+        font-size: 0.65rem;
+      }
+    }
+    
+    @media (max-width: 400px) {
+      .footer-nav-item span {
+        display: none;
+      }
+      
+      .footer-nav-item i {
+        margin-bottom: 0;
+        font-size: 1.2rem;
+      }
+    }
+
+    /* Extra small devices (phones in portrait) */
+    @media (max-width: 320px) {
+      .page-title {
+        font-size: 1.5rem;
+      }
+      
+      .search-container input {
+        height: 40px;
+        font-size: 0.9rem;
+      }
+      
+      .card-title {
+        font-size: 1rem;
+      }
+      
+      .card-text {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* Large screens */
+    @media (min-width: 1400px) {
+      .main {
+        padding: 30px;
+      }
+      
+      .restaurant-grid {
+        gap: 24px;
+      }
+    }
+
+    /* High DPI screens */
+    @media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+      .brand-logo,
+      .mobile-logo {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+      }
+    }
+
+    /* Dark mode support */
+    @media (prefers-color-scheme: dark) {
+      body {
+        background: #121826;
+        color: #e2e8f0;
+      }
+      
+      .restaurant-card,
+      .modal-content {
+        background: #1e293b;
+        color: #e2e8f0;
+      }
+      
+      .card-text.text-muted {
+        color: #94a3b8 !important;
+      }
+      
+      .search-container input {
+        background: #1e293b;
+        border-color: #334155;
+        color: #e2e8f0;
+      }
+      
+      .search-container input:focus {
+        background: #1e293b;
+        color: #e2e8f0;
+      }
+      
+      .search-container i {
+        color: #94a3b8;
+      }
+      
+      .footer-nav {
+        background: #1e293b;
+        box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.3);
+      }
+      
+      .footer-nav-item {
+        color: #94a3b8;
+      }
+      
+      .toast {
+        background: #1e293b;
+        color: #e2e8f0;
+      }
+    }
+
+    /* Reduced motion for accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      
+      .restaurant-card:hover {
+        transform: none;
+      }
+      
+      .restaurant-card img,
+      .menu-item-img {
+        transition: none;
+      }
+      
+      .add-to-cart-btn {
+        animation: none;
+      }
+    }
+
+    /* Touch device optimizations */
+    @media (hover: none) and (pointer: coarse) {
+      .nav-btn:hover {
+        transform: none;
+        background: transparent;
+      }
+      
+      .restaurant-card:hover {
+        transform: none;
+        box-shadow: var(--card-shadow);
+      }
+      
+      .menu-item:hover {
+        transform: none;
+      }
+      
+      .footer-nav-item:hover {
+        background-color: transparent;
+        color: #6c757d;
+      }
+      
+      .footer-nav-item.active {
+        color: var(--primary-color);
+        background-color: rgba(74, 108, 250, 0.1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Mobile Header -->
+  <div class="mobile-header">
+    <button class="menu-toggle" id="menuToggle">
+      <i class="fas fa-bars"></i>
+    </button>
+    <div class="mobile-brand">
+      <img src="https://res.cloudinary.com/dai1kdjom/image/upload/v1756625852/image_eurmpc.png" alt="MultiLine Logo" class="mobile-logo">
+      <h4>MultiLine</h4>
+    </div>
+    <div></div>
+  </div>
+
+  <div class="overlay" id="overlay"></div>
+
+  <div class="wrapper">
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+      <div class="brand-container">
+        <img src="https://res.cloudinary.com/dai1kdjom/image/upload/v1756625852/image_eurmpc.png" alt="MultiLine Logo" class="brand-logo">
+        <div class="brand-name">MultiLine</div>
+      </div>
+      <a href="../dashboard.html" class="nav-btn"><i class="fas fa-arrow-left"></i> Main Dashboard</a>
+      <a href="cart.html" class="nav-btn"><i class="fas fa-shopping-cart"></i> Cart</a>
+      <a href="orders.html" class="nav-btn"><i class="fas fa-box"></i> Orders</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+      <div class="page-header">
+        <h2 class="page-title">Restaurants Near You</h2>
+        <div class="search-container">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" class="form-control" placeholder="Search restaurants...">
+        </div>
+      </div>
+      <div class="restaurant-grid" id="restaurantList">
+        <div class="loading-spinner">
+          <div class="spinner-border text-primary" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+          <p>Loading restaurants…</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer Navigation -->
+  <nav class="footer-nav">
+    <a href="../dashboard.html" class="footer-nav-item">
+      <i class="fas fa-home"></i>
+      <span>Dashboard</span>
+    </a>
+    <a href="orders.html" class="footer-nav-item">
+      <i class="fas fa-clipboard-list"></i>
+      <span>Orders</span>
+    </a>
+    <a href="cart.html" class="footer-nav-item">
+      <i class="fas fa-shopping-cart"></i>
+      <span>Cart</span>
+      <span class="footer-cart-badge" id="cartBadge">0</span>
+    </a>
+  </nav>
+
+  <!-- Menu Modal -->
+  <div class="modal fade" id="menuModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="menuModalTitle">Menu</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="menuContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getFirestore, doc, getDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+   const firebaseConfig = {
+  apiKey: "AIzaSyCJ4T33_iDYz0RBCLP6AU10QTfOr6ycCts",
+  authDomain: "multiline-59141.firebaseapp.com",
+  projectId: "multiline-59141",
+  storageBucket: "multiline-59141.firebasestorage.app",
+  messagingSenderId: "355983086595",
+  appId: "1:355983086595:web:7248e240abd5f978a5aa36",
+  measurementId: "G-V46XB4P0CD"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Sidebar toggle
+    const menuToggle=document.getElementById('menuToggle'),
+          sidebar=document.getElementById('sidebar'),
+          overlay=document.getElementById('overlay');
+    function toggleSidebar(){
+      sidebar.classList.toggle('active');
+      overlay.classList.toggle('active');
+      document.body.style.overflow=sidebar.classList.contains('active')?'hidden':'';
+    }
+    menuToggle.addEventListener('click',toggleSidebar);
+    overlay.addEventListener('click',toggleSidebar);
+
+    // Cart badge
+    function updateCartBadge(){
+      const cart=JSON.parse(localStorage.getItem("foodCart")||"[]");
+      const total=cart.reduce((t,i)=>t+i.qty,0);
+      const badge=document.getElementById("cartBadge");
+      badge.textContent=total>0?total:'';
+      badge.style.display=total>0?'flex':'none';
+    }
+
+    // Toast
+    function showToast(msg,type='success'){
+      const c=document.getElementById("toastContainer");
+      const t=document.createElement("div");
+      t.className="toast";
+      const icon=type==='success'?'check-circle':'exclamation-circle';
+      const color=type==='success'?'success':'warning';
+      t.innerHTML=`<i class="fas fa-${icon} text-${color}"></i> ${msg}`;
+      c.appendChild(t);
+      setTimeout(()=>{t.style.opacity='0';setTimeout(()=>t.remove(),300);},3000);
+    }
+
+    const urlParams=new URLSearchParams(location.search);
+    let mobile=urlParams.get("mobile")||localStorage.getItem("mobile");
+    if(mobile) localStorage.setItem("mobile",mobile);
+
+    let restaurantsData=[];
+
+    // Haversine distance (km)
+    function distanceKm(lat1,lon1,lat2,lon2){
+      const R=6371;
+      const dLat=(lat2-lat1)*Math.PI/180;
+      const dLon=(lon2-lon1)*Math.PI/180;
+      const a=Math.sin(dLat/2)**2+
+              Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*
+              Math.sin(dLon/2)**2;
+      return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+    }
+
+    async function loadUserAndRestaurants(){
+      const list=document.getElementById("restaurantList");
+      if(!mobile){
+        list.innerHTML=`<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Please log in</p></div>`;
+        return;
+      }
+      try{
+        const snap=await getDoc(doc(db,"users",mobile));
+        if(snap.exists()){
+          const u=snap.data();
+          if(u.recentlocation){
+            const {latitude,longitude}=u.recentlocation;
+            loadRestaurantsNearby(latitude,longitude);
+          }else{
+            list.innerHTML=`<div class="empty-state"><i class="fas fa-map-marker-alt"></i><p>No location found. Please enable location tracking in Dashboard.</p></div>`;
+          }
+        }
+      }catch(err){
+        console.error("Error:",err);
+      }
+    }
+
+    async function loadRestaurantsNearby(userLat,userLon){
+      const list=document.getElementById("restaurantList");
+      list.innerHTML=`<div class="loading-spinner"><div class="spinner-border text-primary" role="status"></div><p>Finding restaurants within 5 km…</p></div>`;
+      try{
+        const snapshot=await getDocs(collection(db,"restaurants"));
+        restaurantsData=[];
+        snapshot.forEach(docSnap=>{
+          const r=docSnap.data();
+          if(r.latitude && r.longitude){
+            const dist=distanceKm(userLat,userLon,r.latitude,r.longitude);
+            if(dist<=5){
+              restaurantsData.push({...r,id:docSnap.id,distance:dist});
+            }
+          }
+        });
+        restaurantsData.sort((a,b)=>a.distance-b.distance);
+        renderRestaurants(restaurantsData);
+      }catch(err){
+        console.error("Error loading restaurants:",err);
+        list.innerHTML=`<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Error loading restaurants</p></div>`;
+      }
+    }
+
+    function renderRestaurants(data){
+      const list=document.getElementById("restaurantList");
+      if(data.length===0){
+        list.innerHTML=`<div class="empty-state"><i class="fas fa-store-slash"></i><p>No restaurants within 5 km</p></div>`;
+        return;
+      }
+      list.innerHTML="";
+      data.forEach(r=>{
+        list.innerHTML+=`
+          <div class="restaurant-card">
+            <div class="card-img-container">
+              <img src="${r.restaurantImgUrl||'https://via.placeholder.com/600x400?text=Restaurant'}" alt="${r.name}">
+            </div>
+            <div class="card-body">
+              <h5 class="card-title">${r.name}</h5>
+              <p class="card-text text-muted small">${r.address||''}</p>
+              <p class="card-text"><strong>Distance:</strong> ${r.distance.toFixed(2)} km</p>
+              <p class="card-text"><strong>Rating:</strong> ⭐ ${r.rating||'—'}</p>
+              <button class="btn btn-outline-primary mt-auto" onclick='showMenu(${JSON.stringify(r.menu||{})}, "${r.name.replace(/'/g,"&#39;")}")'>View Menu</button>
+            </div>
+          </div>`;
+      });
+    }
+
+    document.getElementById("searchInput").addEventListener("input",function(){
+      const val=this.value.toLowerCase().trim();
+      const filtered=restaurantsData.filter(r=>r.name.toLowerCase().includes(val)||(r.address&&r.address.toLowerCase().includes(val)));
+      renderRestaurants(filtered);
+    });
+
+    // Menu modal
+    window.showMenu=function(menu,restaurant){
+      const modalTitle=document.getElementById("menuModalTitle");
+      modalTitle.textContent=`${restaurant} Menu`;
+      let html="";
+      if(!menu||Object.keys(menu).length===0){
+        html=`<div class="empty-state"><i class="fas fa-utensils"></i><p>No menu available</p></div>`;
+      }else{
+        Object.keys(menu).forEach(k=>{
+          const d=menu[k];
+          html+=`
+            <div class="menu-item">
+              <img src="${d.dishurl||'https://via.placeholder.com/80?text=Food'}" class="menu-item-img" alt="${d.dishname}">
+              <div class="menu-item-details">
+                <h6 class="menu-item-name">${d.dishname}</h6>
+                <p class="menu-item-description">${d.description||''}</p>
+                <p class="menu-item-price">₹${d.price}</p>
+              </div>
+              <div class="menu-item-actions">
+                <button class="btn btn-sm btn-primary add-to-cart-btn" onclick="addToCart('${restaurant}','${d.dishname}',${d.price},'${d.dishurl||''}')"><i class="fas fa-cart-plus"></i> Add</button>
+              </div>
+            </div>`;
+        });
+      }
+      document.getElementById("menuContent").innerHTML=html;
+      new bootstrap.Modal(document.getElementById("menuModal")).show();
+    }
+
+    window.addToCart=function(restaurant,dishname,price,image){
+      const cart=JSON.parse(localStorage.getItem("foodCart")||"[]");
+      const existing=cart.findIndex(x=>x.dishname===dishname&&x.restaurant===restaurant);
+      if(existing>=0){cart[existing].qty+=1;}else{cart.push({restaurant,dishname,price,image,qty:1});}
+      localStorage.setItem("foodCart",JSON.stringify(cart));
+      updateCartBadge();
+      showToast(`${dishname} added to cart!`);
+    }
+
+    document.addEventListener('DOMContentLoaded',()=>{
+      updateCartBadge();
+      loadUserAndRestaurants();
+    });
+  </script>
+</body>
+</html>

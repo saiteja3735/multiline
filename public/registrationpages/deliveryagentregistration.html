@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>MultiLine - Delivery Agent Registration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root {
+      --primary: #0b8a3e;
+      --primary-dark: #086b30;
+      --secondary: #f8f9fa;
+      --text: #333;
+      --border: #ddd;
+      --shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    * { box-sizing: border-box; }
+    
+    body { 
+      font-family: system-ui, Arial, sans-serif; 
+      padding: 20px; 
+      max-width: 900px; 
+      margin: auto;
+      background-color: #f5f5f5;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    
+    .container {
+      background: white;
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: var(--shadow);
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    
+    .logo {
+      max-width: 180px;
+      margin-bottom: 15px;
+    }
+    
+    h1 { 
+      font-size: 1.8rem; 
+      margin-bottom: 8px; 
+      color: var(--primary);
+    }
+    
+    .subtitle {
+      color: #666;
+      font-size: 1rem;
+      margin-top: 0;
+    }
+    
+    form { 
+      display: grid; 
+      gap: 16px; 
+    }
+    
+    label { 
+      display: block; 
+      font-size: .95rem; 
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+    
+    input, textarea, select { 
+      width: 100%; 
+      padding: 10px; 
+      border-radius: 6px; 
+      border: 1px solid var(--border); 
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(11, 138, 62, 0.1);
+    }
+    
+    .grid-2 { 
+      display: grid; 
+      grid-template-columns: 1fr 1fr; 
+      gap: 16px; 
+    }
+    
+    @media (max-width: 600px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    button { 
+      padding: 12px 18px; 
+      border: none; 
+      border-radius: 6px; 
+      background: var(--primary); 
+      color: #fff; 
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: background 0.2s;
+    }
+    
+    button:hover {
+      background: var(--primary-dark);
+    }
+    
+    button:disabled { 
+      background: #888; 
+      cursor: not-allowed; 
+    }
+    
+    #status { 
+      margin-top: 16px; 
+      font-size: .95rem; 
+      padding: 12px;
+      border-radius: 6px;
+    }
+    
+    .success {
+      background: #f0fff4;
+      color: #0f5132;
+      border: 1px solid #badbcc;
+    }
+    
+    .error {
+      background: #fff5f5;
+      color: #842029;
+      border: 1px solid #f5c2c7;
+    }
+    
+    .hint { 
+      font-size: .85rem; 
+      color: #666; 
+      margin-top: 4px;
+    }
+    
+    .chip { 
+      display: inline-block; 
+      padding: 6px 12px; 
+      margin: 4px; 
+      background: #f1f1f1; 
+      border-radius: 16px; 
+      font-size: 0.85rem;
+    }
+    
+    .dropdown { 
+      margin-top: 8px; 
+    }
+    
+    .chip:hover {
+      background: #e5e5e5;
+    }
+    
+    .section-title {
+      font-size: 1.1rem;
+      margin-top: 24px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+      color: var(--primary);
+    }
+    
+    .required::after {
+      content: "*";
+      color: #e32;
+      margin-left: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <img src="https://res.cloudinary.com/dai1kdjom/image/upload/v1756625852/image_eurmpc.png" alt="MultiLine Logo" class="logo">
+      <h1>Delivery Agent Registration</h1>
+      <p class="subtitle">Join the MultiLine delivery network and start earning today</p>
+    </div>
+    
+    <form id="regForm">
+      <div class="section-title">Personal Information</div>
+      
+      <div class="grid-2">
+        <label class="required">
+          Full Name
+          <input type="text" id="name" required>
+        </label>
+        <label class="required">
+          Email
+          <input type="email" id="email" required>
+        </label>
+      </div>
+
+      <div class="grid-2">
+        <label class="required">
+          Mobile Number
+          <input type="tel" id="mobile" pattern="[0-9]{10}" placeholder="10 digit mobile number" required>
+        </label>
+        <label class="required">
+          Pincode (your address pincode)
+          <input type="text" id="pincode" pattern="[0-9]{6}" placeholder="6 digit pincode" required>
+        </label>
+      </div>
+
+      <div class="section-title">Identification Details</div>
+      
+      <div class="grid-2">
+        <label class="required">
+          Driving Licence Number
+          <input type="text" id="dl" required>
+        </label>
+        <label class="required">
+          Aadhar Number
+          <input type="text" id="aadhar" pattern="[0-9]{12}" placeholder="12 digit Aadhar" required>
+        </label>
+      </div>
+
+      <div class="grid-2">
+        <label class="required">
+          Date of Birth
+          <input type="date" id="dob" max="2100-12-31" required>
+        </label>
+        <label>
+          Age
+          <input type="number" id="age" readonly placeholder="Calculated from DOB">
+        </label>
+      </div>
+
+      <label class="required">
+        Address
+        <textarea id="address" rows="3" required></textarea>
+      </label>
+
+      <label>
+        Experience (years / notes)
+        <input type="text" id="experience">
+      </label>
+
+      <div class="section-title">Service Areas</div>
+      
+      <label>
+        Preferred Pincodes to Work In
+        <div class="hint">Enter a pincode, then select the correct locality/village from the dropdown. You can add multiple preferred pincodes.</div>
+      </label>
+
+      <div class="grid-2">
+        <label>
+          Add a Pincode
+          <input type="text" id="preferredPincodeInput" placeholder="Enter 6-digit pincode and press Fetch">
+        </label>
+        <div style="display:flex;align-items:flex-end;">
+          <button type="button" id="fetchPincodeBtn">Fetch</button>
+        </div>
+      </div>
+
+      <div id="pincodeDropdownContainer" class="dropdown"></div>
+
+      <div id="preferredPincodesList" class="hint" style="min-height:40px"></div>
+
+      <input type="hidden" id="preferredPincodesRaw">
+
+      <div class="grid-2">
+        <label>
+          How many preferred pincodes selected
+          <input type="number" id="pincodesCount" readonly value="0">
+        </label>
+      </div>
+
+      <button type="submit">Submit Registration</button>
+    </form>
+
+    <div id="status"></div>
+  </div>
+
+  <!-- Firebase SDK (v9 modular) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-app.js";
+    import { getFirestore, collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore.js";
+
+const firebaseConfig = {
+      apiKey: "AIzaSyCJ4T33_iDYz0RBCLP6AU10QTfOr6ycCts",
+      authDomain: "multiline-59141.firebaseapp.com",
+      projectId: "multiline-59141",
+      storageBucket: "multiline-59141.firebasestorage.app",
+      messagingSenderId: "355983086595",
+      appId: "1:355983086595:web:7248e240abd5f978a5aa36",
+      measurementId: "G-V46XB4P0CD"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const form = document.getElementById('regForm');
+    const statusEl = document.getElementById('status');
+    const dobEl = document.getElementById('dob');
+    const ageEl = document.getElementById('age');
+
+    // Set maximum date for DOB to today
+    const today = new Date();
+    const maxDate = today.toISOString().split('T')[0];
+    dobEl.max = maxDate;
+
+    dobEl.addEventListener('change', () => {
+      const dob = dobEl.value;
+      if (!dob) { ageEl.value = ''; return; }
+      ageEl.value = calculateAge(dob);
+    });
+
+    function calculateAge(dobString) {
+      const dob = new Date(dobString);
+      const now = new Date();
+      let age = now.getFullYear() - dob.getFullYear();
+      const m = now.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && now.getDate() < dob.getDate())) age--;
+      return age >= 0 ? age : '';
+    }
+
+    window.preferredPincodes = [];
+    const preferredListEl = document.getElementById('preferredPincodesList');
+    const preferredRaw = document.getElementById('preferredPincodesRaw');
+    const pincodesCountEl = document.getElementById('pincodesCount');
+    const fetchBtn = document.getElementById('fetchPincodeBtn');
+    const pincodeInput = document.getElementById('preferredPincodeInput');
+    const dropdownContainer = document.getElementById('pincodeDropdownContainer');
+
+    function renderPincodes() {
+      preferredListEl.innerHTML = '';
+      if (window.preferredPincodes.length === 0) {
+        preferredListEl.innerHTML = '<div class="hint">No pincodes added yet</div>';
+      } else {
+        window.preferredPincodes.forEach((obj, idx) => {
+          const span = document.createElement('span');
+          span.className = 'chip';
+          span.textContent = `${obj.pincode} (${obj.villageOrCity}, ${obj.district}, ${obj.state})`;
+          span.title = 'Click to remove';
+          span.style.cursor = 'pointer';
+          span.addEventListener('click', () => { window.preferredPincodes.splice(idx,1); renderPincodes(); });
+          preferredListEl.appendChild(span);
+        });
+      }
+      preferredRaw.value = JSON.stringify(window.preferredPincodes);
+      pincodesCountEl.value = window.preferredPincodes.length;
+    }
+
+    // Initialize with empty list
+    renderPincodes();
+
+    fetchBtn.addEventListener('click', async () => {
+      const val = pincodeInput.value.trim();
+      if (!validatePincode(val)) { alert('Enter a valid 6-digit pincode'); return; }
+
+      fetchBtn.disabled = true;
+      fetchBtn.textContent = 'Fetching...';
+      
+      const offices = await fetchPostOffices(val);
+      fetchBtn.disabled = false;
+      fetchBtn.textContent = 'Fetch';
+      
+      if (offices.length === 0) {
+        alert('No locations found for this pincode');
+        return;
+      }
+
+      dropdownContainer.innerHTML = '';
+      const select = document.createElement('select');
+      offices.forEach((po, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = `${po.Name}, ${po.District}, ${po.State}`;
+        select.appendChild(opt);
+      });
+      dropdownContainer.appendChild(select);
+
+      const addBtn = document.createElement('button');
+      addBtn.type = 'button';
+      addBtn.textContent = 'Add Selected';
+      addBtn.style.marginLeft = '10px';
+      dropdownContainer.appendChild(addBtn);
+
+      addBtn.addEventListener('click', () => {
+        const chosen = offices[select.value];
+        if (!window.preferredPincodes.some(p => p.pincode === val && p.villageOrCity === chosen.Name)) {
+          window.preferredPincodes.push({
+            pincode: val,
+            villageOrCity: chosen.Name,
+            district: chosen.District,
+            state: chosen.State
+          });
+          renderPincodes();
+        }
+        pincodeInput.value = '';
+        dropdownContainer.innerHTML = '';
+      });
+    });
+
+    function validatePincode(p) {
+      return /^[0-9]{6}$/.test(p);
+    }
+
+    async function fetchPostOffices(pincode) {
+      try {
+        const res = await fetch(`https://api.postalpincode.in/pincode/${pincode}`);
+        const data = await res.json();
+        if (data[0].Status === "Success" && data[0].PostOffice) {
+          return data[0].PostOffice;
+        }
+      } catch(e) { 
+        console.error('Fetch failed', e); 
+      }
+      return [];
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      statusEl.textContent = 'Saving your registration...';
+      statusEl.className = '';
+
+      const data = {
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        mobile: document.getElementById('mobile').value.trim(),
+        dlNumber: document.getElementById('dl').value.trim(),
+        aadhar: document.getElementById('aadhar').value.trim(),
+        dob: document.getElementById('dob').value,
+        age: document.getElementById('age').value,
+        address: document.getElementById('address').value.trim(),
+        pincode: document.getElementById('pincode').value.trim(),
+        experience: document.getElementById('experience').value.trim(),
+        preferredPincodes: window.preferredPincodes || [],
+        createdAt: serverTimestamp()
+      };
+
+      try {
+        await addDoc(collection(db, 'deliveryagentrequests'), data);
+        statusEl.textContent = '✅ Registration submitted successfully! Our team will contact you shortly.';
+        statusEl.className = 'success';
+        form.reset();
+        window.preferredPincodes = [];
+        renderPincodes();
+        ageEl.value = '';
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = '❌ Error: ' + err.message;
+        statusEl.className = 'error';
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+  </script>
+
+</body>
+</html>

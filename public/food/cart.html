@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Cart — MultiLine</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-color: #4a6cfa;
+      --secondary-color: #f8faff;
+      --success-color: #28a745;
+      --danger-color: #dc3545;
+      --gold-color: #ffb400;
+      --text-color: #333;
+      --text-muted: #6c757d;
+      --shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--secondary-color); color: var(--text-color); min-height: 100vh; display: flex; flex-direction: column; }
+    .header { background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 1rem 0; }
+    .navbar-brand { font-weight: 700; font-size: 1.5rem; color: var(--primary-color); }
+    .container { flex: 1; padding: 2rem 1rem; max-width: 1200px; width: 100%; margin: 0 auto; }
+    .page-title { font-weight: 700; margin-bottom: 2rem; text-align: center; }
+    .cart-card { border-radius: 16px; background: #fff; box-shadow: var(--shadow); padding: 1.25rem; margin-bottom: 1rem; display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+    .cart-image { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+    .cart-info { flex: 1; min-width: 200px; }
+    .cart-item-name { font-weight: 600; margin-bottom: 0.25rem; }
+    .cart-item-restaurant { color: var(--text-muted); font-size: 0.875rem; display: flex; align-items: center; gap: 0.5rem; }
+    .cart-item-price { font-size: 0.875rem; }
+    .qty-controls { display: flex; align-items: center; gap: 0.5rem; margin: 0.5rem 0; }
+    .qty-btn { width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid #ddd; cursor: pointer; background: #f1f5f9; font-weight: 600; transition: all 0.2s ease; }
+    .qty-btn:hover { background: #e2e8f0; transform: scale(1.05); }
+    .qty-display { min-width: 40px; text-align: center; font-weight: 600; }
+    .cart-subtotal { font-weight: 700; font-size: 1.1rem; margin: 0 0.5rem; min-width: 80px; text-align: right; }
+    .remove-btn { padding: 0.5rem; border-radius: 8px; }
+    .cart-summary { background: #fff; border-radius: 16px; box-shadow: var(--shadow); padding: 1.5rem; margin-top: 2rem; }
+    .summary-title { font-weight: 700; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #eee; }
+    .gold { color: var(--gold-color); }
+    .btn-action { padding: 0.75rem 1.5rem; border-radius: 12px; font-weight: 600; transition: all 0.2s ease; }
+    .btn-action:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+    .empty-cart { text-align: center; padding: 3rem 1rem; }
+    .empty-cart i { font-size: 4rem; color: #ddd; margin-bottom: 1rem; }
+    .empty-cart p { color: var(--text-muted); margin-bottom: 2rem; }
+    .toast-container { position: fixed; bottom: 20px; right: 20px; z-index: 2000; display: flex; flex-direction: column; gap: 0.5rem; }
+    .toast { background: #fff; border-radius: 12px; box-shadow: 0 5px 20px rgba(0,0,0,0.15); padding: 1rem 1.25rem; display: flex; align-items: center; gap: 0.75rem; animation: fadeIn 0.3s ease; max-width: 350px; }
+    .toast-success i { color: var(--success-color); }
+    .toast-error i { color: var(--danger-color); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .footer { background: #fff; padding: 1.5rem 0; margin-top: auto; border-top: 1px solid #eee; }
+    .footer-content { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; text-align: center; }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-link { color: var(--text-muted); text-decoration: none; transition: color 0.2s ease; }
+    .footer-link:hover { color: var(--primary-color); }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-center">
+        <a class="navbar-brand" href="index.html">
+          <i class="fas fa-utensils me-2"></i>MultiLine
+        </a>
+        <div>
+          <a href="fooddashboard.html" class="btn btn-outline-primary btn-sm">
+            <i class="fas fa-store me-1"></i> Browse Menu
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <h2 class="page-title">🛒 Your Food Cart</h2>
+    <div id="cartList"></div>
+    <div id="cartSummary" class="cart-summary"></div>
+    <div class="action-buttons mt-4">
+      <a href="fooddashboard.html" class="btn btn-action btn-secondary">
+        <i class="fas fa-arrow-left me-2"></i> Continue Shopping
+      </a>
+      <a href="checkout.html" class="btn btn-action btn-success mt-2 mt-md-0 ms-md-2">
+        <i class="fas fa-credit-card me-2"></i> Proceed to Checkout
+      </a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-links">
+          <a href="#" class="footer-link">Terms of Service</a>
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <a href="#" class="footer-link">Contact Us</a>
+        </div>
+        <p class="text-muted small mb-0">© 2023 MultiLine. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById("toastContainer");
+      const toast = document.createElement("div");
+      toast.className = `toast toast-${type}`;
+      toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i><span>${msg}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => toast.remove(), 3000);
+    }
+  </script>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+  import { getFirestore, doc, getDoc, collection, getDocs } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+const firebaseConfig = {
+      apiKey: "AIzaSyCJ4T33_iDYz0RBCLP6AU10QTfOr6ycCts",
+      authDomain: "multiline-59141.firebaseapp.com",
+      projectId: "multiline-59141",
+      storageBucket: "multiline-59141.firebasestorage.app",
+      messagingSenderId: "355983086595",
+      appId: "1:355983086595:web:7248e240abd5f978a5aa36",
+      measurementId: "G-V46XB4P0CD"
+    };
+
+    
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  function distanceKm(lat1, lon1, lat2, lon2) {
+    const R = 6371;
+    const dLat = (lat2 - lat1) * Math.PI / 180;
+    const dLon = (lon2 - lon1) * Math.PI / 180;
+    const a = Math.sin(dLat / 2) ** 2 +
+              Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+              Math.sin(dLon / 2) ** 2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function calculateRoute(userLoc, restaurants, freeRestaurantName) {
+    let totalDist = 0;
+    let current = { lat: userLoc.latitude, lon: userLoc.longitude };
+    let remaining = [...restaurants];
+
+    while (remaining.length > 0) {
+      let nearestIndex = 0;
+      let nearestDist = Infinity;
+      for (let i = 0; i < remaining.length; i++) {
+        const r = remaining[i];
+        const d = distanceKm(current.lat, current.lon, r.latitude, r.longitude);
+        if (d < nearestDist) {
+          nearestDist = d;
+          nearestIndex = i;
+        }
+      }
+      const chosen = remaining[nearestIndex];
+      if (chosen.name === freeRestaurantName && remaining.length > 1) {
+        nearestDist = 0; // free leg for this restaurant
+      }
+      totalDist += nearestDist;
+      current = { lat: chosen.latitude, lon: chosen.longitude };
+      remaining.splice(nearestIndex, 1);
+    }
+    return totalDist;
+  }
+
+  async function loadCart() {
+    const list = document.getElementById("cartList");
+    const summary = document.getElementById("cartSummary");
+    const cart = JSON.parse(localStorage.getItem("foodCart") || "[]");
+
+    if (cart.length === 0) {
+      list.innerHTML = `
+        <div class="empty-cart">
+          <i class="fas fa-shopping-cart"></i>
+          <h4 class="text-muted">Your cart is empty</h4>
+          <p>Looks like you haven't added any items to your cart yet.</p>
+          <a href="fooddashboard.html" class="btn btn-primary btn-action">
+            <i class="fas fa-utensils me-2"></i> Browse Food Items
+          </a>
+        </div>`;
+      summary.innerHTML = "";
+      return;
+    }
+
+    let total = 0;
+    list.innerHTML = "";
+    const subtotalByRestaurant = {};
+
+    cart.forEach(item => {
+      const subtotal = item.price * item.qty;
+      subtotalByRestaurant[item.restaurant] = (subtotalByRestaurant[item.restaurant] || 0) + subtotal;
+      total += subtotal;
+    });
+
+    // ✅ Pick restaurant with highest subtotal ≥ 299
+    let freeRestaurantName = null;
+    let maxSubtotal = 0;
+    for (const rName in subtotalByRestaurant) {
+      if (subtotalByRestaurant[rName] >= 299 && subtotalByRestaurant[rName] > maxSubtotal) {
+        maxSubtotal = subtotalByRestaurant[rName];
+        freeRestaurantName = rName;
+      }
+    }
+
+    cart.forEach((item, index) => {
+      const subtotal = item.price * item.qty;
+      const freeDelivery = (item.restaurant === freeRestaurantName);
+      list.innerHTML += `
+        <div class="cart-card">
+          <img src="${item.image || 'https://via.placeholder.com/80'}" class="cart-image" alt="${item.dishname}">
+          <div class="cart-info">
+            <h6 class="cart-item-name">${item.dishname}</h6>
+            <p class="cart-item-restaurant mb-0">
+              ${item.restaurant}
+              ${freeDelivery ? '<span class="badge bg-success">Free Delivery Applied</span>' : ''}
+            </p>
+            <p class="cart-item-price mb-0">₹${item.price} each</p>
+          </div>
+          <div class="cart-item-controls">
+            <div class="qty-controls">
+              <div class="qty-btn" onclick="updateQty(${index}, -1)">-</div>
+              <span class="qty-display">${item.qty}</span>
+              <div class="qty-btn" onclick="updateQty(${index}, 1)">+</div>
+            </div>
+            <div class="cart-subtotal">₹${subtotal}</div>
+            <button class="btn remove-btn btn-outline-danger" onclick="removeItem(${index})">
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>`;
+    });
+
+    // === Delivery Fee Calculation ===
+    let deliveryFee = 0, actualDeliveryFee = 0, isGold = false, routeDist = 0;
+
+    try {
+      const mobile = localStorage.getItem("mobile");
+      if (mobile) {
+        const userSnap = await getDoc(doc(db, "users", mobile));
+        if (userSnap.exists()) {
+          const userLoc = userSnap.data().recentlocation;
+          if (userLoc?.latitude && userLoc?.longitude) {
+            const restSnap = await getDocs(collection(db, "restaurants"));
+            const cartRestaurants = [];
+
+            cart.forEach(item => {
+              restSnap.forEach(r => {
+                const data = r.data();
+                if (data.name === item.restaurant && data.latitude && data.longitude) {
+                  if (!cartRestaurants.find(cr => cr.name === data.name)) {
+                    cartRestaurants.push(data);
+                  }
+                }
+              });
+            });
+
+            if (cartRestaurants.length > 0) {
+              routeDist = calculateRoute(userLoc, cartRestaurants, freeRestaurantName);
+              let tempFee = (routeDist * 10) + (cartRestaurants.length * 5);
+              if (tempFee > 100) {
+                isGold = true;
+                actualDeliveryFee = (routeDist * 7) + (cartRestaurants.length * 4);
+              } else {
+                actualDeliveryFee = tempFee;
+              }
+              deliveryFee = Math.min(actualDeliveryFee, 70);
+            }
+          }
+        }
+      }
+    } catch (err) {
+      console.error("Delivery fee calc error:", err);
+    }
+
+    summary.innerHTML = `
+      <h5 class="summary-title ${isGold ? 'gold' : ''}">
+        Order Summary ${isGold ? '✨ Gold ✨' : ''}
+      </h5>
+      <div class="d-flex justify-content-between mb-2">
+        <span>Subtotal:</span>
+        <span>₹${total}</span>
+      </div>
+      <div class="d-flex justify-content-between mb-2">
+        <span>Delivery Distance:</span>
+        <span>${routeDist.toFixed(2)} km</span>
+      </div>
+      <div class="d-flex justify-content-between mb-2">
+        <span>Delivery Fee:</span>
+        <span>₹${deliveryFee.toFixed(2)}</span>
+      </div>
+      <hr>
+      <div class="d-flex justify-content-between fw-bold fs-5 ${isGold ? 'gold' : ''}">
+        <span>Total:</span>
+        <span>₹${(total + deliveryFee).toFixed(2)}</span>
+      </div>`;
+  }
+
+  window.updateQty = function(index, change) {
+    const cart = JSON.parse(localStorage.getItem("foodCart") || "[]");
+    if (!cart[index]) return;
+    cart[index].qty += change;
+    if (cart[index].qty <= 0) {
+      const removed = cart[index].dishname;
+      cart.splice(index, 1);
+      localStorage.setItem("foodCart", JSON.stringify(cart));
+      showToast(`${removed} removed from cart`);
+    } else {
+      localStorage.setItem("foodCart", JSON.stringify(cart));
+      showToast("Cart updated");
+    }
+    loadCart();
+  };
+
+  window.removeItem = function(index) {
+    const cart = JSON.parse(localStorage.getItem("foodCart") || "[]");
+    if (!cart[index]) return;
+    const removed = cart[index].dishname;
+    cart.splice(index, 1);
+    localStorage.setItem("foodCart", JSON.stringify(cart));
+    showToast(`${removed} removed from cart`);
+    loadCart();
+  };
+
+  document.addEventListener('DOMContentLoaded', loadCart);
+</script>
+
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Online Services Portal</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f4f6f8;
+    }
+    header {
+      background: linear-gradient(to right, #007bff, #00c6ff);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.2em;
+    }
+    header p {
+      margin-top: 10px;
+      font-size: 1em;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .card-link {
+      text-decoration: none;
+      color: inherit;
+    }
+    .card {
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+    .card h3 {
+      margin-bottom: 10px;
+      color: #007bff;
+    }
+    .card p {
+      font-size: 14px;
+      color: #555;
+    }
+    .back-button {
+      display: block;
+      margin: 30px auto;
+      width: fit-content;
+      padding: 10px 20px;
+      background: #007bff;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+    .back-button:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Online Services Portal</h1>
+    <p>Access all your essential services in one place</p>
+  </header>
+
+  <div class="container">
+    <a href="aadharservices.html" target="_blank" class="card-link">
+      <div class="card">
+        <h3>Aadhaar Services</h3>
+        <p>Update details, download e-Aadhaar, locate enrollment centers.</p>
+      </div>
+    </a>
+    <a href="pancardservices.html" target="_blank" class="card-link">
+      <div class="card">
+        <h3>PAN Card Services</h3>
+        <p>Apply for new PAN, check status, download e-PAN.</p>
+      </div>
+    </a>
+    <a href="booksimcard.html" target="_blank" class="card-link">
+      <div class="card">
+        <h3>Book SIM Card or Wi-Fi</h3>
+        <p>Choose your telecom provider and book a new SIM or Wi-Fi online.</p>
+      </div>
+    </a>
+    <a href="recharge.html" target="_blank" class="card-link">
+      <div class="card">
+        <h3>Mobile Recharge</h3>
+        <p>Recharge prepaid plans or pay postpaid bills instantly.</p>
+      </div>
+    </a>
+    <a href="https://www.bharatbillpay.com" target="_blank" class="card-link">
+      <div class="card">
+        <h3>Electricity Bill</h3>
+        <p>Pay your electricity bills securely and on time.</p>
+      </div>
+    </a>
+    <a href="https://www.irctc.co.in" target="_blank" class="card-link">
+      <div class="card">
+        <h3>Train Booking</h3>
+        <p>Book train tickets, check PNR status, and train schedules.</p>
+      </div>
+    </a>
+  </div>
+
+  <a href="../dashboard.html" class="back-button"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+</body>
+</html>

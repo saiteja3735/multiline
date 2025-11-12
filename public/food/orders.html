@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Orders — MultiLine</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* (same CSS as before, unchanged) */
+
+       :root {
+      --primary: #4a6cfa;
+      --primary-light: #eef2ff;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --info: #3b82f6;
+      --purple: #8b5cf6;
+      --danger: #ef4444;
+      --gray-100: #f8faff;
+      --gray-200: #e5e7eb;
+      --gray-300: #d1d5db;
+      --gray-400: #9ca3af;
+      --gray-500: #6b7280;
+      --gray-600: #4b5563;
+      --gray-700: #374151;
+      --gray-800: #1f2937;
+      --gray-900: #111827;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--gray-100);
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      color: var(--gray-800);
+    }
+
+    header {
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    main {
+      flex: 1;
+      padding: 24px 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .page-title {
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      color: var(--gray-800);
+    }
+
+    /* Filters and Sorting */
+    .orders-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: white;
+      border: 1px solid var(--gray-300);
+      border-radius: 20px;
+      padding: 0.5rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--gray-600);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .sort-select {
+      border: 1px solid var(--gray-300);
+      border-radius: 8px;
+      padding: 0.5rem;
+      font-size: 0.875rem;
+      background: white;
+    }
+
+    /* Order Cards */
+    .order-card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 24px;
+      margin-bottom: 1.5rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: fadeIn 0.4s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .order-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    }
+
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .order-id {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    .order-date {
+      font-size: 0.875rem;
+      color: var(--gray-500);
+      margin-top: 4px;
+    }
+
+    .status-container {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    .status-badge {
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .status-pending { background: var(--warning); }
+    .status-preparing { background: var(--info); }
+    .status-out { background: var(--purple); }
+    .status-delivered { background: var(--success); }
+    .status-cancelled { background: var(--danger); }
+
+    .gold-badge {
+      background: linear-gradient(45deg, #facc15, #f59e0b);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #fff;
+      margin-top: 8px;
+    }
+
+    /* Order Progress */
+    .order-progress {
+      margin: 16px 0;
+      padding: 12px 0;
+      position: relative;
+    }
+
+    .progress-steps {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .progress-steps::before {
+      content: '';
+      position: absolute;
+      top: 12px;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--gray-200);
+      z-index: 1;
+    }
+
+    .progress-bar {
+      position: absolute;
+      top: 12px;
+      left: 0;
+      height: 4px;
+      background: var(--primary);
+      z-index: 2;
+      transition: width 0.5s ease;
+    }
+
+    .step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 3;
+    }
+
+    .step-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: white;
+      border: 2px solid var(--gray-300);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      margin-bottom: 8px;
+      position: relative;
+    }
+
+    .step.active .step-icon {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: white;
+    }
+
+    .step.completed .step-icon {
+      background: var(--success);
+      border-color: var(--success);
+      color: white;
+    }
+
+    .step-label {
+      font-size: 0.75rem;
+      color: var(--gray-500);
+      text-align: center;
+      position: absolute;
+      bottom: -20px;
+      white-space: nowrap;
+    }
+
+    .step.active .step-label,
+    .step.completed .step-label {
+      color: var(--gray-700);
+      font-weight: 500;
+    }
+
+    /* Order Items */
+    .order-items-toggle {
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-weight: 600;
+      padding: 8px 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0;
+    }
+
+    .order-items {
+      border-top: 1px solid var(--gray-200);
+      margin-top: 12px;
+      padding-top: 16px;
+      display: none;
+    }
+
+    .order-items.expanded {
+      display: block;
+      animation: slideDown 0.3s ease;
+    }
+
+    .order-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding: 8px 0;
+    }
+
+    .order-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .order-item-info {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      flex: 1;
+    }
+
+    .order-item img {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .order-item-details {
+      flex: 1;
+    }
+
+    .order-item-name {
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .order-item-restaurant {
+      font-size: 0.875rem;
+      color: var(--gray-500);
+    }
+
+    .order-item-price {
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .order-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+      padding: 16px;
+      background: var(--gray-100);
+      border-radius: 8px;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .meta-label {
+      font-size: 0.75rem;
+      color: var(--gray-500);
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-weight: 500;
+    }
+
+    .order-total {
+      font-weight: 700;
+      text-align: right;
+      margin-top: 16px;
+      font-size: 1.2rem;
+      color: var(--gray-800);
+      border-top: 1px solid var(--gray-200);
+      padding-top: 16px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--gray-500);
+    }
+    
+    .empty-state i {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+      color: var(--gray-300);
+    }
+    
+    .empty-state h4 {
+      margin-bottom: 0.5rem;
+      color: var(--gray-600);
+    }
+    
+    .empty-state p {
+      margin-bottom: 1.5rem;
+    }
+
+    /* Loading Spinner */
+    .loading {
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+    
+    .spinner-border {
+      width: 3rem;
+      height: 3rem;
+      color: var(--primary);
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; max-height: 0; }
+      to { opacity: 1; max-height: 1000px; }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+      100% { transform: scale(1); }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .orders-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      
+      .filter-group {
+        justify-content: center;
+      }
+      
+      .order-header {
+        flex-direction: column;
+        gap: 12px;
+      }
+      
+      .status-container {
+        align-items: flex-start;
+      }
+      
+      .order-meta {
+        grid-template-columns: 1fr;
+      }
+      
+      .progress-steps {
+        gap: 4px;
+      }
+      
+      .step-label {
+        font-size: 0.65rem;
+        bottom: -18px;
+      }
+    }
+
+    /* Refresh indicator */
+    .refreshing {
+      position: fixed;
+      top: 80px;
+      right: 20px;
+      background: var(--primary);
+      color: white;
+      padding: 8px 12px;
+      border-radius: 20px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      display: none;
+      align-items: center;
+      gap: 8px;
+      z-index: 99;
+      animation: pulse 1s infinite;
+    }
+    
+    .refreshing.show {
+      display: flex;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container d-flex justify-content-between align-items-center">
+      <a class="navbar-brand" href="fooddashboard.html">
+        <i class="fas fa-utensils me-2"></i>MultiLine
+      </a>
+      <a href="fooddashboard.html" class="btn btn-outline-primary btn-sm">
+        <i class="fas fa-store me-1"></i> Browse Menu
+      </a>
+    </div>
+  </header>
+
+  <!-- Refresh Indicator -->
+  <div class="refreshing" id="refreshIndicator">
+    <i class="fas fa-sync-alt fa-spin"></i> Updating orders...
+  </div>
+
+  <!-- Main Content -->
+  <main>
+    <h2 class="page-title"><i class="fas fa-clipboard-list me-2"></i>Your Orders</h2>
+    
+    <div class="orders-controls">
+      <div class="filter-group">
+        <button class="filter-btn active" data-filter="all">All Orders</button>
+        <button class="filter-btn" data-filter="pending">Pending</button>
+        <button class="filter-btn" data-filter="preparing">Preparing</button>
+        <button class="filter-btn" data-filter="out">Out for Delivery</button>
+        <button class="filter-btn" data-filter="delivered">Delivered</button>
+      </div>
+      
+      <select class="sort-select" id="sortSelect">
+        <option value="newest">Newest First</option>
+        <option value="oldest">Oldest First</option>
+        <option value="price-high">Total: High to Low</option>
+        <option value="price-low">Total: Low to High</option>
+      </select>
+    </div>
+    
+    <div id="ordersList"></div>
+  </main>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+  import { getFirestore, collection, getDocs, query, where, onSnapshot } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+const firebaseConfig = {
+      apiKey: "AIzaSyCJ4T33_iDYz0RBCLP6AU10QTfOr6ycCts",
+      authDomain: "multiline-59141.firebaseapp.com",
+      projectId: "multiline-59141",
+      storageBucket: "multiline-59141.firebasestorage.app",
+      messagingSenderId: "355983086595",
+      appId: "1:355983086595:web:7248e240abd5f978a5aa36",
+      measurementId: "G-V46XB4P0CD"
+    };
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  const urlParams = new URLSearchParams(location.search);
+  let mobile = urlParams.get("mobile") || localStorage.getItem("mobile");
+
+  if (!mobile) {
+    window.location.href = "login.html";
+  } else {
+    localStorage.setItem("mobile", mobile);
+  }
+
+  let allOrders = [];
+  let currentFilter = "all";
+  let currentSort = "newest";
+
+  const ordersList = document.getElementById("ordersList");
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const sortSelect = document.getElementById("sortSelect");
+  const refreshIndicator = document.getElementById("refreshIndicator");
+
+  filterButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterButtons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentFilter = btn.dataset.filter;
+      renderOrders();
+    });
+  });
+
+  sortSelect.addEventListener("change", () => {
+    currentSort = sortSelect.value;
+    renderOrders();
+  });
+
+  async function loadOrders() {
+    ordersList.innerHTML = `
+      <div class="loading">
+        <div class="spinner-border" role="status"></div>
+        <p class="text-muted mt-2">Loading your orders...</p>
+      </div>`;
+
+    try {
+      const q = query(collection(db, "foodorders"), where("user.mobile", "==", mobile));
+      const snapshot = await getDocs(q);
+
+      if (snapshot.empty) {
+        showEmptyState();
+        return;
+      }
+
+      allOrders = [];
+      snapshot.forEach(docSnap => {
+        allOrders.push({ id: docSnap.id, ...docSnap.data() });
+      });
+
+      renderOrders();
+      setupRealTimeListener();
+    } catch (err) {
+      console.error("Error loading orders:", err);
+      ordersList.innerHTML = `
+        <div class="empty-state">
+          <i class="fas fa-exclamation-triangle"></i>
+          <h4>Failed to Load Orders</h4>
+          <p>Please check your connection and try again.</p>
+          <button class="btn btn-primary mt-3" onclick="loadOrders()">
+            <i class="fas fa-refresh me-2"></i>Retry
+          </button>
+        </div>`;
+    }
+  }
+
+  function setupRealTimeListener() {
+    const q = query(collection(db, "foodorders"), where("user.mobile", "==", mobile));
+    
+    onSnapshot(q, (snapshot) => {
+      refreshIndicator.classList.add('show');
+      setTimeout(() => {
+        refreshIndicator.classList.remove('show');
+      }, 2000);
+      
+      allOrders = [];
+      snapshot.forEach(docSnap => {
+        allOrders.push({ id: docSnap.id, ...docSnap.data() });
+      });
+      
+      renderOrders();
+    });
+  }
+
+  function showEmptyState() {
+    ordersList.innerHTML = `
+      <div class="empty-state">
+        <i class="fas fa-box-open"></i>
+        <h4>No Orders Found</h4>
+        <p>You haven't placed any orders yet.</p>
+        <a href="fooddashboard.html" class="btn btn-primary mt-3">
+          <i class="fas fa-utensils me-2"></i>Browse Restaurants
+        </a>
+      </div>`;
+  }
+
+  function filterOrders() {
+    let filtered = [...allOrders];
+    
+    if (currentFilter !== "all") {
+      filtered = filtered.filter(order => {
+        const status = order.status?.toLowerCase() || "pending";
+        return status.includes(currentFilter);
+      });
+    }
+    
+    switch(currentSort) {
+      case "newest":
+        filtered.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+        break;
+      case "oldest":
+        filtered.sort((a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
+        break;
+      case "price-high":
+        filtered.sort((a, b) => (b.total || 0) - (a.total || 0));
+        break;
+      case "price-low":
+        filtered.sort((a, b) => (a.total || 0) - (b.total || 0));
+        break;
+    }
+    
+    return filtered;
+  }
+
+  function getProgressStatus(order) {
+    const status = order.status || "Pending";
+    const steps = [
+      { status: "pending", label: "Order Placed", icon: "fa-clock" },
+      { status: "preparing", label: "Preparing", icon: "fa-utensils" },
+      { status: "out", label: "Out for Delivery", icon: "fa-motorcycle" },
+      { status: "delivered", label: "Delivered", icon: "fa-check" }
+    ];
+    
+    const currentIndex = steps.findIndex(step => status.toLowerCase().includes(step.status));
+    const progressPercent = currentIndex >= 0 ? (currentIndex / (steps.length - 1)) * 100 : 0;
+    
+    return { steps, currentIndex, progressPercent };
+  }
+
+  function renderOrders() {
+    const filteredOrders = filterOrders();
+    
+    if (!filteredOrders.length) {
+      ordersList.innerHTML = `
+        <div class="empty-state">
+          <i class="fas fa-filter"></i>
+          <h4>No Orders Match Your Filter</h4>
+          <p>Try changing your filter criteria.</p>
+        </div>`;
+      return;
+    }
+
+    ordersList.innerHTML = "";
+    filteredOrders.forEach(order => {
+      const status = order.status || "Pending";
+
+      let date = "N/A";
+      if (order.createdAt?.toDate) {
+        date = order.createdAt.toDate().toLocaleString();
+      } else if (order.createdAt?.seconds) {
+        date = new Date(order.createdAt.seconds * 1000).toLocaleString();
+      }
+
+      let statusClass = "status-pending";
+      if (status === "Preparing") statusClass = "status-preparing";
+      else if (status === "Out for Delivery") statusClass = "status-out";
+      else if (status === "Delivered") statusClass = "status-delivered";
+      else if (status === "Cancelled") statusClass = "status-cancelled";
+
+      const progress = getProgressStatus(order);
+      
+      let itemsHtml = "";
+      if (order.items && Array.isArray(order.items)) {
+        order.items.forEach(it => {
+          itemsHtml += `
+            <div class="order-item">
+              <div class="order-item-info">
+                <img src="${it.image || it.img || 'https://via.placeholder.com/60?text=Food'}" alt="${it.dishname}" onerror="this.src='https://via.placeholder.com/60?text=Food'">
+                <div class="order-item-details">
+                  <div class="order-item-name">${it.dishname}</div>
+                  <div class="order-item-restaurant">${it.restaurant || ""}</div>
+                </div>
+              </div>
+              <div class="order-item-price">₹${Math.ceil((it.price || 0) * (it.qty || 1))}</div>
+            </div>`;
+        });
+      }
+
+      const orderElement = document.createElement('div');
+      orderElement.className = 'order-card';
+      orderElement.innerHTML = `
+        <div class="order-header">
+          <div>
+            <div class="order-id">Order #${order.id.substring(0, 8)}</div>
+            <div class="order-date">${date}</div>
+            ${order.isGold ? '<span class="gold-badge">✨ Gold Member</span>' : ''}
+          </div>
+          <div class="status-container">
+            <span class="status-badge ${statusClass}">${status}</span>
+          </div>
+        </div>
+
+        <div class="order-progress">
+          <div class="progress-steps">
+            <div class="progress-bar" style="width: ${progress.progressPercent}%"></div>
+            ${progress.steps.map((step, index) => `
+              <div class="step ${index < progress.currentIndex ? 'completed' : ''} ${index === progress.currentIndex ? 'active' : ''}">
+                <div class="step-icon">
+                  <i class="fas ${step.icon}"></i>
+                </div>
+                <div class="step-label">${step.label}</div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <button class="order-items-toggle">
+          <span>View Items</span>
+          <i class="fas fa-chevron-down"></i>
+        </button>
+        
+        <div class="order-items">${itemsHtml}</div>
+
+        <div class="order-meta">
+          <div class="meta-item">
+            <span class="meta-label">Delivery Address</span>
+            <span class="meta-value">${order.user?.address || "N/A"}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Distance</span>
+            <span class="meta-value">${order.distance ? order.distance.toFixed(2) + " km" : "N/A"}</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Delivery Fee</span>
+            <span class="meta-value">₹${order.deliveryFee || 0}</span>
+          </div>
+          ${status !== "Delivered" ? `
+          <div class="meta-item">
+            <span class="meta-label">Delivery OTP</span>
+            <span class="meta-value">${order.otp || "N/A"}</span>
+          </div>` : ""}
+        </div>
+
+        <div class="order-total">Total: ₹${order.total || 0}</div>
+
+        <div class="actions">
+          ${status === "Pending" ? `
+            <button class="btn btn-outline-danger btn-sm" onclick="cancelOrder('${order.id}')">
+              <i class="fas fa-times me-1"></i> Cancel Order
+            </button>
+          ` : ""}
+          ${status === "Delivered" ? `` : ""}
+          ${status === "Out for Delivery" ? `
+            <button class="btn btn-outline-primary btn-sm" onclick="trackOrder('${order.id}')">
+              <i class="fas fa-map-marker-alt me-1"></i> Track Order
+            </button>
+          ` : ""}
+        </div>`;
+      
+      ordersList.appendChild(orderElement);
+      
+      const toggleBtn = orderElement.querySelector('.order-items-toggle');
+      const itemsContainer = orderElement.querySelector('.order-items');
+      
+      toggleBtn.addEventListener('click', () => {
+        itemsContainer.classList.toggle('expanded');
+        if (itemsContainer.classList.contains('expanded')) {
+          toggleBtn.innerHTML = '<span>Hide Items</span> <i class="fas fa-chevron-up"></i>';
+        } else {
+          toggleBtn.innerHTML = '<span>View Items</span> <i class="fas fa-chevron-down"></i>';
+        }
+      });
+    });
+  }
+
+  window.cancelOrder = function(orderId) {
+    if (confirm("Are you sure you want to cancel this order?")) {
+      alert(`Order ${orderId} cancellation requested. This would connect to Firebase in a real app.`);
+    }
+  };
+  
+  window.reorder = function(orderId) {
+    alert(`Reorder functionality for ${orderId} would be implemented here.`);
+  };
+  
+  window.rateOrder = function(orderId) {
+    alert(`Rating functionality for ${orderId} would be implemented here.`);
+  };
+  
+  window.trackOrder = function(orderId) {
+    alert(`Tracking functionality for ${orderId} would be implemented here.`);
+  };
+
+  document.addEventListener("DOMContentLoaded", () => {
+    loadOrders();
+  });
+</script>
+</body>
+</html>

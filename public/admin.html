@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MultiLine — Unified Admin</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --primary:#2563eb; --primary-dark:#1d4ed8;
+      --bg:#f8fafc; --card:#fff; --muted:#6b7280; --text:#111827;
+      --border:#e5e7eb; --shadow:0 6px 20px rgba(0,0,0,.06); --shadow-lg:0 8px 28px rgba(0,0,0,.12);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text)}
+    .wrapper { display:flex; min-height:100vh; }
+    .sidebar{width:260px;background:linear-gradient(135deg,#111827 0%, #1f2937 100%);color:#fff;padding:22px 16px;position:fixed;top:0;left:0;bottom:0;overflow:auto}
+    .brand { display:flex; align-items:center; gap:10px; margin-bottom:18px }
+    .brand img { height:44px }
+    .nav a{display:block;padding:10px 12px;margin:6px 0;border-radius:10px;color:#fff;text-decoration:none}
+    .nav a:hover, .nav a.active{background:rgba(255,255,255,0.06)}
+    .main{margin-left:260px;flex:1;padding:22px}
+    h1,h2,h3{margin:0 0 10px}
+    .card-panel{background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow);margin-bottom:16px}
+    .grid-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}
+    .stat-card{background:#fff;border-radius:12px;padding:14px;box-shadow:0 4px 10px rgba(0,0,0,.06);text-align:center}
+    table img{width:60px;height:60px;object-fit:cover;border-radius:8px}
+    .muted{color:var(--muted);font-size:13px}
+    .btn-small{padding:6px 10px;font-size:13px;border-radius:8px}
+    .modal .box{padding:18px}
+    .toast{position:fixed;right:20px;bottom:20px;background:#111827;color:#fff;padding:12px 14px;border-radius:12px;opacity:0;transform:translateY(12px);transition:.25s;z-index:2000}
+    .toast.show{opacity:1;transform:none}
+    .hidden{display:none!important}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+    .chip{padding:8px 12px;border-radius:20px;background:#e5e7eb;cursor:pointer}
+    .chip.active{background:linear-gradient(135deg,#6a11cb 0%,#2575fc 100%);color:#fff}
+    .table-wrap{overflow:auto;border:1px solid var(--border);border-radius:10px;background:#fff;padding:8px}
+    .map-picker { width:100%; height:400px; border-radius:8px; overflow:hidden; }
+    @media (max-width:900px){ .sidebar{width:60px;padding:10px} .main{margin-left:60px;padding:12px} .nav a span{display:none} .brand img{display:none} }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="https://res.cloudinary.com/dai1kdjom/image/upload/v1756625852/image_eurmpc.png" alt="logo">
+        <div>
+          <div style="font-weight:700">MultiLine Admin</div>
+          <div class="muted" style="font-size:12px">Signed in as Admin</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#overview" data-section="overview" class="active"><i class="fa-solid fa-chart-bar"></i> <span> Overview</span></a>
+        <a href="#medical" data-section="medical"><i class="fa-solid fa-pills"></i> <span> Medical</span></a>
+        <a href="#restaurants" data-section="restaurants"><i class="fa-solid fa-store"></i> <span> Restaurants</span></a>
+        <a href="#foodorders" data-section="foodorders"><i class="fa-solid fa-box"></i> <span> Food Orders</span></a>
+        <a href="#orders" data-section="orders"><i class="fa-solid fa-file-invoice"></i> <span> All Orders</span></a>
+        <a href="#users" data-section="users"><i class="fa-solid fa-users"></i> <span> Users</span></a>
+      </nav>
+    </aside>
+
+    <main class="main">
+      <!-- Overview -->
+      <section id="overview" class="section">
+        <h2>Dashboard Overview</h2>
+        <div class="grid-stats">
+          <div class="stat-card"><h3 id="countUsers">0</h3><p class="muted">Users</p></div>
+          <div class="stat-card"><h3 id="countRestaurants">0</h3><p class="muted">Restaurants</p></div>
+          <div class="stat-card"><h3 id="countFoodOrders">0</h3><p class="muted">Food Orders</p></div>
+          <div class="stat-card"><h3 id="countMedOrders">0</h3><p class="muted">Medical Orders</p></div>
+        </div>
+      </section>
+
+      <!-- Medical section -->
+      <section id="medical" class="section hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h3>Medical — Manage</h3>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-primary btn-sm" id="btnAddMed"><i class="fa fa-plus"></i> Medicine</button>
+            <button class="btn btn-outline-secondary btn-sm" id="btnAddDoc"><i class="fa fa-plus"></i> Doctor</button>
+            <button class="btn btn-outline-secondary btn-sm" id="btnAddOp"><i class="fa fa-plus"></i> OP Entry</button>
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <h5>Medicines</h5>
+          <input id="searchMed" class="form-control mb-2" placeholder="Search medicines...">
+          <div class="table-wrap">
+            <table class="table table-sm" id="tableMeds">
+              <thead><tr><th>Image</th><th>Name</th><th>Price</th><th>Category</th><th>Description</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <h5>Online Consultations (Doctors)</h5>
+          <input id="searchDocs" class="form-control mb-2" placeholder="Search doctors...">
+          <div class="table-wrap">
+            <table class="table table-sm" id="tableDocs">
+              <thead><tr><th>Doctor</th><th>Specialisation</th><th>Hospital</th><th>Pincode</th><th>Fee</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <h5>OP Booking Entries</h5>
+          <input id="searchOp" class="form-control mb-2" placeholder="Search OP entries...">
+          <div class="table-wrap">
+            <table class="table table-sm" id="tableOp">
+              <thead><tr><th>Hospital</th><th>Doctor</th><th>Timings</th><th>Pincode</th><th>Fee</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Restaurants -->
+      <section id="restaurants" class="section hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h3>Restaurants & Menu</h3>
+          <button class="btn btn-primary btn-sm" id="btnAddRestaurant"><i class="fa fa-plus"></i> Add Restaurant</button>
+        </div>
+        <div class="card-panel">
+          <input id="searchRestaurants" class="form-control mb-2" placeholder="Search restaurants...">
+          <div class="table-wrap">
+            <!-- Added Latitude & Longitude columns -->
+            <table class="table table-sm" id="tableRestaurants">
+              <thead><tr><th>Image</th><th>Name</th><th>Pincode</th><th>Address</th><th>Rating</th><th>Latitude</th><th>Longitude</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Food orders -->
+      <section id="foodorders" class="section hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h3>Food Orders</h3>
+          <div style="display:flex;gap:8px">
+            <input id="filterFoodOrders" class="form-select form-select-sm" style="width:180px" >
+            <button class="btn btn-outline-secondary btn-sm" id="exportFoodOrders">Export</button>
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <input id="searchFoodOrders" class="form-control mb-2" placeholder="Search food orders...">
+          <div class="table-wrap">
+            <table class="table table-sm" id="tableFoodOrders">
+              <thead><tr><th>Order ID</th><th>Customer</th><th>Mobile</th><th>Total</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- All Orders (medical + other) -->
+      <section id="orders" class="section hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h3>All Orders (Medical & Others)</h3>
+          <div style="display:flex;gap:8px">
+            <select id="filterAllOrders" class="form-select form-select-sm" style="width:180px">
+              <option value="all">All statuses</option><option>Pending</option><option>Paid</option><option>Completed</option><option>Cancelled</option>
+            </select>
+            <button class="btn btn-outline-secondary btn-sm" id="exportAllOrders">Export</button>
+          </div>
+        </div>
+
+        <div class="card-panel">
+          <input id="searchAllOrders" class="form-control mb-2" placeholder="Search orders...">
+          <div class="table-wrap">
+            <table class="table table-sm" id="tableAllOrders">
+              <thead><tr><th>ID</th><th>Type</th><th>Mobile</th><th>Summary</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Users -->
+      <section id="users" class="section hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <h3>Users</h3>
+          <button class="btn btn-primary btn-sm" id="btnAddUser"><i class="fa fa-plus"></i> Add User</button>
+        </div>
+
+        <div class="card-panel">
+          <input id="searchUsers" class="form-control mb-2" placeholder="Search users...">
+          <div class="table-wrap">
+            <table class="table table-sm" id="tableUsers">
+              <thead><tr><th>Mobile (ID)</th><th>Name</th><th>Email</th><th>Pincode</th><th>Actions</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modals (combined) -->
+
+  <!-- MEDICINE modal -->
+  <div class="modal" tabindex="-1" id="modalMed">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title">Add / Edit Medicine</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <div class="row g-2">
+            <div class="col-md-6"><input id="m_pname" class="form-control" placeholder="Name"></div>
+            <div class="col-md-3"><input id="m_pprice" type="number" class="form-control" placeholder="Price"></div>
+            <div class="col-md-3"><input id="m_originalPrice" type="number" class="form-control" placeholder="Original price"></div>
+            <div class="col-md-6"><input id="m_category" class="form-control" placeholder="Category"></div>
+            <div class="col-md-6"><input id="m_pimg" class="form-control" placeholder="Image URL"></div>
+            <div class="col-12"><textarea id="m_pdescription" class="form-control" rows="3" placeholder="Description"></textarea></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button id="saveMedBtn" class="btn btn-primary">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DOCTOR modal -->
+  <div class="modal" tabindex="-1" id="modalDoc">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title">Add / Edit Doctor</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <div class="row g-2">
+            <div class="col-md-6"><input id="d_doctorName" class="form-control" placeholder="Doctor name"></div>
+            <div class="col-md-6"><input id="d_specialisation" class="form-control" placeholder="Specialisation"></div>
+            <div class="col-md-6"><input id="d_hospitalName" class="form-control" placeholder="Hospital"></div>
+            <div class="col-md-3"><input id="d_pincode" class="form-control" placeholder="Pincode"></div>
+            <div class="col-md-3"><input id="d_fee" type="number" class="form-control" placeholder="Fee"></div>
+            <div class="col-md-6"><input id="d_doctorImgUrl" class="form-control" placeholder="Doctor image URL"></div>
+            <div class="col-md-6"><input id="d_hospitalImgUrl" class="form-control" placeholder="Hospital image URL"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button id="saveDocBtn" class="btn btn-primary">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- OP modal -->
+  <div class="modal" tabindex="-1" id="modalOp">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title">Add / Edit OP Entry</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <div class="row g-2">
+            <div class="col-md-6"><input id="o_hospitalName" class="form-control" placeholder="Hospital"></div>
+            <div class="col-md-6"><input id="o_doctorName" class="form-control" placeholder="Doctor"></div>
+            <div class="col-md-6"><input id="o_hospitalTimings" class="form-control" placeholder="Timings"></div>
+            <div class="col-md-3"><input id="o_pincode" class="form-control" placeholder="Pincode"></div>
+            <div class="col-md-3"><input id="o_price" type="number" class="form-control" placeholder="Fee"></div>
+            <div class="col-md-6"><input id="o_hospitalImg" class="form-control" placeholder="Hospital image URL"></div>
+            <div class="col-md-6"><input id="o_doctorImg" class="form-control" placeholder="Doctor image URL"></div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button id="saveOpBtn" class="btn btn-primary">Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Restaurant modal (with lat/lng + picker) -->
+  <div class="modal fade" id="restaurantModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Restaurant</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <form id="restaurantForm">
+          <input type="hidden" id="rId">
+          <div class="mb-2"><input class="form-control" id="rName" placeholder="Name" required></div>
+          <div class="mb-2"><input class="form-control" id="rPincode" placeholder="Pincode" required></div>
+<div class="mb-2"><input class="form-control" id="rAddress" placeholder="Full Address" required></div>
+          <div class="mb-2"><input class="form-control" id="rRating" placeholder="Rating" type="number" min="1" max="5"></div>
+          <div class="mb-2"><input class="form-control" id="rImg" placeholder="Image URL"></div>
+
+          <!-- NEW location fields -->
+          <div class="mb-2"><input class="form-control" id="rLat" placeholder="Latitude (e.g. 17.3850)" type="number" step="any"></div>
+          <div class="mb-2"><input class="form-control" id="rLng" placeholder="Longitude (e.g. 78.4867)" type="number" step="any"></div>
+          <div style="display:flex;gap:8px;margin-bottom:8px;">
+            <button type="button" id="btnPickMap" class="btn btn-outline-secondary w-100"><i class="fas fa-map-marker-alt"></i> Pick Location on Map</button>
+            <button type="button" id="btnUseMyLocation" class="btn btn-outline-secondary w-100"><i class="fas fa-location-arrow"></i> Use My Location</button>
+          </div>
+
+          <button type="submit" class="btn btn-success w-100">Save</button>
+        </form>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- Map modal -->
+  <div class="modal fade" id="mapModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-xl"><div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Pick Restaurant Location</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div id="map" class="map-picker"></div>
+        <p class="muted mt-2">Drag the marker to adjust location. Click "Save Location" when done.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="savePickedLocation" class="btn btn-primary">Save Location</button>
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- Menu modal -->
+  <div class="modal fade" id="menuModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg"><div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Manage Menu</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <table class="table table-bordered">
+          <thead><tr><th>Dish</th><th>Price</th><th>Image</th><th>Actions</th></tr></thead>
+          <tbody id="menuTable"></tbody>
+        </table>
+        <hr>
+        <h6>Add / Edit Dish</h6>
+        <form id="dishForm" class="row g-2">
+          <input type="hidden" id="dishKey">
+          <div class="col-md-4"><input id="dName" class="form-control" placeholder="Dish name" required></div>
+          <div class="col-md-3"><input id="dPrice" class="form-control" placeholder="Price" required></div>
+          <div class="col-md-5"><input id="dImg" class="form-control" placeholder="Image URL"></div>
+          <div class="col-12 mt-2"><button class="btn btn-primary w-100">Save Dish</button></div>
+        </form>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- Edit Food Order modal -->
+  <div class="modal fade" id="orderEditModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog"><div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Edit Order</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <form id="orderEditForm">
+          <input type="hidden" id="editOrderId">
+          <div class="mb-2"><input class="form-control" id="editName" placeholder="Customer Name" required></div>
+          <div class="mb-2"><input class="form-control" id="editMobile" placeholder="Mobile" required></div>
+          <div class="mb-2"><input class="form-control" id="editAddress" placeholder="Address" required></div>
+          <div class="mb-2"><input class="form-control" id="editPincode" placeholder="Pincode" required></div>
+          <div class="mb-2"><input class="form-control" id="editInstructions" placeholder="Instructions"></div>
+          <button type="submit" class="btn btn-primary w-100">Save Changes</button>
+        </form>
+      </div>
+    </div></div>
+  </div>
+
+  <!-- Add/Edit User -->
+  <div class="modal" tabindex="-1" id="modalUser">
+    <div class="modal-dialog"><div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Add / Edit User</h5><button class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body">
+        <div class="row g-2">
+          <div class="col-md-6"><input id="u_mobile" class="form-control" placeholder="Mobile (doc id)"></div>
+          <div class="col-md-6"><input id="u_name" class="form-control" placeholder="Name"></div>
+          <div class="col-12"><input id="u_email" class="form-control" placeholder="Email"></div>
+        </div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button id="saveUserBtn" class="btn btn-primary">Save</button></div>
+    </div></div>
+  </div>
+
+  <!-- Order details modal (all orders) -->
+  <div class="modal fade" tabindex="-1" id="modalOrderDetails" aria-hidden="true">
+    <div class="modal-dialog modal-lg"><div class="modal-content">
+      <div class="modal-header"><h5 class="modal-title">Order Details</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body" id="orderDetailsBody" style="max-height:60vh;overflow:auto"></div>
+      <div class="modal-footer">
+        <button id="copyAddressBtn" class="btn btn-outline-secondary">Copy Address</button>
+        <button id="assignDeliveryBtn" class="btn btn-outline-secondary">Assign Delivery</button>
+        <button id="printInvoiceBtn" class="btn btn-primary">Print</button>
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div></div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <!-- Firebase + Combined Script -->
+  <!-- Note: Keep firebase import versions consistent with your other pages -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import {
+      getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, getDoc, getDocs,
+      onSnapshot, query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    // --- Firebase config (keep your existing config) ---
+    const firebaseConfig = {
+  apiKey: "AIzaSyCJ4T33_iDYz0RBCLP6AU10QTfOr6ycCts",
+  authDomain: "multiline-59141.firebaseapp.com",
+  projectId: "multiline-59141",
+  storageBucket: "multiline-59141.firebasestorage.app",
+  messagingSenderId: "355983086595",
+  appId: "1:355983086595:web:7248e240abd5f978a5aa36",
+  measurementId: "G-V46XB4P0CD"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // --- helpers ---
+    const $ = (s) => document.querySelector(s);
+    const $$ = (s) => Array.from(document.querySelectorAll(s));
+    const toast = (msg) => {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(()=>el.classList.remove("show"), 2400);
+    };
+    const formatDate = (ts) => {
+      try { if (!ts) return "-"; if (ts.toDate) return ts.toDate().toLocaleString(); return new Date(ts).toLocaleString(); } catch { return "-"; }
+    };
+
+    // --- Navigation ---
+    $$(".nav a").forEach(a=>{
+      a.addEventListener("click", (e)=>{
+        e.preventDefault();
+        $$(".nav a").forEach(x=>x.classList.remove("active"));
+        a.classList.add("active");
+        const section = a.dataset.section;
+        $$(".section").forEach(s=>s.classList.add("hidden"));
+        document.getElementById(section).classList.remove("hidden");
+        window.scrollTo({top:0,behavior:"smooth"});
+      });
+    });
+
+    // ---------------------------
+    // MEDICINES (medicineProducts)
+    // ---------------------------
+    let meds = [], medEditId = null;
+    const medsRefQuery = query(collection(db,"medicineProducts"), orderBy("pname"));
+    onSnapshot(medsRefQuery, snap=>{
+      meds = snap.docs.map(d=>({id:d.id, ...d.data()}));
+      renderMeds();
+      document.getElementById("countMedOrders").textContent = meds.length; // quick stat
+    });
+
+    function renderMeds(){
+      const term = $("#searchMed").value?.toLowerCase().trim() || "";
+      const tbody = $("#tableMeds tbody"); tbody.innerHTML = "";
+      meds.filter(m=>{
+        const hay = `${m.pname||""} ${m.pdescription||""} ${m.category||""}`;
+        return hay.toLowerCase().includes(term);
+      }).forEach(m=>{
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><img src="${m.pimg||'https://via.placeholder.com/60'}" /></td>
+          <td>${m.pname||"-"}</td>
+          <td>₹${m.pprice||0}</td>
+          <td>${m.category||"-"}</td>
+          <td style="max-width:300px">${(m.pdescription||"-").substring(0,200)}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary" data-act="edit">Edit</button>
+            <button class="btn btn-sm btn-danger" data-act="del">Delete</button>
+          </td>`;
+        tr.querySelector('[data-act="edit"]').onclick = ()=>{
+          medEditId = m.id;
+          $("#m_pname").value = m.pname||"";
+          $("#m_pprice").value = m.pprice||"";
+          $("#m_originalPrice").value = m.originalPrice||"";
+          $("#m_category").value = m.category||"";
+          $("#m_pimg").value = m.pimg||"";
+          $("#m_pdescription").value = m.pdescription||"";
+          new bootstrap.Modal(document.getElementById('modalMed')).show();
+        };
+        tr.querySelector('[data-act="del"]').onclick = async ()=>{ if(!confirm("Delete this medicine?")) return; try{ await deleteDoc(doc(db,"medicineProducts",m.id)); toast("Medicine deleted"); } catch(e){ console.error(e); toast("Delete failed"); } };
+        tbody.appendChild(tr);
+      });
+    }
+
+    $("#searchMed")?.addEventListener("input", renderMeds);
+    $("#btnAddMed")?.addEventListener("click", ()=>{ medEditId = null; $("#m_pname").value = ""; $("#m_pprice").value=""; $("#m_originalPrice").value=""; $("#m_category").value=""; $("#m_pimg").value=""; $("#m_pdescription").value=""; new bootstrap.Modal(document.getElementById('modalMed')).show(); });
+    $("#saveMedBtn")?.addEventListener("click", async ()=>{
+      const data = {
+        pname: $("#m_pname").value.trim(),
+        pprice: Number($("#m_pprice").value || 0),
+        originalPrice: $("#m_originalPrice").value ? Number($("#m_originalPrice").value) : null,
+        pdescription: $("#m_pdescription").value.trim(),
+        pimg: $("#m_pimg").value.trim(),
+        category: $("#m_category").value.trim()
+      };
+      if(!data.pname) return toast("Name required");
+      try{
+        if(medEditId) { await updateDoc(doc(db,"medicineProducts",medEditId), data); toast("Medicine updated"); }
+        else { data.createdAt = serverTimestamp(); await addDoc(collection(db,"medicineProducts"), data); toast("Medicine added"); }
+        bootstrap.Modal.getInstance(document.getElementById('modalMed')).hide();
+      }catch(e){ console.error(e); toast("Error saving medicine"); }
+    });
+
+    // ---------------------------
+    // DOCTORS (onlineConsultations)
+    // ---------------------------
+    let docsList = [], docEditId = null;
+    const docsQuery = query(collection(db,"onlineConsultations"), orderBy("doctorName"));
+    onSnapshot(docsQuery, snap=>{
+      docsList = snap.docs.map(d=>({id:d.id, ...d.data()}));
+      renderDocs();
+    });
+    function renderDocs(){
+      const term = $("#searchDocs").value?.toLowerCase().trim() || "";
+      const tbody = $("#tableDocs tbody"); tbody.innerHTML="";
+      docsList.filter(d=>{
+        const hay = `${d.doctorName||""} ${d.hospitalName||""} ${d.specialisation||""} ${d.pincode||""}`;
+        return hay.toLowerCase().includes(term);
+      }).forEach(d=>{
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${d.doctorName||"-"}</td>
+          <td>${d.specialisation||"-"}</td>
+          <td>${d.hospitalName||"-"}</td>
+          <td>${d.pincode||"-"}</td>
+          <td>₹${d.fee||0}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary" data-act="edit">Edit</button>
+            <button class="btn btn-sm btn-danger" data-act="del">Delete</button>
+          </td>`;
+        tr.querySelector('[data-act="edit"]').onclick = ()=>{
+          docEditId = d.id;
+          $("#d_doctorName").value = d.doctorName||"";
+          $("#d_specialisation").value = d.specialisation||"";
+          $("#d_hospitalName").value = d.hospitalName||"";
+          $("#d_pincode").value = d.pincode||"";
+          $("#d_fee").value = d.fee||"";
+          $("#d_doctorImgUrl").value = d.doctorImgUrl||"";
+          $("#d_hospitalImgUrl").value = d.hospitalImgUrl||"";
+          new bootstrap.Modal(document.getElementById('modalDoc')).show();
+        };
+        tr.querySelector('[data-act="del"]').onclick = async ()=>{ if(!confirm("Delete doctor entry?")) return; try{ await deleteDoc(doc(db,"onlineConsultations",d.id)); toast("Deleted"); }catch(e){ console.error(e); toast("Delete failed"); } };
+        tbody.appendChild(tr);
+      });
+    }
+    $("#searchDocs")?.addEventListener("input", renderDocs);
+    $("#btnAddDoc")?.addEventListener("click", ()=>{ docEditId=null; $("#d_doctorName").value=""; $("#d_specialisation").value=""; $("#d_hospitalName").value=""; $("#d_pincode").value=""; $("#d_fee").value=""; $("#d_doctorImgUrl").value=""; $("#d_hospitalImgUrl").value=""; new bootstrap.Modal(document.getElementById('modalDoc')).show(); });
+    $("#saveDocBtn")?.addEventListener("click", async ()=>{
+      const data = {
+        doctorName: $("#d_doctorName").value.trim(),
+        specialisation: $("#d_specialisation").value.trim(),
+        hospitalName: $("#d_hospitalName").value.trim(),
+        pincode: $("#d_pincode").value.trim(),
+        fee: Number($("#d_fee").value||0),
+        doctorImgUrl: $("#d_doctorImgUrl").value.trim(),
+        hospitalImgUrl: $("#d_hospitalImgUrl").value.trim()
+      };
+      if(!data.doctorName) return toast("Doctor name required");
+      try{
+        if(docEditId) { await updateDoc(doc(db,"onlineConsultations",docEditId), data); toast("Doctor updated"); }
+        else { data.createdAt = serverTimestamp(); await addDoc(collection(db,"onlineConsultations"), data); toast("Doctor added"); }
+        bootstrap.Modal.getInstance(document.getElementById('modalDoc')).hide();
+      }catch(e){ console.error(e); toast("Error saving doctor"); }
+    });
+
+    // ---------------------------
+    // OP BOOKING (opbooking)
+    // ---------------------------
+    let ops = [], opEditId = null;
+    const opQuery = query(collection(db,"opbooking"), orderBy("hospitalName"));
+    onSnapshot(opQuery, snap=>{ ops = snap.docs.map(d=>({id:d.id,...d.data()})); renderOps(); });
+    function renderOps(){
+      const term = $("#searchOp").value?.toLowerCase().trim() || "";
+      const tbody = $("#tableOp tbody"); tbody.innerHTML="";
+      ops.filter(o => (`${o.hospitalName||""} ${o.doctorName||""} ${o.pincode||""}`).toLowerCase().includes(term)).forEach(o=>{
+        const tr=document.createElement("tr");
+        tr.innerHTML = `
+          <td>${o.hospitalName||"-"}</td>
+          <td>${o.doctorName||"-"}</td>
+          <td>${o.hospitalTimings||"-"}</td>
+          <td>${o.pincode||"-"}</td>
+          <td>₹${o.price||0}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary" data-act="edit">Edit</button>
+            <button class="btn btn-sm btn-danger" data-act="del">Delete</button>
+          </td>`;
+        tr.querySelector('[data-act="edit"]').onclick = ()=>{
+          opEditId = o.id;
+          $("#o_hospitalName").value=o.hospitalName||"";
+          $("#o_doctorName").value=o.doctorName||"";
+          $("#o_hospitalTimings").value=o.hospitalTimings||"";
+          $("#o_pincode").value=o.pincode||"";
+          $("#o_price").value=o.price||"";
+          $("#o_hospitalImg").value=o.hospitalImg||"";
+          $("#o_doctorImg").value=o.doctorImg||"";
+          new bootstrap.Modal(document.getElementById('modalOp')).show();
+        };
+        tr.querySelector('[data-act="del"]').onclick = async ()=>{ if(!confirm("Delete OP entry?")) return; try{ await deleteDoc(doc(db,"opbooking",o.id)); toast("Deleted"); }catch(e){console.error(e); toast("Failed"); } };
+        tbody.appendChild(tr);
+      });
+    }
+    $("#searchOp")?.addEventListener("input", renderOps);
+    $("#btnAddOp")?.addEventListener("click", ()=>{ opEditId=null; $("#o_hospitalName").value=""; $("#o_doctorName").value=""; $("#o_hospitalTimings").value=""; $("#o_pincode").value=""; $("#o_price").value=""; $("#o_hospitalImg").value=""; $("#o_doctorImg").value=""; new bootstrap.Modal(document.getElementById('modalOp')).show(); });
+    $("#saveOpBtn")?.addEventListener("click", async ()=>{
+      const data = {
+        hospitalName: $("#o_hospitalName").value.trim(),
+        doctorName: $("#o_doctorName").value.trim(),
+        hospitalTimings: $("#o_hospitalTimings").value.trim(),
+        pincode: $("#o_pincode").value.trim(),
+        price: Number($("#o_price").value||0),
+        hospitalImg: $("#o_hospitalImg").value.trim(),
+        doctorImg: $("#o_doctorImg").value.trim()
+      };
+      if(!data.hospitalName) return toast("Hospital required");
+      try{
+        if(opEditId) { await updateDoc(doc(db,"opbooking",opEditId), data); toast("Updated"); }
+        else { data.createdAt = serverTimestamp(); await addDoc(collection(db,"opbooking"), data); toast("Added"); }
+        bootstrap.Modal.getInstance(document.getElementById('modalOp')).hide();
+      }catch(e){ console.error(e); toast("Error"); }
+    });
+
+    // ---------------------------
+    // Restaurants & Menu (restaurants)
+    // ---------------------------
+    let restaurants = [], currentRestaurantId = null, currentMenu = {};
+    const restQuery = collection(db,"restaurants");
+    onSnapshot(restQuery, snap=>{
+      restaurants = snap.docs.map(d=>({id:d.id, ...d.data()}));
+      renderRestaurants();
+      document.getElementById("countRestaurants").textContent = snap.size;
+    });
+
+    function renderRestaurants(){
+      const term = $("#searchRestaurants").value?.toLowerCase().trim() || "";
+      const tbody = $("#tableRestaurants tbody"); tbody.innerHTML="";
+      restaurants.filter(r => ((r.name||"") + " " + (r.pincode||"")).toLowerCase().includes(term)).forEach(r=>{
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><img src="${r.restaurantImgUrl||'https://via.placeholder.com/60'}" onerror="this.onerror=null;this.src='https://via.placeholder.com/60'"/></td>
+          <td>${r.name||"-"}</td>
+          <td>${r.pincode||"-"}</td><td>${r.address||"-"}</td>
+          <td>${r.rating||"-"}</td>
+          <td>${(r.latitude!=null && r.latitude!=='')?r.latitude:""}</td>
+          <td>${(r.longitude!=null && r.longitude!=='')?r.longitude:""}</td>
+          <td>
+            <button class="btn btn-sm btn-info" data-act="edit">Edit</button>
+            <button class="btn btn-sm btn-secondary" data-act="menu">Menu</button>
+            <button class="btn btn-sm btn-danger" data-act="del">Delete</button>
+          </td>`;
+        tr.querySelector('[data-act="edit"]').onclick = ()=> editRestaurant(r);
+        tr.querySelector('[data-act="menu"]').onclick = ()=> manageMenu(r.id);
+        tr.querySelector('[data-act="del"]').onclick = async ()=>{ if(!confirm("Delete restaurant?")) return; try{ await deleteDoc(doc(db,"restaurants",r.id)); toast("Deleted"); }catch(e){console.error(e); toast("Failed"); } };
+        tbody.appendChild(tr);
+      });
+    }
+    $("#searchRestaurants")?.addEventListener("input", renderRestaurants);
+
+    // "Add Restaurant" button
+    $("#btnAddRestaurant")?.addEventListener("click", ()=> {
+      $("#rId").value=""; $("#rName").value=""; $("#rPincode").value=""; $("#rRating").value=""; $("#rImg").value="";
+      $("#rLat").value=""; $("#rLng").value="";
+      new bootstrap.Modal(document.getElementById('restaurantModal')).show();
+    });
+
+    // Save restaurant (now includes latitude & longitude)
+    document.getElementById("restaurantForm").addEventListener("submit", async (e)=>{
+      e.preventDefault();
+      const id = $("#rId").value;
+      const latVal = $("#rLat").value;
+      const lngVal = $("#rLng").value;
+      const data = {
+        name: $("#rName").value.trim(),
+        pincode: $("#rPincode").value.trim(),
+        address: $("#rAddress").value.trim(),
+        rating: $("#rRating").value.trim(),
+        restaurantImgUrl: $("#rImg").value.trim(),
+        // store as number (if provided) or delete if empty
+        latitude: latVal !== "" ? Number(latVal) : null,
+        longitude: lngVal !== "" ? Number(lngVal) : null
+      };
+      try{
+        if(id) { await setDoc(doc(db,"restaurants",id), data, {merge:true}); toast("Updated"); }
+        else { data.createdAt = serverTimestamp(); await addDoc(collection(db,"restaurants"), data); toast("Added"); }
+        bootstrap.Modal.getInstance(document.getElementById('restaurantModal')).hide();
+      }catch(e){ console.error(e); toast("Save failed"); }
+      renderRestaurants();
+    });
+
+    function editRestaurant(r){
+      $("#rId").value = r.id || "";
+      $("#rName").value = r.name || "";
+      $("#rPincode").value = r.pincode || "";
+      $("#rAddress").value = r.address || "";
+      $("#rRating").value = r.rating || "";
+      $("#rImg").value = r.restaurantImgUrl || "";
+      $("#rLat").value = (r.latitude != null) ? r.latitude : "";
+      $("#rLng").value = (r.longitude != null) ? r.longitude : "";
+      new bootstrap.Modal(document.getElementById('restaurantModal')).show();
+    }
+
+    async function manageMenu(id){
+      currentRestaurantId = id;
+      const snap = await getDoc(doc(db,"restaurants",id));
+      currentMenu = snap.exists() && snap.data().menu ? snap.data().menu : {};
+      renderMenu();
+      new bootstrap.Modal(document.getElementById('menuModal')).show();
+    }
+    function renderMenu(){
+      const tbody = $("#menuTable"); tbody.innerHTML = "";
+      Object.keys(currentMenu).forEach(k=>{
+        const d = currentMenu[k];
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${d.dishname}</td><td>₹${d.price}</td><td><img src="${d.dishurl||'https://via.placeholder.com/40'}" style="width:40px;height:40px;object-fit:cover"></td><td>
+          <button class="btn btn-sm btn-info" data-act="edit">Edit</button>
+          <button class="btn btn-sm btn-danger" data-act="del">Delete</button>
+        </td>`;
+        tr.querySelector('[data-act="edit"]').onclick = ()=>{ $("#dishKey").value = k; $("#dName").value = d.dishname; $("#dPrice").value = d.price; $("#dImg").value = d.dishurl||""; };
+        tr.querySelector('[data-act="del"]').onclick = async ()=>{ delete currentMenu[k]; await updateDoc(doc(db,"restaurants",currentRestaurantId), { menu: currentMenu }); toast("Deleted"); renderMenu(); };
+        tbody.appendChild(tr);
+      });
+    }
+    $("#dishForm").addEventListener("submit", async (e)=>{
+      e.preventDefault();
+      const key = $("#dishKey").value || Date.now().toString();
+      currentMenu[key] = { dishname: $("#dName").value, price: Number($("#dPrice").value||0), dishurl: $("#dImg").value || "" };
+      if(!currentRestaurantId) return toast("No restaurant selected");
+      await updateDoc(doc(db,"restaurants",currentRestaurantId), { menu: currentMenu });
+      toast("Dish saved"); renderMenu(); e.target.reset(); $("#dishKey").value="";
+    });
+
+    // ---------------------------
+    // Food Orders (foodorders)
+    // ---------------------------
+    let foodOrders = [];
+    const foodOrdersQuery = query(collection(db,"foodorders"), orderBy("createdAt","desc"));
+    onSnapshot(foodOrdersQuery, snap=>{
+      foodOrders = snap.docs.map(d=>({id:d.id, ...d.data()}));
+      renderFoodOrders();
+      document.getElementById("countFoodOrders").textContent = snap.size;
+    });
+
+    function renderFoodOrders(){
+      const term = $("#searchFoodOrders").value?.toLowerCase().trim() || "";
+      const filter = $("#filterFoodOrders").value || "";
+      const tbody = $("#tableFoodOrders tbody"); tbody.innerHTML = "";
+      foodOrders.filter(o=>{
+        const hay = `${o.user?.name||""} ${o.user?.mobile||""} ${o.status||""} ${o.items?.map(it=>it.dishname).join(" ")||""}`;
+        if(filter && o.status !== filter) return false;
+        return hay.toLowerCase().includes(term);
+      }).forEach(o=>{
+        const tr = document.createElement("tr");
+        const date = o.createdAt?.toDate ? o.createdAt.toDate().toLocaleString() : (o.createdAt || "");
+        tr.innerHTML = `
+          <td>${o.id}</td>
+          <td>${o.user?.name||"-"}</td>
+          <td>${o.user?.mobile||"-"}</td>
+          <td>₹${o.total||0}</td>
+          <td><select onchange="updateFoodStatus('${o.id}', this.value)">${["Pending","preparing","out for delivery","Delivered"].map(s=>`<option ${o.status===s ? 'selected' : '' }>${s}</option>`).join("")}</select></td>
+          <td>${date}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary" data-act="view">View</button>
+            <button class="btn btn-sm btn-outline-info" data-act="edit">Edit</button>
+            <button class="btn btn-sm btn-outline-secondary" data-act="print">Print</button>
+            <button class="btn btn-sm btn-danger" data-act="del">Delete</button>
+          </td>`;
+        tr.querySelector('[data-act="view"]').onclick = ()=> toggleFoodOrderDetails(o.id);
+        tr.querySelector('[data-act="edit"]').onclick = ()=> editFoodOrder(o.id);
+        tr.querySelector('[data-act="print"]').onclick = ()=> printFoodInvoice(o.id);
+        tr.querySelector('[data-act="del"]').onclick = async ()=>{ if(!confirm("Delete order?")) return; await deleteDoc(doc(db,"foodorders",o.id)); toast("Deleted"); };
+        tbody.appendChild(tr);
+      });
+    }
+    window.updateFoodStatus = async (id, val) => { await updateDoc(doc(db,"foodorders",id), { status: val }); toast("Updated"); };
+    window.toggleFoodOrderDetails = async (id) => {
+      const row = document.getElementById("od-"+id);
+      if(row){ row.style.display = row.style.display === "block" ? "none" : "block"; return; }
+      const snap = await getDoc(doc(db,"foodorders",id));
+      if(!snap.exists()) return;
+      const o = snap.data();
+      let html = `<p><strong>Customer:</strong> ${o.user?.name||""} (${o.user?.mobile||""})</p>
+        <p><strong>Address:</strong> ${o.user?.address||""}, ${o.user?.pincode||""}</p>
+        <div>${o.items?.map(it=>`<div style="display:flex;justify-content:space-between"><div>${it.dishname} (${it.restaurant})</div><div>₹${it.price}×${it.qty} = ₹${it.price*it.qty}</div></div>`).join("")}</div>
+        <h5 class="text-end mt-2">Total: ₹${o.total}</h5>`;
+      document.getElementById("orderDetailsBody").innerHTML = html;
+      new bootstrap.Modal(document.getElementById('modalOrderDetails')).show();
+    };
+    function editFoodOrder(id){ getDoc(doc(db,"foodorders",id)).then(snap=>{ if(!snap.exists()) return toast("Not found"); const o = snap.data(); $("#editOrderId").value = id; $("#editName").value = o.user?.name || ""; $("#editMobile").value = o.user?.mobile || ""; $("#editAddress").value = o.user?.address || ""; $("#editPincode").value = o.user?.pincode || ""; $("#editInstructions").value = o.user?.instructions || ""; new bootstrap.Modal(document.getElementById('orderEditModal')).show(); }); }
+    $("#orderEditForm").addEventListener("submit", async (e)=> { e.preventDefault(); const id = $("#editOrderId").value; await updateDoc(doc(db,"foodorders",id), { "user.name": $("#editName").value, "user.mobile": $("#editMobile").value, "user.address": $("#editAddress").value, "user.pincode": $("#editPincode").value, "user.instructions": $("#editInstructions").value }); toast("Order updated"); bootstrap.Modal.getInstance(document.getElementById('orderEditModal')).hide(); });
+    function printFoodInvoice(id){ getDoc(doc(db,"foodorders",id)).then(snap=>{ if(!snap.exists()) return; const o=snap.data(); const w=window.open("","_blank"); w.document.write(`<h2>Invoice ${id}</h2><p>${o.user?.name}</p>${o.items?.map(it=>`<div>${it.dishname} ₹${it.price}×${it.qty} = ₹${it.price*it.qty}</div>`).join("")}<h3>Total ₹${o.total}</h3>`); w.print(); w.close(); }); }
+    window.exportFoodOrders = ()=>{ const rows = [["ID","Customer","Mobile","Total","Status","Date"]]; document.querySelectorAll("#tableFoodOrders tbody tr").forEach(tr=>{ const td = [...tr.querySelectorAll("td")].slice(0,6).map(x=>x.innerText.replace(/\n/g," ").trim()); if(td.length>=6) rows.push(td); }); const csv = rows.map(r=>r.join(",")).join("\n"); const a=document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download=`foodorders_${Date.now()}.csv`; a.click(); URL.revokeObjectURL(a.href); };
+    $("#exportFoodOrders")?.addEventListener("click", ()=> window.exportFoodOrders());
+
+    // ---------------------------
+    // All Orders (orders collection)
+    // ---------------------------
+    let allOrders = [];
+    const ordersQuery = query(collection(db,"orders"), orderBy("createdAt"));
+    onSnapshot(ordersQuery, snap=>{
+      allOrders = snap.docs.map(d=>({id:d.id, ...d.data()})).reverse();
+      renderAllOrders();
+    });
+
+    function renderAllOrders(){
+      const term = $("#searchAllOrders").value?.toLowerCase().trim() || "";
+      const reqStatus = $("#filterAllOrders").value;
+      const tbody = $("#tableAllOrders tbody"); tbody.innerHTML = "";
+      allOrders.filter(o=>{
+        if(reqStatus && reqStatus !== "all" && (o.status||"").toLowerCase() !== reqStatus.toLowerCase()) return false;
+        const hay = `${o.id} ${o.mobile||o.mobileno||""} ${o.type||""} ${o.status||""}`;
+        return hay.toLowerCase().includes(term);
+      }).forEach(o=>{
+        const created = formatDate(o.createdAt);
+        let summary = "-";
+        if (o.cart) summary = `${o.cart.length} item(s), Total ₹${o.total||0}`;
+        else if (o.type === "consultancy") summary = `Dr. ${o.doctorName||o.doctor||"-"}`;
+        else if (o.type === "opBooking") summary = `${o.hospital||"-"} • ${o.doctor||"-"}`;
+        const tr=document.createElement("tr");
+        tr.innerHTML = `<td>${o.id}</td><td>${o.cart ? "medicine" : (o.type || "-")}</td><td>${o.mobile||o.mobileno||"-"}</td><td>${summary}</td><td>${o.status||"Pending"}</td><td>${created}</td>
+          <td>
+            <button class="btn btn-sm btn-primary" data-act="view">View</button>
+            <button class="btn btn-sm btn-outline-secondary" data-act="invoice">Invoice</button>
+            <select class="form-select form-select-sm" data-act="stsel">${["Pending","Paid","Completed","Cancelled"].map(s=>`<option ${((o.status||"Pending").toLowerCase()===s.toLowerCase()) ? 'selected' : '' }>${s}</option>`).join("")}</select>
+            <button class="btn btn-sm btn-outline-success" data-act="save">Update</button>
+            <button class="btn btn-sm btn-danger" data-act="del">Delete</button>
+          </td>`;
+        tr.querySelector('[data-act="view"]').onclick = ()=> openOrderModal(o);
+        tr.querySelector('[data-act="invoice"]').onclick = ()=> printOrderInvoice(o);
+        tr.querySelector('[data-act="save"]').onclick = async ()=>{ const val = tr.querySelector('[data-act="stsel"]').value; try{ await updateDoc(doc(db,"orders",o.id), { status: val }); toast("Status updated"); } catch(e){ console.error(e); toast("Failed");} };
+        tr.querySelector('[data-act="del"]').onclick = async ()=> { if(!confirm("Delete order?")) return; try{ await deleteDoc(doc(db,"orders",o.id)); toast("Deleted"); }catch(e){console.error(e); toast("Failed");} };
+        tbody.appendChild(tr);
+      });
+    }
+    $("#filterAllOrders")?.addEventListener("change", renderAllOrders);
+    $("#searchAllOrders")?.addEventListener("input", renderAllOrders);
+    function openOrderModal(o){
+      let html = `<p><strong>Order ID:</strong> ${o.id}</p><p><strong>Type:</strong> ${o.cart ? "Medicine" : (o.type||"-")}</p><p><strong>Status:</strong> ${o.status||"Pending"}</p><p><strong>Created:</strong> ${formatDate(o.createdAt)}</p><hr/>`;
+      if(o.type === "opBooking"){ html += `<p><strong>Hospital:</strong> ${o.hospital||"-"}</p><p><strong>Doctor:</strong> ${o.doctor||"-"}</p><p><strong>Price:</strong> ₹${o.price||0}</p>`; }
+      if(o.cart){
+        html += `<h6>Cart</h6><table style="width:100%"><thead><tr><th>Item</th><th>Price</th><th>Qty</th><th>Total</th></tr></thead><tbody>`;
+        (o.cart||[]).forEach(it=> html += `<tr><td>${it.pname||"-"}</td><td>₹${it.price||0}</td><td>${it.quantity||0}</td><td>₹${(it.price||0)*(it.quantity||0)}</td></tr>`);
+        html += `</tbody></table><p><strong>Total:</strong> ₹${o.total||0}</p>`;
+      }
+      document.getElementById("orderDetailsBody").innerHTML = html;
+      $("#copyAddressBtn").onclick = ()=> {
+        const txt = `${o.patientName||""}\n${o.address||""}\n${o.pincode||""}\nPhone: ${o.mobile||o.mobileno||""}`;
+        navigator.clipboard?.writeText(txt).then(()=>toast("Copied"));
+      };
+      $("#assignDeliveryBtn").onclick = async ()=> {
+        const person = prompt("Assign to delivery person (name or phone):", o.assignedTo||"");
+        if(person === null) return;
+        await updateDoc(doc(db,"orders",o.id), { assignedTo: person.trim() });
+        toast("Assigned");
+      };
+      $("#printInvoiceBtn").onclick = ()=> printOrderInvoice(o);
+      new bootstrap.Modal(document.getElementById('modalOrderDetails')).show();
+    }
+    function printOrderInvoice(o){ const w = window.open("","_blank"); w.document.write(`<h2>Invoice ${o.id}</h2><p>Type: ${o.cart ? "Medicine" : (o.type||"-")}</p><p>Total: ₹${o.total||0}</p>`); w.print(); w.close(); }
+
+    // ---------------------------
+    // Users
+    // ---------------------------
+    let users = [];
+    const usersQuery = collection(db,"users");
+    onSnapshot(usersQuery, snap=>{
+      users = snap.docs.map(d=>({id:d.id, ...d.data()}));
+      renderUsers();
+      document.getElementById("countUsers").textContent = snap.size;
+    });
+    function renderUsers(){
+      const term = $("#searchUsers").value?.toLowerCase().trim() || "";
+      const tbody = $("#tableUsers tbody"); tbody.innerHTML = "";
+      users.filter(u=>(`${u.id||""} ${u.name||""} ${u.email||""} ${u.pincode||""}`).toLowerCase().includes(term)).forEach(u=>{
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${u.id}</td><td>${u.name||"-"}</td><td>${u.email||"-"}</td><td>${u.pincode||"-"}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary" data-act="edit">Edit</button>
+            <button class="btn btn-sm btn-danger" data-act="del">Delete</button>
+          </td>`;
+        tr.querySelector('[data-act="edit"]').onclick = ()=> {
+          $("#u_mobile").value = u.id; $("#u_name").value = u.name||""; $("#u_email").value = u.email||"";
+          $("#u_mobile").disabled = true;
+          new bootstrap.Modal(document.getElementById('modalUser')).show();
+        };
+        tr.querySelector('[data-act="del"]').onclick = async ()=>{ if(!confirm("Delete user?")) return; await deleteDoc(doc(db,"users",u.id)); toast("Deleted"); };
+        tbody.appendChild(tr);
+      });
+    }
+    $("#searchUsers")?.addEventListener("input", renderUsers);
+    $("#btnAddUser")?.addEventListener("click", ()=>{ $("#u_mobile").disabled = false; $("#u_mobile").value=""; $("#u_name").value=""; $("#u_email").value=""; new bootstrap.Modal(document.getElementById('modalUser')).show(); });
+    $("#saveUserBtn")?.addEventListener("click", async ()=>{
+      const id = $("#u_mobile").value.trim();
+      if(!id) return toast("Mobile required");
+      const data = { name: $("#u_name").value.trim(), email: $("#u_email").value.trim(), updatedAt: serverTimestamp() };
+      try{ await setDoc(doc(db,"users",id), data, { merge: true }); toast("Saved"); bootstrap.Modal.getInstance(document.getElementById('modalUser')).hide(); } catch(e){ console.error(e); toast("Failed"); }
+    });
+
+    // ---------------------------
+    // Small UI: attach search listeners
+    // ---------------------------
+    $("#searchFoodOrders")?.addEventListener("input", renderFoodOrders);
+    $("#filterFoodOrders")?.addEventListener("change", renderFoodOrders);
+
+   // ---------------------------
+// Map picker for restaurants
+// ---------------------------
+let mapInstance, mapMarker;
+
+// Open map modal and initialize map
+$("#btnPickMap")?.addEventListener("click", ()=>{
+  const lat = parseFloat($("#rLat").value) || 17.385044;  // default Hyderabad
+  const lng = parseFloat($("#rLng").value) || 78.486671;
+
+  const mapModalEl = document.getElementById('mapModal');
+  const bsMapModal = new bootstrap.Modal(mapModalEl);
+  bsMapModal.show();
+
+  // When modal is fully shown, render map
+  mapModalEl.addEventListener("shown.bs.modal", ()=>{
+    const mapEl = document.getElementById("map");
+    mapInstance = new google.maps.Map(mapEl, {
+      center: { lat, lng },
+      zoom: 14
+    });
+
+    mapMarker = new google.maps.Marker({
+      position: { lat, lng },
+      map: mapInstance,
+      draggable: true
+    });
+
+    // Force resize so it renders correctly
+    google.maps.event.trigger(mapInstance, "resize");
+    mapInstance.setCenter({ lat, lng });
+  }, { once:true });
+});
+
+// Save picked location
+$("#savePickedLocation")?.addEventListener("click", ()=>{
+  if(!mapMarker) return toast("No marker placed");
+  const pos = mapMarker.getPosition();
+  $("#rLat").value = pos.lat().toFixed(6);
+  $("#rLng").value = pos.lng().toFixed(6);
+  bootstrap.Modal.getInstance(document.getElementById('mapModal')).hide();
+  toast("Location saved");
+});
+
+// Use browser geolocation
+$("#btnUseMyLocation")?.addEventListener("click", ()=>{
+  if (!navigator.geolocation) return toast("Geolocation not supported");
+  navigator.geolocation.getCurrentPosition((pos)=>{
+    $("#rLat").value = pos.coords.latitude.toFixed(6);
+    $("#rLng").value = pos.coords.longitude.toFixed(6);
+    toast("Location filled from device");
+  }, ()=> toast("Unable to get your location"), { enableHighAccuracy:true });
+});
+
+
+    // Open map modal and create map (or move marker) to current rLat/rLng or default
+    $("#btnPickMap")?.addEventListener("click", async ()=>{
+      // Wait until Google Maps API loaded
+      if (typeof google === "undefined" || !google.maps) {
+        toast("Google Maps API not loaded. Add your API key in the <script> tag.");
+        return;
+      }
+      const lat = parseFloat($("#rLat").value) || defaultCenter.lat;
+      const lng = parseFloat($("#rLng").value) || defaultCenter.lng;
+
+      // show modal first (so map container has size)
+      const mapModalEl = document.getElementById('mapModal');
+      const bsMapModal = new bootstrap.Modal(mapModalEl);
+      bsMapModal.show();
+
+      // small delay to ensure modal displayed
+      setTimeout(()=>{
+        const mapEl = document.getElementById("map");
+        if(!mapInstance){
+          mapInstance = new google.maps.Map(mapEl, { center: {lat, lng}, zoom: 14 });
+        } else {
+          mapInstance.setCenter({lat, lng});
+        }
+
+        if(mapMarker){
+          mapMarker.setPosition({lat,lng});
+          mapMarker.setMap(mapInstance);
+        } else {
+          mapMarker = new google.maps.Marker({
+            position: {lat,lng},
+            map: mapInstance,
+            draggable: true
+          });
+        }
+      }, 250);
+    });
+
+    // Save picked location back to form
+    $("#savePickedLocation")?.addEventListener("click", ()=>{
+      if(!mapMarker) return toast("No marker available");
+      const pos = mapMarker.getPosition();
+      $("#rLat").value = pos.lat().toFixed(6);
+      $("#rLng").value = pos.lng().toFixed(6);
+      bootstrap.Modal.getInstance(document.getElementById('mapModal')).hide();
+      toast("Location saved to form");
+    });
+
+    // Use browser geolocation to fill lat/lng quickly
+    $("#btnUseMyLocation")?.addEventListener("click", ()=>{
+      if (!navigator.geolocation) { toast("Geolocation not supported"); return; }
+      navigator.geolocation.getCurrentPosition((pos)=>{
+        $("#rLat").value = pos.coords.latitude.toFixed(6);
+        $("#rLng").value = pos.coords.longitude.toFixed(6);
+        toast("Location filled from your device");
+      }, (err)=>{
+        console.warn(err);
+        toast("Unable to get your location");
+      }, { enableHighAccuracy: true, timeout: 10000 });
+    });
+
+    // ---------------------------
+    // Init / Final
+    // ---------------------------
+    // Attach menu/dish / other listeners already wired above
+    // Render initial lists (onSnapshot already handles re-render)
+    toast("Admin panel loaded");
+  </script>
+
+  <!-- Google Maps JS (replace API key) -->
+  <!-- IMPORTANT: Replace YOUR_GOOGLE_MAPS_API_KEY with your actual key -->
+  <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY"></script>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

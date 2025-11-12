@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Medical Cart</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary-gradient: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      --secondary-gradient: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%);
+      --card-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      --text-dark: #2d3748;
+      --text-light: #718096;
+      --success: #10b981;
+      --danger: #e63946;
+      --warning: #f59e0b;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      min-height: 100vh;
+      background: #f8fafc;
+      color: var(--text-dark);
+    }
+    
+    /* Sidebar Styles */
+    .sidebar {
+      width: 260px;
+      min-height: 100vh;
+      background: var(--primary-gradient);
+      color: #fff;
+      padding: 25px 15px;
+      flex-shrink: 0;
+      transition: all 0.3s;
+      position: sticky;
+      top: 0;
+      align-self: flex-start;
+    }
+    
+    .sidebar h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 1.5rem;
+    }
+    
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px;
+      margin: 10px 0;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 15px;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      transform: translateX(5px);
+    }
+    
+    /* Main Content Styles */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-width: 0; /* Prevent flex overflow */
+    }
+    
+    .header {
+      background: #fff;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    
+    .header h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+    }
+    
+    .content {
+      padding: 20px;
+      flex: 1;
+    }
+    
+    /* Cart Item Styles */
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: #fff;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: var(--card-shadow);
+      margin-bottom: 20px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    
+    .cart-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .cart-item img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 12px;
+      flex-shrink: 0;
+      background: #f3f4f6;
+    }
+    
+    .item-details {
+      flex: 1;
+      min-width: 0; /* Prevent flex overflow */
+    }
+    
+    .cart-item h3 {
+      margin: 0 0 8px 0;
+      font-size: 18px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .cart-item p {
+      margin: 5px 0;
+      color: var(--text-light);
+    }
+    
+    .qty {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 12px 0;
+    }
+    
+    .qty button {
+      width: 36px;
+      height: 36px;
+      border: none;
+      border-radius: 8px;
+      background: #edf2ff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+    
+    .qty button:hover {
+      background: #dbeafe;
+    }
+    
+    .qty span {
+      font-weight: 500;
+      min-width: 40px;
+      text-align: center;
+    }
+    
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      background: var(--primary-gradient);
+      color: #fff;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.2s;
+    }
+    
+    .btn:hover {
+      opacity: 0.9;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(38, 117, 252, 0.3);
+    }
+    
+    .btn-danger {
+      background: var(--danger);
+    }
+    
+    .btn-danger:hover {
+      box-shadow: 0 5px 15px rgba(230, 57, 70, 0.3);
+    }
+    
+    .cart-footer {
+      margin-top: 20px;
+      padding: 20px;
+      background: #fff;
+      box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 15px;
+    }
+    
+    .total-amount {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+    
+    .empty {
+      text-align: center;
+      margin: 50px 0;
+      color: var(--text-light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .empty i {
+      font-size: 4rem;
+      opacity: 0.5;
+    }
+    
+    .empty p {
+      font-size: 1.2rem;
+    }
+    
+    .empty .btn {
+      margin-top: 10px;
+    }
+    
+    /* Mobile-first responsive styles */
+    @media (max-width: 1024px) {
+      .sidebar {
+        width: 220px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+      
+      .sidebar {
+        width: 100%;
+        min-height: auto;
+        padding: 15px 10px;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+      
+      .sidebar h2 {
+        margin-bottom: 20px;
+        display: block;
+        font-size: 1.3rem;
+      }
+      
+      .nav-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+      }
+      
+      .nav-btn {
+        flex: 1;
+        min-width: 120px;
+        flex-direction: column;
+        padding: 12px 8px;
+        font-size: 12px;
+        text-align: center;
+        gap: 6px;
+      }
+      
+      .nav-btn i {
+        font-size: 16px;
+      }
+      
+      .header {
+        padding: 15px;
+      }
+      
+      .header h1 {
+        font-size: 1.5rem;
+      }
+      
+      .content {
+        padding: 15px;
+      }
+      
+      .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        padding: 15px;
+      }
+      
+      .cart-item img {
+        width: 100%;
+        height: 180px;
+        align-self: center;
+      }
+      
+      .item-details {
+        width: 100%;
+      }
+      
+      .cart-footer {
+        padding: 15px;
+        align-items: center;
+        text-align: center;
+      }
+      
+      .total-amount {
+        font-size: 1.3rem;
+      }
+      
+      .btn {
+        width: 100%;
+        padding: 14px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .nav-btn {
+        min-width: 100px;
+        font-size: 11px;
+        padding: 10px 6px;
+      }
+      
+      .header h1 {
+        font-size: 1.3rem;
+      }
+      
+      .cart-item {
+        margin-bottom: 15px;
+      }
+      
+      .cart-item img {
+        height: 150px;
+      }
+      
+      .cart-item h3 {
+        font-size: 16px;
+      }
+      
+      .qty button {
+        width: 32px;
+        height: 32px;
+      }
+      
+      .empty i {
+        font-size: 3rem;
+      }
+      
+      .empty p {
+        font-size: 1rem;
+      }
+    }
+    
+    /* Animation for cart actions */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .cart-item {
+      animation: fadeIn 0.3s ease-out;
+    }
+    
+    /* High contrast mode support */
+    @media (prefers-contrast: high) {
+      .cart-item {
+        border: 1px solid #2d3748;
+      }
+      
+      .btn {
+        border: 2px solid transparent;
+      }
+    }
+    
+    /* Reduced motion support */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Medical</h2>
+    <div class="nav-container">
+      <a href="medicaldashboard.html" class="nav-btn"><i class="fas fa-home"></i> Dashboard</a>
+      <a href="orders.html" class="nav-btn"><i class="fas fa-file-medical"></i><span>Orders</span></a>
+      <a href="medicaldashboard.html" class="nav-btn"><i class="fas fa-arrow-left"></i> Back</a>
+      <a href="../index.html" id="logoutBtn" class="nav-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="header">
+      <h1>Your Cart</h1>
+    </div>
+
+    <div class="content" id="cartContainer">
+      <p class="empty">Loading cart...</p>
+    </div>
+
+    <div class="cart-footer">
+      <h2 class="total-amount" id="totalAmount">Total: ₹0.00</h2>
+      <button class="btn" id="checkoutBtn">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <script>
+    const fmt = (n) => '₹' + (Number(n) || 0).toFixed(2);
+
+    function readCart() {
+      try { 
+        return JSON.parse(localStorage.getItem("cart") || "[]"); 
+      } catch { 
+        return []; 
+      }
+    }
+
+    function writeCart(c) {
+      localStorage.setItem("cart", JSON.stringify(c));
+    }
+
+    function normalize(item) {
+      // Support both schemas: {pname,pimg,pprice} and {name,img,price,quantity}
+      const name = item.name ?? item.pname ?? "Item";
+      const img  = item.img  ?? item.pimg  ?? "https://via.placeholder.com/100?text=Medical+Item";
+      const price = Number(item.price ?? item.pprice ?? 0);
+      const quantity = Number(item.quantity ?? 1);
+      return { ...item, name, img, price, quantity };
+    }
+
+    function loadCart() {
+      let cart = readCart().map(normalize);
+      const container = document.getElementById("cartContainer");
+      container.innerHTML = "";
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="empty">
+            <i class="fas fa-shopping-cart"></i>
+            <p>Your cart is empty</p>
+            <a href="medicaldashboard.html" class="btn">
+              <i class="fas fa-arrow-left"></i> Continue Shopping
+            </a>
+          </div>
+        `;
+        document.getElementById("totalAmount").innerText = "Total: ₹0.00";
+        
+        // Hide checkout button when cart is empty
+        document.getElementById("checkoutBtn").style.display = "none";
+        return;
+      }
+      
+      // Show checkout button when cart has items
+      document.getElementById("checkoutBtn").style.display = "flex";
+
+      let total = 0;
+      cart.forEach((item, index) => {
+        total += item.price * item.quantity;
+        container.insertAdjacentHTML('beforeend', `
+          <div class="cart-item" data-item-id="${index}">
+            <img src="${item.img}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/100?text=Medical+Item'">
+            <div class="item-details">
+              <h3>${item.name}</h3>
+              <p><strong>Price:</strong> ${fmt(item.price)}</p>
+              <div class="qty">
+                <button aria-label="Decrease quantity" onclick="updateQuantity(${index}, -1)">
+                  <i class="fas fa-minus"></i>
+                </button>
+                <span>${item.quantity}</span>
+                <button aria-label="Increase quantity" onclick="updateQuantity(${index}, 1)">
+                  <i class="fas fa-plus"></i>
+                </button>
+              </div>
+              <p><strong>Subtotal:</strong> ${fmt(item.price * item.quantity)}</p>
+              <button class="btn btn-danger" onclick="removeItem(${index})">
+                <i class="fas fa-trash"></i> Remove
+              </button>
+            </div>
+          </div>
+        `);
+      });
+
+      document.getElementById("totalAmount").innerText = "Total: " + fmt(total);
+    }
+
+    function updateQuantity(index, delta) {
+      let cart = readCart().map(normalize);
+      if (!cart[index]) return;
+      
+      cart[index].quantity = Math.max(1, (Number(cart[index].quantity) || 1) + delta);
+      writeCart(cart);
+      loadCart();
+    }
+
+    function removeItem(index) {
+      let cart = readCart();
+      // Add animation/confirmation for removal
+      if (confirm("Are you sure you want to remove this item from your cart?")) {
+        cart.splice(index, 1);
+        writeCart(cart);
+        loadCart();
+      }
+    }
+
+    function checkout() {
+      const cart = readCart();
+      if (cart.length === 0) {
+        alert("Your cart is empty. Add items before checkout!");
+        return;
+      }
+      window.location.href = "checkout.html";
+    }
+
+    document.getElementById("logoutBtn")?.addEventListener("click", () => {
+      localStorage.clear();
+    });
+
+    document.getElementById("checkoutBtn").addEventListener("click", checkout);
+
+    // Initialize cart on load
+    document.addEventListener('DOMContentLoaded', loadCart);
+  </script>
+</body>
+</html>

@@ -1,0 +1,2824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MultiLine - Your Ultimate Service Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+    
+    <style>
+    /* Base variables and styles */
+    :root {
+      /* Primitive Color Tokens */
+      --color-white: rgba(255, 255, 255, 1);
+      --color-black: rgba(0, 0, 0, 1);
+      --color-cream-50: rgba(252, 252, 249, 1);
+      --color-cream-100: rgba(255, 255, 253, 1);
+      --color-gray-200: rgba(245, 245, 245, 1);
+      --color-gray-300: rgba(167, 169, 169, 1);
+      --color-gray-400: rgba(119, 124, 124, 1);
+      --color-slate-500: rgba(98, 108, 113, 1);
+      --color-brown-600: rgba(94, 82, 64, 1);
+      --color-charcoal-700: rgba(31, 33, 33, 1);
+      --color-charcoal-800: rgba(38, 40, 40, 1);
+      --color-slate-900: rgba(19, 52, 59, 1);
+      --color-teal-300: rgba(50, 184, 198, 1);
+      --color-teal-400: rgba(45, 166, 178, 1);
+      --color-teal-500: rgba(33, 128, 141, 1);
+      --color-teal-600: rgba(29, 116, 128, 1);
+      --color-teal-700: rgba(26, 104, 115, 1);
+      --color-teal-800: rgba(41, 150, 161, 1);
+      --color-red-400: rgba(255, 84, 89, 1);
+      --color-red-500: rgba(192, 21, 47, 1);
+      --color-orange-400: rgba(230, 129, 97, 1);
+      --color-orange-500: rgba(168, 75, 47, 1);
+
+      /* RGB versions for opacity control */
+      --color-brown-600-rgb: 94, 82, 64;
+      --color-teal-500-rgb: 33, 128, 141;
+      --color-slate-900-rgb: 19, 52, 59;
+      --color-slate-500-rgb: 98, 108, 113;
+      --color-red-500-rgb: 192, 21, 47;
+      --color-red-400-rgb: 255, 84, 89;
+      --color-orange-500-rgb: 168, 75, 47;
+      --color-orange-400-rgb: 230, 129, 97;
+
+      /* Background color tokens (Light Mode) */
+      --color-bg-1: rgba(59, 130, 246, 0.08);
+      --color-bg-2: rgba(245, 158, 11, 0.08);
+      --color-bg-3: rgba(34, 197, 94, 0.08);
+      --color-bg-4: rgba(239, 68, 68, 0.08);
+      --color-bg-5: rgba(147, 51, 234, 0.08);
+      --color-bg-6: rgba(249, 115, 22, 0.08);
+      --color-bg-7: rgba(236, 72, 153, 0.08);
+      --color-bg-8: rgba(6, 182, 212, 0.08);
+
+      /* Semantic Color Tokens (Light Mode) */
+      --color-background: var(--color-cream-50);
+      --color-surface: var(--color-cream-100);
+      --color-text: var(--color-slate-900);
+      --color-text-secondary: var(--color-slate-500);
+      --color-primary: var(--color-teal-500);
+      --color-primary-hover: var(--color-teal-600);
+      --color-primary-active: var(--color-teal-700);
+      --color-secondary: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-secondary-hover: rgba(var(--color-brown-600-rgb), 0.2);
+      --color-secondary-active: rgba(var(--color-brown-600-rgb), 0.25);
+      --color-border: rgba(var(--color-brown-600-rgb), 0.2);
+      --color-btn-primary-text: var(--color-cream-50);
+      --color-card-border: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-card-border-inner: rgba(var(--color-brown-600-rgb), 0.12);
+      --color-error: var(--color-red-500);
+      --color-success: var(--color-teal-500);
+      --color-warning: var(--color-orange-500);
+      --color-info: var(--color-slate-500);
+      --color-focus-ring: rgba(var(--color-teal-500-rgb), 0.4);
+      --color-select-caret: rgba(var(--color-slate-900-rgb), 0.8);
+
+      /* Common style patterns */
+      --focus-ring: 0 0 0 3px var(--color-focus-ring);
+      --focus-outline: 2px solid var(--color-primary);
+      --status-bg-opacity: 0.15;
+      --status-border-opacity: 0.25;
+      --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+      /* RGB versions for opacity control */
+      --color-success-rgb: 33, 128, 141;
+      --color-error-rgb: 192, 21, 47;
+      --color-warning-rgb: 168, 75, 47;
+      --color-info-rgb: 98, 108, 113;
+
+      /* Typography */
+      --font-family-base: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --font-size-xs: 11px;
+      --font-size-sm: 12px;
+      --font-size-base: 14px;
+      --font-size-md: 14px;
+      --font-size-lg: 16px;
+      --font-size-xl: 18px;
+      --font-size-2xl: 20px;
+      --font-size-3xl: 24px;
+      --font-size-4xl: 30px;
+      --font-weight-normal: 400;
+      --font-weight-medium: 500;
+      --font-weight-semibold: 550;
+      --font-weight-bold: 600;
+      --line-height-tight: 1.2;
+      --line-height-normal: 1.5;
+      --letter-spacing-tight: -0.01em;
+
+      /* Spacing */
+      --space-0: 0;
+      --space-1: 1px;
+      --space-2: 2px;
+      --space-4: 4px;
+      --space-6: 6px;
+      --space-8: 8px;
+      --space-10: 10px;
+      --space-12: 12px;
+      --space-16: 16px;
+      --space-20: 20px;
+      --space-24: 24px;
+      --space-32: 32px;
+
+      /* Border Radius */
+      --radius-sm: 6px;
+      --radius-base: 8px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+      --radius-full: 9999px;
+
+      /* Shadows */
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.02);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+      --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.15), inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+
+      /* Animation */
+      --duration-fast: 150ms;
+      --duration-normal: 250ms;
+      --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+
+      /* Layout */
+      --container-sm: 640px;
+      --container-md: 768px;
+      --container-lg: 1024px;
+      --container-xl: 1280px;
+
+      /* Premium Color Grading and Enhanced Styles */
+      --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #f5576c 75%, #4facfe 100%);
+      --gradient-secondary: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+      --gradient-accent: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      --gradient-warm: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+      --gradient-cool: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+      --gradient-sunset: linear-gradient(135deg, #ff9a56 0%, #ffad56 50%, #ff6b9d 100%);
+      --gradient-emerald: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+      --gradient-neon: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+      
+      /* Glassmorphism Colors */
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+      --glass-backdrop: blur(20px);
+      
+      /* Neon Accent Colors */
+      --neon-blue: #00d4ff;
+      --neon-purple: #b300ff;
+      --neon-pink: #ff0080;
+      --neon-green: #00ff88;
+      --neon-orange: #ff6b00;
+      
+      /* Dark Theme Enhancements */
+      --dark-surface: rgba(0, 0, 0, 0.2);
+      --dark-glass: rgba(0, 0, 0, 0.1);
+      
+      /* Animation Timings */
+      --transition-smooth: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --hover-scale: 1.05;
+      --hover-lift: translateY(-8px);
+    }
+
+    /* Dark mode colors */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        /* RGB versions for opacity control (Dark Mode) */
+        --color-gray-400-rgb: 119, 124, 124;
+        --color-teal-300-rgb: 50, 184, 198;
+        --color-gray-300-rgb: 167, 169, 169;
+        --color-gray-200-rgb: 245, 245, 245;
+
+        /* Background color tokens (Dark Mode) */
+        --color-bg-1: rgba(29, 78, 216, 0.15);
+        --color-bg-2: rgba(180, 83, 9, 0.15);
+        --color-bg-3: rgba(21, 128, 61, 0.15);
+        --color-bg-4: rgba(185, 28, 28, 0.15);
+        --color-bg-5: rgba(107, 33, 168, 0.15);
+        --color-bg-6: rgba(194, 65, 12, 0.15);
+        --color-bg-7: rgba(190, 24, 93, 0.15);
+        --color-bg-8: rgba(8, 145, 178, 0.15);
+        
+        /* Semantic Color Tokens (Dark Mode) */
+        --color-background: var(--color-charcoal-700);
+        --color-surface: var(--color-charcoal-800);
+        --color-text: var(--color-gray-200);
+        --color-text-secondary: rgba(var(--color-gray-300-rgb), 0.7);
+        --color-primary: var(--color-teal-300);
+        --color-primary-hover: var(--color-teal-400);
+        --color-primary-active: var(--color-teal-800);
+        --color-secondary: rgba(var(--color-gray-400-rgb), 0.15);
+        --color-secondary-hover: rgba(var(--color-gray-400-rgb), 0.25);
+        --color-secondary-active: rgba(var(--color-gray-400-rgb), 0.3);
+        --color-border: rgba(var(--color-gray-400-rgb), 0.3);
+        --color-error: var(--color-red-400);
+        --color-success: var(--color-teal-300);
+        --color-warning: var(--color-orange-400);
+        --color-info: var(--color-gray-300);
+        --color-focus-ring: rgba(var(--color-teal-300-rgb), 0.4);
+        --color-btn-primary-text: var(--color-slate-900);
+        --color-card-border: rgba(var(--color-gray-400-rgb), 0.2);
+        --color-card-border-inner: rgba(var(--color-gray-400-rgb), 0.15);
+        --shadow-inset-sm: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 -1px 0 rgba(0, 0, 0, 0.15);
+        --button-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+        --color-border-secondary: rgba(var(--color-gray-400-rgb), 0.2);
+        --color-select-caret: rgba(var(--color-gray-200-rgb), 0.8);
+
+        /* Common style patterns - updated for dark mode */
+        --focus-ring: 0 0 0 3px var(--color-focus-ring);
+        --focus-outline: 2px solid var(--color-primary);
+        --status-bg-opacity: 0.15;
+        --status-border-opacity: 0.25;
+        --select-caret-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23134252' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+        --select-caret-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f5f5f5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+
+        /* RGB versions for dark mode */
+        --color-success-rgb: var(--color-teal-300-rgb);
+        --color-error-rgb: var(--color-red-400-rgb);
+        --color-warning-rgb: var(--color-orange-400-rgb);
+        --color-info-rgb: var(--color-gray-300-rgb);
+      }
+    }
+
+    /* Base styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background: var(--color-background);
+      color: var(--color-text);
+      font-family: var(--font-family-base);
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    /* Enhanced Navigation with Color Temperature Shift */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-backdrop);
+      border-bottom: 1px solid var(--glass-border);
+      z-index: 1000;
+      transition: var(--transition-smooth);
+    }
+
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(30px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 var(--space-24);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+    }
+
+    .nav-brand h2 {
+      background: var(--gradient-primary);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-bold);
+      background-size: 200% 200%;
+      animation: gradientShift 3s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .nav-menu {
+      display: flex;
+      list-style: none;
+      gap: var(--space-32);
+    }
+
+    .nav-link {
+      color: var(--color-text);
+      text-decoration: none;
+      font-weight: var(--font-weight-medium);
+      position: relative;
+      padding: var(--space-10) var(--space-16);
+      border-radius: var(--radius-lg);
+      transition: var(--transition-smooth);
+      background: transparent;
+    }
+
+    .nav-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--gradient-accent);
+      border-radius: var(--radius-lg);
+      opacity: 0;
+      transition: var(--transition-smooth);
+      z-index: -1;
+    }
+
+    .nav-link:hover::before {
+      opacity: 0.1;
+    }
+
+    .nav-link:hover {
+      color: var(--color-primary);
+      transform: var(--hover-lift);
+      text-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+    }
+
+    /* Mobile Navigation */
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--color-text);
+      cursor: pointer;
+    }
+
+    /* Premium Hero Section with Advanced Gradients */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--gradient-primary);
+      background-size: 400% 400%;
+      animation: gradientShift 8s ease infinite;
+      overflow: hidden;
+    }
+
+    .hero-background {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .gradient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.7;
+      animation: floatOrb 20s ease-in-out infinite;
+    }
+
+    .orb-1 {
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, var(--neon-blue), transparent);
+      top: 10%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    .orb-2 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, var(--neon-purple), transparent);
+      top: 60%;
+      right: 20%;
+      animation-delay: -10s;
+    }
+
+    .orb-3 {
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, var(--neon-pink), transparent);
+      bottom: 20%;
+      left: 50%;
+      animation-delay: -5s;
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(30px, -30px) scale(1.1); }
+      50% { transform: translate(-20px, 20px) scale(0.9); }
+      75% { transform: translate(20px, 30px) scale(1.05); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 900px;
+      padding: 0 var(--space-24);
+    }
+
+    .hero-text {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-backdrop);
+      border-radius: var(--radius-lg);
+      padding: var(--space-32);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      animation: heroFloat 6s ease-in-out infinite;
+    }
+
+    @keyframes heroFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--space-24);
+      line-height: 1.1;
+      color: white;
+      text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .gradient-text {
+      background: var(--gradient-neon);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color:var(--neon-blue);
+      background-size: 200% 200%;
+      animation: gradientShift 3s ease infinite;
+    }
+
+    .hero-subtitle {
+      font-size: var(--font-size-xl);
+      margin-bottom: var(--space-32);
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.6;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-24);
+      margin-bottom: var(--space-32);
+    }
+
+    .stat-item {
+      text-align: center;
+      color: white;
+    }
+
+    .stat-number {
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-bold);
+      background: var(--gradient-neon);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+
+    .stat-label {
+      font-size: var(--font-size-sm);
+      opacity: 0.8;
+      margin-top: var(--space-4);
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: var(--space-20);
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Enhanced Buttons with Neon Effects */
+    .btn-enhanced {
+      position: relative;
+      overflow: hidden;
+      border: none;
+      padding: var(--space-16) var(--space-32);
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      border-radius: var(--radius-lg);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn-enhanced::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    .btn-enhanced:hover::before {
+      left: 100%;
+    }
+
+    .btn--primary.btn-enhanced {
+      background: var(--gradient-accent);
+      color: white;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn--primary.btn-enhanced:hover {
+      transform: var(--hover-lift) scale(1.02);
+      box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+    }
+
+    .btn--outline.btn-enhanced {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn--outline.btn-enhanced:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.5);
+      transform: var(--hover-lift) scale(1.02);
+      box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+    }
+
+    /* Scroll Indicator */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+
+    .scroll-arrow {
+      width: 30px;
+      height: 30px;
+      border: 2px solid white;
+      border-top: none;
+      border-left: none;
+      transform: rotate(45deg);
+      animation: scrollBounce 2s infinite;
+    }
+
+    @keyframes scrollBounce {
+      0%, 100% { transform: rotate(45deg) translateY(0); opacity: 0.7; }
+      50% { transform: rotate(45deg) translateY(15px); opacity: 1; }
+    }
+
+    /* Glass Card Component */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-backdrop);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: var(--transition-smooth);
+    }
+
+    .glass-card:hover {
+      transform: var(--hover-lift);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Section Styles with Color Temperature Shifts */
+    .section-header {
+      text-align: center;
+      margin-bottom: 80px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--space-20);
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      font-size: var(--font-size-xl);
+      color: var(--color-text-secondary);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* About Section */
+    .about {
+      padding: 120px 0;
+      background: linear-gradient(135deg, var(--color-bg-1), var(--color-bg-2));
+      position: relative;
+    }
+
+    .about-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-24);
+    }
+
+    .about-story {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: var(--space-32);
+      margin-bottom: var(--space-32);
+    }
+
+    .story-card {
+      padding: var(--space-32);
+    }
+
+    .story-card h3 {
+      font-size: var(--font-size-2xl);
+      margin-bottom: var(--space-16);
+      background: var(--gradient-accent);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .story-card p {
+      margin-bottom: var(--space-16);
+      line-height: 1.7;
+    }
+
+    .about-values h3 {
+      font-size: var(--font-size-2xl);
+      text-align: center;
+      margin-bottom: var(--space-32);
+      background: var(--gradient-accent);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--space-24);
+    }
+
+    .value-card {
+      background: var(--glass-bg);
+      backdrop-filter: var(--glass-backdrop);
+      border-radius: var(--radius-lg);
+      padding: var(--space-24);
+      text-align: center;
+      border: 1px solid var(--glass-border);
+      transition: var(--transition-smooth);
+    }
+
+    .value-card:hover {
+      transform: var(--hover-lift);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .value-icon {
+      font-size: 3rem;
+      margin-bottom: var(--space-16);
+      display: block;
+    }
+
+    .value-card h4 {
+      font-size: var(--font-size-xl);
+      margin-bottom: var(--space-12);
+      color: var(--color-text);
+    }
+
+    /* Services Section with Premium Layout */
+    .services {
+      padding: 120px 0;
+      background: linear-gradient(135deg, var(--color-bg-3), var(--color-bg-4));
+      position: relative;
+    }
+
+    .service-detailed {
+      padding: var(--space-32);
+      margin-bottom: var(--space-32);
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .service-content-wrapper {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: var(--space-32);
+      align-items: center;
+    }
+
+    .service-content-wrapper.reverse {
+      grid-template-columns: 1fr 2fr;
+    }
+
+    .service-content-wrapper.reverse .service-text {
+      order: 2;
+    }
+
+    .service-content-wrapper.reverse .service-image {
+      order: 1;
+    }
+
+    .service-text h3 {
+      font-size: var(--font-size-3xl);
+      margin-bottom: var(--space-12);
+      background: var(--gradient-accent);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .service-tagline {
+      font-size: var(--font-size-lg);
+      color: var(--color-primary);
+      margin-bottom: var(--space-16);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .service-text p {
+      margin-bottom: var(--space-24);
+      line-height: 1.7;
+    }
+
+    .service-features h4,
+    .service-benefits h4 {
+      margin-bottom: var(--space-16);
+      color: var(--color-text);
+      font-size: var(--font-size-lg);
+    }
+
+    .features-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-8);
+      margin-bottom: var(--space-24);
+    }
+
+    .feature-tag {
+      background: var(--gradient-accent);
+      color: white;
+      padding: var(--space-6) var(--space-12);
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .service-benefits ul {
+      list-style: none;
+      margin-bottom: var(--space-24);
+    }
+
+    .service-benefits li {
+      padding: var(--space-8) 0;
+      position: relative;
+      padding-left: var(--space-24);
+    }
+
+    .service-benefits li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--color-success);
+      font-weight: bold;
+    }
+
+    .service-image {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .service-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: var(--transition-smooth);
+    }
+
+    .service-image:hover img {
+      transform: scale(1.05);
+    }
+
+    .fashion-placeholder,
+    .govt-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 300px;
+      background: var(--gradient-accent);
+      color: white;
+      border-radius: var(--radius-lg);
+    }
+
+    .fashion-icon,
+    .govt-icon {
+      font-size: 4rem;
+      margin-bottom: var(--space-16);
+    }
+
+    /* How It Works Section */
+    .how-it-works {
+      padding: 120px 0;
+      background: linear-gradient(135deg, var(--color-bg-5), var(--color-bg-6));
+    }
+
+    .steps-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--space-24);
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 var(--space-24);
+    }
+
+    .step-card {
+      padding: var(--space-32);
+      text-align: center;
+      position: relative;
+      transition: var(--transition-smooth);
+    }
+
+    .step-card:hover {
+      transform: var(--hover-lift) scale(1.02);
+    }
+
+    .step-number {
+      width: 60px;
+      height: 60px;
+      background: var(--gradient-accent);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      margin: 0 auto var(--space-16);
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    .step-card h3 {
+      font-size: var(--font-size-xl);
+      margin-bottom: var(--space-16);
+      color: var(--color-text);
+    }
+
+    .step-card p {
+      margin-bottom: var(--space-16);
+      line-height: 1.6;
+    }
+
+    .step-icon {
+      font-size: 2rem;
+      opacity: 0.7;
+    }
+
+    /* Statistics Section with Charts */
+    .statistics {
+      padding: 120px 0;
+      background: linear-gradient(135deg, var(--color-bg-7), var(--color-bg-8));
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-32);
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 var(--space-24);
+    }
+
+    .stat-card {
+      padding: var(--space-32);
+      text-align: center;
+      transition: var(--transition-smooth);
+    }
+
+    .stat-card:hover {
+      transform: var(--hover-lift);
+    }
+
+    .stat-visual {
+      margin-bottom: var(--space-24);
+    }
+
+    .stat-info .stat-number {
+      font-size: var(--font-size-4xl);
+      font-weight: var(--font-weight-bold);
+      background: var(--gradient-neon);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+      margin-bottom: var(--space-8);
+    }
+
+    .stat-label {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-semibold);
+      color: var(--color-text);
+      margin-bottom: var(--space-4);
+    }
+
+    .stat-desc {
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-sm);
+    }
+
+    /* Technology Section */
+    .technology {
+      padding: 120px 0;
+      background: linear-gradient(135deg, var(--color-bg-1), var(--color-bg-3));
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-32);
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 var(--space-24);
+    }
+
+    .tech-card {
+      padding: var(--space-32);
+      text-align: center;
+      transition: var(--transition-smooth);
+    }
+
+    .tech-card:hover {
+      transform: var(--hover-lift);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .tech-icon {
+      font-size: 3rem;
+      margin-bottom: var(--space-20);
+      display: block;
+    }
+
+    .tech-card h3 {
+      font-size: var(--font-size-xl);
+      margin-bottom: var(--space-16);
+      color: var(--color-text);
+    }
+
+    .tech-card p {
+      line-height: 1.6;
+      color: var(--color-text-secondary);
+    }
+
+    /* Partnerships Section */
+    .partnerships {
+      padding: 120px 0;
+      background: linear-gradient(135deg, var(--color-bg-2), var(--color-bg-4));
+    }
+
+    .partnerships-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--space-32);
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-24);
+    }
+
+    .partner-card {
+      padding: var(--space-32);
+      display: flex;
+      align-items: center;
+      gap: var(--space-20);
+      transition: var(--transition-smooth);
+    }
+
+    .partner-card:hover {
+      transform: var(--hover-lift);
+    }
+
+    .partner-icon {
+      font-size: 3rem;
+      flex-shrink: 0;
+    }
+
+    .partner-info h3 {
+      font-size: var(--font-size-xl);
+      margin-bottom: var(--space-8);
+      color: var(--color-text);
+    }
+
+    .partner-count {
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-bold);
+      background: var(--gradient-accent);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: var(--space-8);
+    }
+
+    .partner-info p {
+      color: var(--color-text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Testimonials Section */
+    .testimonials {
+      padding: 120px 0;
+      background: linear-gradient(135deg, var(--color-bg-6), var(--color-bg-8));
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: var(--space-32);
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 var(--space-24);
+    }
+
+    .testimonial-card {
+      padding: var(--space-32);
+      transition: var(--transition-smooth);
+    }
+
+    .testimonial-card:hover {
+      transform: var(--hover-lift);
+    }
+
+    .testimonial-header {
+      display: flex;
+      align-items: center;
+      gap: var(--space-16);
+      margin-bottom: var(--space-20);
+    }
+
+    .avatar {
+      width: 50px;
+      height: 50px;
+      background: var(--gradient-accent);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--font-size-xl);
+      flex-shrink: 0;
+    }
+
+    .customer-info h4 {
+      font-size: var(--font-size-lg);
+      margin-bottom: var(--space-4);
+      color: var(--color-text);
+    }
+
+    .customer-info span {
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-sm);
+    }
+
+    .rating {
+      margin-left: auto;
+      color: #ffd700;
+    }
+
+    .testimonial-content p {
+      margin-bottom: var(--space-16);
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    .testimonial-detailed {
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-sm);
+      line-height: 1.6;
+    }
+
+    /* FAQ Section */
+    .faq {
+      padding: 120px 0;
+      background: linear-gradient(135deg, var(--color-bg-5), var(--color-bg-7));
+    }
+
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 0 var(--space-24);
+    }
+
+    .faq-item {
+      margin-bottom: var(--space-16);
+      padding: 0;
+      overflow: hidden;
+      transition: var(--transition-smooth);
+    }
+
+    .faq-question {
+      padding: var(--space-24);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: var(--transition-smooth);
+    }
+
+    .faq-question:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .faq-question h3 {
+      font-size: var(--font-size-lg);
+      color: var(--color-text);
+      margin: 0;
+    }
+
+    .faq-toggle {
+      font-size: var(--font-size-2xl);
+      color: var(--color-primary);
+      transition: var(--transition-smooth);
+    }
+
+    .faq-item.active .faq-toggle {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      padding: 0 var(--space-24) var(--space-24);
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .faq-item.active .faq-answer {
+      max-height: 200px;
+    }
+
+    .faq-answer p {
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* Blog Section */
+    .blog {
+      padding: 120px 0;
+      background: linear-gradient(135deg, var(--color-bg-1), var(--color-bg-5));
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+      gap: var(--space-32);
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 var(--space-24);
+    }
+
+    .blog-card {
+      padding: 0;
+      overflow: hidden;
+      transition: var(--transition-smooth);
+    }
+
+    .blog-card:hover {
+      transform: var(--hover-lift);
+    }
+
+    .blog-image {
+      position: relative;
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .blog-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition-smooth);
+    }
+
+    .blog-card:hover .blog-image img {
+      transform: scale(1.05);
+    }
+
+    .blog-content {
+      padding: var(--space-24);
+    }
+
+    .blog-category {
+      background: var(--gradient-accent);
+      color: white;
+      padding: var(--space-4) var(--space-12);
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-medium);
+      display: inline-block;
+      margin-bottom: var(--space-12);
+    }
+
+    .blog-content h3 {
+      font-size: var(--font-size-xl);
+      margin-bottom: var(--space-12);
+      color: var(--color-text);
+      line-height: 1.3;
+    }
+
+    .blog-content p {
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+      margin-bottom: var(--space-16);
+    }
+
+    .blog-meta {
+      display: flex;
+      gap: var(--space-16);
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-sm);
+    }
+
+    /* Contact Section */
+    .contact {
+      padding: 120px 0;
+      background: linear-gradient(135deg, var(--color-bg-3), var(--color-bg-7));
+    }
+
+    .contact-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-32);
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 var(--space-24);
+      align-items: start;
+    }
+
+    .contact-info {
+      display: grid;
+      gap: var(--space-24);
+    }
+
+    .contact-card {
+      padding: var(--space-24);
+      text-align: center;
+      transition: var(--transition-smooth);
+    }
+
+    .contact-card:hover {
+      transform: var(--hover-lift);
+    }
+
+    .contact-icon {
+      font-size: 2.5rem;
+      margin-bottom: var(--space-16);
+      display: block;
+    }
+
+    .contact-card h3 {
+      font-size: var(--font-size-lg);
+      margin-bottom: var(--space-8);
+      color: var(--color-text);
+    }
+
+    .contact-card p {
+      font-size: var(--font-size-lg);
+      font-weight: var(--font-weight-semibold);
+      margin-bottom: var(--space-4);
+      color: var(--color-primary);
+    }
+
+    .contact-card span {
+      color: var(--color-text-secondary);
+      font-size: var(--font-size-sm);
+    }
+
+    .contact-form-container {
+      position: sticky;
+      top: 100px;
+    }
+
+    .contact-form {
+      padding: var(--space-32);
+    }
+
+    .contact-form h3 {
+      font-size: var(--font-size-2xl);
+      margin-bottom: var(--space-24);
+      text-align: center;
+      background: var(--gradient-accent);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-16);
+      margin-bottom: var(--space-16);
+    }
+
+    .form-group {
+      margin-bottom: var(--space-16);
+    }
+
+    .form-control {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--color-text);
+      transition: var(--transition-smooth);
+    }
+
+    .form-control:focus {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    /* Footer */
+    .footer {
+      background: linear-gradient(135deg, var(--color-charcoal-800), var(--color-slate-900));
+      color: var(--color-gray-300);
+      padding: 80px 0 30px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: 1.5fr 2fr;
+      gap: var(--space-32);
+      margin-bottom: var(--space-32);
+      max-width: 1400px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 0 var(--space-24);
+    }
+
+    .footer-brand {
+      padding-right: var(--space-32);
+    }
+
+    .footer-brand h3 {
+      color: white;
+      margin-bottom: var(--space-16);
+      background: var(--gradient-primary);
+      background-clip: text;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      font-size: var(--font-size-2xl);
+    }
+
+    .footer-brand p {
+      line-height: 1.6;
+      margin-bottom: var(--space-20);
+    }
+
+    .social-links {
+      display: flex;
+      gap: var(--space-12);
+    }
+
+    .social-links a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: var(--glass-bg);
+      border-radius: 50%;
+      text-decoration: none;
+      font-size: var(--font-size-lg);
+      transition: var(--transition-smooth);
+    }
+
+    .social-links a:hover {
+      background: var(--gradient-accent);
+      transform: var(--hover-lift);
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-32);
+    }
+
+    .footer-column h4 {
+      color: white;
+      margin-bottom: var(--space-16);
+      font-size: var(--font-size-lg);
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column li {
+      margin-bottom: var(--space-8);
+    }
+
+    .footer-column a {
+      color: var(--color-gray-300);
+      text-decoration: none;
+      transition: var(--transition-smooth);
+    }
+
+    .footer-column a:hover {
+      color: var(--color-primary);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: var(--space-24);
+      max-width: 1400px;
+      margin: 0 auto;
+      padding-left: var(--space-24);
+      padding-right: var(--space-24);
+    }
+
+    .footer-bottom-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-16);
+    }
+
+    .footer-badges {
+      display: flex;
+      gap: var(--space-12);
+    }
+
+    .badge {
+      background: var(--gradient-accent);
+      color: white;
+      padding: var(--space-4) var(--space-12);
+      border-radius: var(--radius-full);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-medium);
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+      .service-content-wrapper,
+      .service-content-wrapper.reverse {
+        grid-template-columns: 1fr;
+        gap: var(--space-24);
+      }
+      
+      .service-content-wrapper.reverse .service-text,
+      .service-content-wrapper.reverse .service-image {
+        order: unset;
+      }
+      
+      .footer-links {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 992px) {
+      .nav-menu {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: var(--color-background);
+        flex-direction: column;
+        padding: var(--space-24);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transform: translateY(-100%);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        z-index: 999;
+      }
+      
+      .nav-menu.active {
+        transform: translateY(0);
+        opacity: 1;
+        visibility: visible;
+      }
+      
+      .mobile-toggle {
+        display: block;
+      }
+      
+      .hero-title {
+        font-size: 2.5rem;
+      }
+      
+      .contact-content {
+        grid-template-columns: 1fr;
+      }
+      
+      .footer-content {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+      
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      
+      .footer-links {
+        grid-template-columns: 1fr;
+      }
+      
+      .footer-bottom-content {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .about-story {
+        grid-template-columns: 1fr;
+      }
+      
+      .steps-container,
+      .stats-grid,
+      .tech-grid,
+      .partnerships-grid,
+      .testimonials-grid,
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .nav-container {
+        padding: 0 var(--space-16);
+      }
+      
+      .hero-content {
+        padding: 0 var(--space-16);
+      }
+      
+      .hero-text {
+        padding: var(--space-24);
+      }
+      
+      .section-header {
+        margin-bottom: 60px;
+      }
+      
+      .service-detailed,
+      .step-card,
+      .stat-card,
+      .tech-card,
+      .partner-card,
+      .testimonial-card,
+      .blog-card,
+      .contact-card,
+      .value-card,
+      .story-card {
+        padding: var(--space-24);
+      }
+      
+      .service-content-wrapper {
+        gap: var(--space-16);
+      }
+      
+      .service-text h3 {
+        font-size: var(--font-size-2xl);
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+    }
+
+    /* Animation Classes for Scroll Reveal */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .slide-in-left {
+      opacity: 0;
+      transform: translateX(-50px);
+      transition: all 0.6s ease;
+    }
+
+    .slide-in-left.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .slide-in-right {
+      opacity: 0;
+      transform: translateX(50px);
+      transition: all 0.6s ease;
+    }
+
+    .slide-in-right.visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* Loading animation for elements */
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 1s ease-in-out infinite;
+      margin-right: 10px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* AOS animation overrides for better performance */
+    [data-aos] {
+      pointer-events: none;
+    }
+    [data-aos].aos-animate {
+      pointer-events: auto;
+    }
+
+    /* Performance optimizations */
+    .will-change {
+      will-change: transform, opacity;
+    }
+
+    /* Reduced motion support */
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    .nav-logo {
+    height: 80px; /* adjust as needed */
+    width: auto;
+    margin-right: 0px;
+}
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+               <a href="#home" class="brand-link">
+                <img src="https://res.cloudinary.com/dai1kdjom/image/upload/v1756625852/image_eurmpc.png" 
+                     alt="Company Logo" 
+                     class="nav-logo">
+            </a>
+                <h2>MultiLine</h2>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#services" class="nav-link">Services</a></li>
+                <li><a href="#how-it-works" class="nav-link">How It Works</a></li>
+                <li><a href="#statistics" class="nav-link">Statistics</a></li>
+                <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+                <li><a href="registrationpages.html" class="nav-link">Collabrate with us</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <button class="mobile-toggle" id="mobileToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="gradient-orb orb-1"></div>
+            <div class="gradient-orb orb-2"></div>
+            <div class="gradient-orb orb-3"></div>
+        </div>
+        
+        <div class="hero-content">
+          <br><br><br><br><br><br><br>
+            <div class="hero-text">
+                <h1 class="hero-title" data-aos="fade-up" data-aos-duration="1000">Transform Your Life with <span class="gradient-text" style="text-decoration: underline;">MultiLine</span></h1>
+                <p class="hero-subtitle" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">Experience the future of comprehensive services - from healthcare to electronics, fashion to groceries, all delivered with excellence and innovation.</p>
+                <div class="hero-stats">
+                    <div class="stat-item" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="300">
+                        <div class="stat-number" data-count="2500000">500+</div>
+                        <div class="stat-label">Happy Customers</div>
+                    </div>
+                    <div class="stat-item" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+                        <div class="stat-number" data-count="50000">1000+</div>
+                        <div class="stat-label">Products Available</div>
+                    </div>
+                    <div class="stat-item" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="500">
+                        <div class="stat-number" data-count="100">1</div>
+                        <div class="stat-label">Cities Covered</div>
+                    </div>
+                </div>
+                <div class="hero-buttons">
+                    <button class="btn btn--primary btn-enhanced" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600" onclick="window.location.href='../login.html'">Login</button>
+                    <button class="btn btn--outline btn-enhanced" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="700" onclick="window.location.href='../register.html'">Register</button>
+                </div>
+            </div>
+            <br><br><br><br>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-arrow"></div>
+        </div>
+        
+    </section>
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title gradient-text" data-aos="fade-up">About MultiLine</h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Pioneering the future of integrated services since 2018</p>
+            </div>
+            <div class="about-content">
+                <div class="about-story">
+                    <div class="story-card glass-card" data-aos="fade-right">
+                        <h3>Our Story</h3>
+                        <p>MultiLine was born from a simple vision: to create a unified platform that connects people with every service they need, delivered with uncompromising quality. Founded in 2018 by a team of innovative entrepreneurs, we recognized the frustration of managing multiple vendors and platforms for different needs.</p>
+                        <p>Starting with just 5 cities and 1,000 products, we've grown to serve over 2.5 million customers across 100+ cities with 50,000+ products and services. Our journey is driven by our commitment to excellence, innovation, and customer satisfaction.</p>
+                    </div>
+                    <div class="story-card glass-card" data-aos="fade-left" data-aos-delay="100">
+                        <h3>Our Mission</h3>
+                        <p>To revolutionize how people access essential services by creating a seamless, reliable, and comprehensive platform that brings together healthcare, technology, fashion, groceries, and government services under one trusted umbrella.</p>
+                    </div>
+                </div>
+                <div class="about-values">
+                    <h3 data-aos="fade-up">Our Core Values</h3>
+                    <div class="values-grid">
+                        <div class="value-card" data-aos="fade-up" data-aos-delay="0">
+                            <div class="value-icon">🎯</div>
+                            <h4>Excellence</h4>
+                            <p>We strive for perfection in every interaction, ensuring top-quality products and services.</p>
+                        </div>
+                        <div class="value-card" data-aos="fade-up" data-aos-delay="100">
+                            <div class="value-icon">🤝</div>
+                            <h4>Trust</h4>
+                            <p>Building lasting relationships through transparency, reliability, and consistent delivery.</p>
+                        </div>
+                        <div class="value-card" data-aos="fade-up" data-aos-delay="200">
+                            <div class="value-icon">🚀</div>
+                            <h4>Innovation</h4>
+                            <p>Continuously evolving with technology to provide cutting-edge solutions.</p>
+                        </div>
+                        <div class="value-card" data-aos="fade-up" data-aos-delay="300">
+                            <div class="value-icon">❤️</div>
+                            <h4>Care</h4>
+                            <p>Putting customer needs first with personalized attention and support.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title gradient-text" data-aos="fade-up">Our Comprehensive Services</h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Everything you need, delivered with excellence</p>
+            </div>
+            
+            <!-- Healthcare Service -->
+            <div class="service-detailed glass-card" data-aos="fade-up">
+                <div class="service-content-wrapper">
+                    <div class="service-text">
+                        <h3>Medicine & Healthcare</h3>
+                        <p class="service-tagline">Your health, our priority - comprehensive healthcare solutions at your fingertips</p>
+                        <p>Our comprehensive healthcare platform connects you with licensed pharmacists and certified medical suppliers across India. We offer prescription management, medication reminders, consultation services, and health tracking tools. With over 10,000+ medicines in stock, same-day delivery in major cities, and 24/7 pharmaceutical support, we ensure your health needs are met with the highest standards of care and convenience.</p>
+                        
+                        <div class="service-features">
+                            <h4>Key Features:</h4>
+                            <div class="features-list">
+                                <span class="feature-tag">Prescription Management</span>
+                                <span class="feature-tag">Medication Reminders</span>
+                                <span class="feature-tag">Telehealth Consultations</span>
+                                <span class="feature-tag">Health Tracking</span>
+                                <span class="feature-tag">Same-day Delivery</span>
+                                <span class="feature-tag">Licensed Pharmacists</span>
+                            </div>
+                        </div>
+                        
+                        <div class="service-benefits">
+                            <h4>Benefits:</h4>
+                            <ul>
+                                <li>Save 20-40% on medicines with bulk purchasing power</li>
+                                <li>Never miss a dose with smart reminder systems</li>
+                                <li>Expert medical advice from certified professionals</li>
+                                <li>Convenient home delivery with cold chain management</li>
+                            </ul>
+                        </div>
+                        
+                        <button class="btn btn--primary">Explore Healthcare</button>
+                    </div>
+                    <div class="service-image">
+                        <img src="https://pplx-res.cloudinary.com/image/upload/v1754800657/pplx_project_search_images/375e07f724624484760cb43c6854846451d8432d.png" alt="Digital Health Technology" loading="lazy">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Electronics Service -->
+            <div class="service-detailed glass-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="service-content-wrapper reverse">
+                    <div class="service-text">
+                        <h3>Electronics & Technology</h3>
+                        <p class="service-tagline">Stay ahead with cutting-edge technology and authentic products</p>
+                        <p>Stay ahead with cutting-edge technology from our extensive electronics catalog. From smartphones and laptops to smart home devices and gaming gear, we partner with authorized dealers to ensure authenticity and warranty coverage. Our tech experts provide personalized recommendations, installation support, and extended warranty options. Experience the future with the latest innovations delivered to your door.</p>
+                        
+                        <div class="service-features">
+                            <h4>Key Features:</h4>
+                            <div class="features-list">
+                                <span class="feature-tag">Authorized Dealers</span>
+                                <span class="feature-tag">Extended Warranty</span>
+                                <span class="feature-tag">Tech Expert Support</span>
+                                <span class="feature-tag">Installation Service</span>
+                                <span class="feature-tag">Trade-in Programs</span>
+                                <span class="feature-tag">EMI Options</span>
+                            </div>
+                        </div>
+                        
+                        <div class="service-benefits">
+                            <h4>Benefits:</h4>
+                            <ul>
+                                <li>Latest technology first with pre-order options</li>
+                                <li>Authentic products guaranteed with certification</li>
+                                <li>Expert guidance from tech specialists</li>
+                                <li>Flexible payment options including 0% EMI</li>
+                            </ul>
+                        </div>
+                        
+                        <button class="btn btn--primary">Shop Electronics</button>
+                    </div>
+                    <div class="service-image">
+                        <img src="https://pplx-res.cloudinary.com/image/upload/v1755504401/pplx_project_search_images/0fdc5ccf2d236cdb96f6c2798365d2dc48449940.png" alt="Online Electronics Store" loading="lazy">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fashion Service -->
+            <div class="service-detailed glass-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="service-content-wrapper">
+                    <div class="service-text">
+                        <h3>Fashion & Clothing</h3>
+                        <p class="service-tagline">Express your style with curated fashion from top brands</p>
+                        <p>Discover the latest fashion trends with our curated collection of over 50,000+ styles from top brands and emerging designers. From casual wear to formal attire, ethnic wear to western outfits, we cater to all fashion preferences. Our virtual styling service, size recommendation AI, and hassle-free return policy ensure you always look your best. With new arrivals every week and exclusive discounts for members.</p>
+                        
+                        <div class="service-features">
+                            <h4>Key Features:</h4>
+                            <div class="features-list">
+                                <span class="feature-tag">Virtual Styling Service</span>
+                                <span class="feature-tag">AI Size Recommendations</span>
+                                <span class="feature-tag">Brand Collections</span>
+                                <span class="feature-tag">Weekly New Arrivals</span>
+                                <span class="feature-tag">Easy Returns</span>
+                                <span class="feature-tag">Member Discounts</span>
+                            </div>
+                        </div>
+                        
+                        <div class="service-benefits">
+                            <h4>Benefits:</h4>
+                            <ul>
+                                <li>Always on-trend with weekly fashion updates</li>
+                                <li>Perfect fit guarantee with AI recommendations</li>
+                                <li>Exclusive brand access to limited collections</li>
+                                <li>Styling expertise from fashion professionals</li>
+                            </ul>
+                        </div>
+                        
+                        <button class="btn btn--primary">Browse Fashion</button>
+                    </div>
+                    <div class="service-image fashion-placeholder">
+                        <div class="fashion-icon">👗</div>
+                        <p>Fashion Collections</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Groceries Service -->
+            <div class="service-detailed glass-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="service-content-wrapper reverse">
+                    <div class="service-text">
+                        <h3>Groceries & Fresh Produce</h3>
+                        <p class="service-tagline">Farm-fresh groceries delivered to your doorstep with quality guarantee</p>
+                        <p>Source the freshest groceries from local farms and trusted suppliers. Our cold chain management ensures fruits, vegetables, dairy, and frozen items reach you in perfect condition. With smart shopping lists, recurring orders, and nutritional information for every product, grocery shopping becomes effortless. Same-day delivery available in 100+ cities with quality guarantee on all fresh produce.</p>
+                        
+                        <div class="service-features">
+                            <h4>Key Features:</h4>
+                            <div class="features-list">
+                                <span class="feature-tag">Cold Chain Management</span>
+                                <span class="feature-tag">Smart Shopping Lists</span>
+                                <span class="feature-tag">Recurring Orders</span>
+                                <span class="feature-tag">Nutritional Information</span>
+                                <span class="feature-tag">Local Farm Sourcing</span>
+                                <span class="feature-tag">Quality Guarantee</span>
+                            </div>
+                        </div>
+                        
+                        <div class="service-benefits">
+                            <h4>Benefits:</h4>
+                            <ul>
+                                <li>Always fresh produce with farm-to-door delivery</li>
+                                <li>Save time and effort with smart ordering</li>
+                                <li>Healthy choices made easy with nutrition data</li>
+                                <li>Competitive pricing with bulk purchase options</li>
+                            </ul>
+                        </div>
+                        
+                        <button class="btn btn--primary">Order Groceries</button>
+                    </div>
+                    <div class="service-image">
+                        <img src="https://pplx-res.cloudinary.com/image/upload/v1757161711/pplx_project_search_images/a9f9335ec6dcca8291b0d51487ac818af0ea1038.png" alt="Fresh Grocery Shopping" loading="lazy">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Government Services -->
+            <div class="service-detailed glass-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="service-content-wrapper">
+                    <div class="service-text">
+                        <h3>Government Services</h3>
+                        <p class="service-tagline">Simplifying bureaucracy with digital assistance and expert guidance</p>
+                        <p>Navigate government services effortlessly with our digital assistance platform. From passport applications to tax filing, license renewals to certificate requests, we streamline bureaucratic processes. Our certified agents help with form filling, document verification, and application tracking. Skip the queues and get your government work done from the comfort of your home.</p>
+                        
+                        <div class="service-features">
+                            <h4>Key Features:</h4>
+                            <div class="features-list">
+                                <span class="feature-tag">Form Filling Assistance</span>
+                                <span class="feature-tag">Document Verification</span>
+                                <span class="feature-tag">Application Tracking</span>
+                                <span class="feature-tag">Certified Agents</span>
+                                <span class="feature-tag">Status Updates</span>
+                                <span class="feature-tag">Document Storage</span>
+                            </div>
+                        </div>
+                        
+                        <div class="service-benefits">
+                            <h4>Benefits:</h4>
+                            <ul>
+                                <li>Skip long queues and save valuable time</li>
+                                <li>Error-free applications with expert review</li>
+                                <li>Faster processing with direct government connections</li>
+                                <li>Secure document handling with encryption</li>
+                            </ul>
+                        </div>
+                        
+                        <button class="btn btn--primary">Access Services</button>
+                    </div>
+                    <div class="service-image govt-placeholder">
+                        <div class="govt-icon">🏛️</div>
+                        <p>Government Services</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Home & Garden Service -->
+            <div class="service-detailed glass-card" data-aos="fade-up" data-aos-delay="500">
+                <div class="service-content-wrapper reverse">
+                    <div class="service-text">
+                        <h3>Home & Garden</h3>
+                        <p class="service-tagline">Transform your living space with expert design and quality products</p>
+                        <p>Transform your living space with our comprehensive home and garden collection. From furniture and decor to gardening supplies and home improvement tools, we help create your dream home. Our interior design consultation, 3D room visualization, and installation services ensure every purchase enhances your space. Sustainable options available for eco-conscious consumers.</p>
+                        
+                        <div class="service-features">
+                            <h4>Key Features:</h4>
+                            <div class="features-list">
+                                <span class="feature-tag">Interior Design Consultation</span>
+                                <span class="feature-tag">3D Room Visualization</span>
+                                <span class="feature-tag">Installation Services</span>
+                                <span class="feature-tag">Sustainable Options</span>
+                                <span class="feature-tag">Custom Furniture</span>
+                                <span class="feature-tag">Garden Planning</span>
+                            </div>
+                        </div>
+                        
+                        <div class="service-benefits">
+                            <h4>Benefits:</h4>
+                            <ul>
+                                <li>Professional design advice from certified designers</li>
+                                <li>Visualize before buying with 3D technology</li>
+                                <li>Expert installation and setup services</li>
+                                <li>Eco-friendly choices for sustainable living</li>
+                            </ul>
+                        </div>
+                        
+                        <button class="btn btn--primary">Design Your Home</button>
+                    </div>
+                    <div class="service-image">
+                        <img src="https://pplx-res.cloudinary.com/image/upload/v1755543870/pplx_project_search_images/4acff25042d7127128f79cc119d8bac33dfbae2f.png" alt="Modern Living Room Design" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title gradient-text" data-aos="fade-up">How MultiLine Works</h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Simple steps to access all our services</p>
+            </div>
+            <div class="steps-container">
+                <div class="step-card glass-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="step-number">1</div>
+                    <h3>Browse & Select</h3>
+                    <p>Explore our vast catalog across multiple categories. Use advanced filters, AI recommendations, and detailed product information to find exactly what you need.</p>
+                    <div class="step-icon">🔍</div>
+                </div>
+                <div class="step-card glass-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="step-number">2</div>
+                    <h3>Secure Checkout</h3>
+                    <p>Complete your purchase using our secure payment gateway with multiple options including cards, wallets, UPI, and EMI facilities.</p>
+                    <div class="step-icon">💳</div>
+                </div>
+                <div class="step-card glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="step-number">3</div>
+                    <h3>Order Processing</h3>
+                    <p>Our team processes your order and coordinates with suppliers for quick fulfillment. Track every step in real-time through our app.</p>
+                    <div class="step-icon">⚡</div>
+                </div>
+                <div class="step-card glass-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="step-number">4</div>
+                    <h3>Fast Delivery</h3>
+                    <p>Receive your products at your doorstep with our reliable delivery network. Same-day delivery available in 100+ cities.</p>
+                    <div class="step-icon">🚚</div>
+                </div>
+                <div class="step-card glass-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="step-number">5</div>
+                    <h3>Support & Follow-up</h3>
+                    <p>Get post-delivery support and assistance for any questions or concerns. Our 24/7 customer service ensures complete satisfaction.</p>
+                    <div class="step-icon">🤝</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="statistics" class="statistics">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title gradient-text" data-aos="fade-up">Our Impact in Numbers</h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Trusted by millions, delivering excellence every day</p>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card glass-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="stat-visual">
+                        <div class="chart-container" style="position: relative; height: 150px;">
+                            <canvas id="customersChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" data-count="2500000">0</div>
+                        <div class="stat-label">Happy Customers</div>
+                        <div class="stat-desc">Satisfied users across India</div>
+                    </div>
+                </div>
+                <div class="stat-card glass-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-visual">
+                        <div class="chart-container" style="position: relative; height: 150px;">
+                            <canvas id="productsChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" data-count="50000">0</div>
+                        <div class="stat-label">Products Available</div>
+                        <div class="stat-desc">Across all categories</div>
+                    </div>
+                </div>
+                <div class="stat-card glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-visual">
+                        <div class="chart-container" style="position: relative; height: 150px;">
+                            <canvas id="deliveryChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" data-count="99.8">0</div>
+                        <div class="stat-label">Delivery Success %</div>
+                        <div class="stat-desc">On-time delivery rate</div>
+                    </div>
+                </div>
+                <div class="stat-card glass-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-visual">
+                        <div class="chart-container" style="position: relative; height: 150px;">
+                            <canvas id="citiesChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" data-count="100">0</div>
+                        <div class="stat-label">Cities Covered</div>
+                        <div class="stat-desc">Pan-India presence</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Technology Section -->
+    <section id="technology" class="technology">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title gradient-text" data-aos="fade-up">Powered by Advanced Technology</h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Innovation at the core of everything we do</p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-card glass-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="tech-icon">🤖</div>
+                    <h3>AI Recommendations</h3>
+                    <p>Personalized suggestions based on your preferences, behavior, and purchase history using advanced machine learning algorithms.</p>
+                </div>
+                <div class="tech-card glass-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="tech-icon">🌡️</div>
+                    <h3>Cold Chain Management</h3>
+                    <p>Temperature-controlled supply chain ensures fresh products reach you in perfect condition with real-time monitoring.</p>
+                </div>
+                <div class="tech-card glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="tech-icon">📍</div>
+                    <h3>Real-time Tracking</h3>
+                    <p>Live updates on your order status and delivery progress with GPS tracking and estimated delivery times.</p>
+                </div>
+                <div class="tech-card glass-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="tech-icon">🔒</div>
+                    <h3>Secure Payments</h3>
+                    <p>Multiple payment options with bank-level encryption, fraud detection, and secure data storage protocols.</p>
+                </div>
+                <div class="tech-card glass-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="tech-icon">✅</div>
+                    <h3>Quality Assurance</h3>
+                    <p>Automated quality checks and supplier verification systems ensure every product meets our high standards.</p>
+                </div>
+                <div class="tech-card glass-card" data-aos="fade-up" data-aos-delay="500">
+                    <div class="tech-icon">☁️</div>
+                    <h3>Cloud Infrastructure</h3>
+                    <p>Scalable cloud architecture ensures 99.9% uptime, fast loading speeds, and seamless user experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partnerships Section -->
+    <section id="partnerships" class="partnerships">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title gradient-text" data-aos="fade-up">Our Trusted Partners</h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Building quality through strategic partnerships</p>
+            </div>
+            <div class="partnerships-grid">
+                <div class="partner-card glass-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="partner-icon">🏥</div>
+                    <div class="partner-info">
+                        <h3>Licensed Pharmacies</h3>
+                        <div class="partner-count">500+</div>
+                        <p>Certified medical suppliers and pharmacies ensuring authentic medicines and healthcare products.</p>
+                    </div>
+                </div>
+                <div class="partner-card glass-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="partner-icon">👔</div>
+                    <div class="partner-info">
+                        <h3>Fashion Brands</h3>
+                        <div class="partner-count">200+</div>
+                        <p>Top national and international fashion brands offering the latest trends and styles.</p>
+                    </div>
+                </div>
+                <div class="partner-card glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="partner-icon">💻</div>
+                    <div class="partner-info">
+                        <h3>Electronics Partners</h3>
+                        <div class="partner-count">150+</div>
+                        <p>Authorized dealers and manufacturers providing genuine electronics with full warranty.</p>
+                    </div>
+                </div>
+                <div class="partner-card glass-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="partner-icon">🥕</div>
+                    <div class="partner-info">
+                        <h3>Grocery Suppliers</h3>
+                        <div class="partner-count">1000+</div>
+                        <p>Local farms and trusted food suppliers ensuring fresh, quality produce and groceries.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title gradient-text" data-aos="fade-up">What Our Customers Say</h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Real experiences from real customers</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card glass-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="testimonial-header">
+                        <div class="avatar">👩</div>
+                        <div class="customer-info">
+                            <h4>Priya Sharma</h4>
+                            <span>Mumbai • All Services</span>
+                        </div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"MultiLine makes life so much easier. I can get groceries, clothes, and medicines all in one place with just a few clicks!"</p>
+                        <div class="testimonial-detailed">
+                            <p>I've been using MultiLine for over a year now, and it has completely transformed how I shop. The convenience of getting everything from medicines to groceries in one place is incredible. The delivery is always on time, and the quality is consistently excellent.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card glass-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="testimonial-header">
+                        <div class="avatar">👨</div>
+                        <div class="customer-info">
+                            <h4>Rajesh Kumar</h4>
+                            <span>Delhi • Electronics</span>
+                        </div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"Fast delivery and excellent quality. Electronics shopping has never been better. Highly recommend MultiLine!"</p>
+                        <div class="testimonial-detailed">
+                            <p>As a tech enthusiast, I was skeptical about buying electronics online. But MultiLine's authentic products, warranty support, and expert advice convinced me. I've bought three laptops and multiple accessories - all genuine and delivered perfectly.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial-header">
+                        <div class="avatar">👩‍💼</div>
+                        <div class="customer-info">
+                            <h4>Anita Reddy</h4>
+                            <span>Bangalore • Fashion & Groceries</span>
+                        </div>
+                        <div class="rating">⭐⭐⭐⭐⭐</div>
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"I love how everything is organized and customer support is always available. MultiLine has transformed how I shop!"</p>
+                        <div class="testimonial-detailed">
+                            <p>The user interface is so intuitive, and I love the personalized recommendations. The fashion section particularly impressed me with size accuracy and style suggestions. Customer support is outstanding - they resolved my query within minutes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title gradient-text" data-aos="fade-up">Frequently Asked Questions</h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Get answers to common questions</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item glass-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="faq-question">
+                        <h3>How does MultiLine ensure product quality?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We maintain strict quality standards through our network of verified suppliers, regular quality audits, automated quality checks, and customer feedback systems. All products come with quality guarantees and easy return policies.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="faq-question">
+                        <h3>What are the delivery charges and timelines?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Delivery charges vary by product category and location. We offer free delivery on orders above ₹499. Same-day delivery is available in 100+ cities, with standard delivery taking 1-3 business days. Express delivery options are also available.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="faq-question">
+                        <h3>How secure are online payments on MultiLine?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We use bank-level encryption and comply with PCI DSS standards. All transactions are secured with SSL certificates, and we never store your complete card details. We support all major payment methods including UPI, wallets, and EMI options.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card" data-aos="fade-up" data-aos-delay="300">
+                    <div class="faq-question">
+                        <h3>Can I return or exchange products?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we offer easy returns and exchanges. Most products can be returned within 7-30 days depending on the category. Fashion items have a 15-day return policy, electronics have 7 days, and groceries have a same-day return policy for freshness issues.</p>
+                    </div>
+                </div>
+                <div class="faq-item glass-card" data-aos="fade-up" data-aos-delay="400">
+                    <div class="faq-question">
+                        <h3>Do you offer customer support?</h3>
+                        <span class="faq-toggle">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We provide 24/7 customer support through multiple channels including phone, email, live chat, and WhatsApp. Our support team is trained to handle queries in multiple languages and can assist with orders, payments, returns, and technical issues.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog/News Section -->
+    <section id="blog" class="blog">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title gradient-text" data-aos="fade-up">Latest Updates & Health Tips</h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Stay informed with our latest news and helpful content</p>
+            </div>
+            <div class="blog-grid">
+                <div class="blog-card glass-card" data-aos="fade-up" data-aos-delay="0">
+                    <div class="blog-image">
+                        <img src="https://pplx-res.cloudinary.com/image/upload/v1757161711/pplx_project_search_images/6b4e208c5eedcdbec9328c00ea140e4e17203304.png" alt="Online Medicine Delivery" loading="lazy">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-category">Healthcare</div>
+                        <h3>The Future of Online Medicine Delivery</h3>
+                        <p>Discover how digital health platforms are revolutionizing healthcare access and medicine delivery across India.</p>
+                        <div class="blog-meta">
+                            <span>Sep 1, 2025</span>
+                            <span>5 min read</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="blog-card glass-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="blog-image">
+                        <img src="https://pplx-res.cloudinary.com/image/upload/v1757161711/pplx_project_search_images/8f73f7a4814410281364e08eab8b0958df193234.png" alt="Online Grocery Shopping" loading="lazy">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-category">Lifestyle</div>
+                        <h3>Smart Grocery Shopping Tips</h3>
+                        <p>Learn how to shop smarter, save money, and ensure freshness with our expert grocery shopping guide.</p>
+                        <div class="blog-meta">
+                            <span>Aug 28, 2025</span>
+                            <span>7 min read</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="blog-card glass-card" data-aos="fade-up" data-aos-delay="200">
+                    <div class="blog-image">
+                        <img src="https://pplx-res.cloudinary.com/image/upload/v1755504402/pplx_project_search_images/c20ac2f14e2fc82e4c7fcd9308ddf44fd6a9f8f9.png" alt="Electronics Shopping" loading="lazy">
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-category">Technology</div>
+                        <h3>Best Electronics Deals This Season</h3>
+                        <p>Explore the latest electronics trends and get the best deals on smartphones, laptops, and gadgets.</p>
+                        <div class="blog-meta">
+                            <span>Aug 25, 2025</span>
+                            <span>4 min read</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title gradient-text" data-aos="fade-up">Get In Touch</h2>
+                <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100">Ready to experience the MultiLine difference? Contact us today</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-card glass-card" data-aos="fade-up" data-aos-delay="0">
+                        <div class="contact-icon">📞</div>
+                        <h3>Call Us</h3>
+                        <p>+91 1800-123-4567</p>
+                        <span>24/7 Customer Support</span>
+                    </div>
+                    <div class="contact-card glass-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="contact-icon">✉️</div>
+                        <h3>Email Us</h3>
+                        <p>support@multiline.com</p>
+                        <span>Response within 2 hours</span>
+                    </div>
+                    <div class="contact-card glass-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="contact-icon">📍</div>
+                        <h3>Visit Us</h3>
+                        <p>123 Business District, Mumbai 400001</p>
+                        <span>Mon-Sat: 9 AM - 7 PM</span>
+                    </div>
+                    <div class="contact-card glass-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="contact-icon">💬</div>
+                        <h3>Live Chat</h3>
+                        <p>Available on website & app</p>
+                        <span>Instant support</span>
+                    </div>
+                </div>
+                <div class="contact-form-container">
+                    <form class="contact-form glass-card" data-aos="fade-up" data-aos-delay="400">
+                        <h3>Send us a message</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label">Name</label>
+                                <input type="text" class="form-control" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Email</label>
+                                <input type="email" class="form-control" placeholder="your@email.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Service Interest</label>
+                            <select class="form-control">
+                                <option>Medicine & Healthcare</option>
+                                <option>Fashion & Clothing</option>
+                                <option>Electronics</option>
+                                <option>Groceries</option>
+                                <option>Government Services</option>
+                                <option>Home & Garden</option>
+                                <option>General Inquiry</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Message</label>
+                            <textarea class="form-control" rows="4" placeholder="Tell us about your needs..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn--primary btn--full-width btn-enhanced">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3>MultiLine</h3>
+                    <p>Your one-stop destination for everything you need. Experience the future of integrated services with excellence, innovation, and care.</p>
+                    <div class="social-links">
+                        <a href="#" target="_blank">📘</a>
+                        <a href="#" target="_blank">🐦</a>
+                        <a href="#" target="_blank">📷</a>
+                        <a href="#" target="_blank">💼</a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Services</h4>
+                        <ul>
+                            <li><a href="#services">Medicine & Healthcare</a></li>
+                            <li><a href="#services">Electronics</a></li>
+                            <li><a href="#services">Fashion & Clothing</a></li>
+                            <li><a href="#services">Groceries</a></li>
+                            <li><a href="#services">Government Services</a></li>
+                            <li><a href="#services">Home & Garden</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#faq">Help Center</a></li>
+                            <li><a href="#contact">Contact Us</a></li>
+                            <li><a href="#faq">FAQ</a></li>
+                            <li><a href="#">Returns & Refunds</a></li>
+                            <li><a href="#">Shipping Info</a></li>
+                            <li><a href="#">Track Order</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Company</h4>
+                        <ul>
+                            <li><a href="#about">About Us</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#partnerships">Partners</a></li>
+                            <li><a href="#blog">Blog</a></li>
+                            <li><a href="#">Press</a></li>
+                            <li><a href="#">Investor Relations</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Legal</h4>
+                        <ul>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Terms of Service</a></li>
+                            <li><a href="#">Cookie Policy</a></li>
+                            <li><a href="#">Data Protection</a></li>
+                            <li><a href="#">Accessibility</a></li>
+                            <li><a href="#">Compliance</a></li>
+                        </ul>
+                    </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <p>&copy; 2025 MultiLine. All rights reserved. Made with ❤️ in India</p>
+                    <div class="footer-badges">
+                        <span class="badge">🔒 Secure</span>
+                        <span class="badge">✅ Verified</span>
+                        <span class="badge">🏆 Trusted</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script>
+    // Initialize AOS for scroll animations
+    document.addEventListener('DOMContentLoaded', function() {
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            mirror: false
+        });
+        
+        // Mobile menu toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        if (mobileToggle && navMenu) {
+            mobileToggle.addEventListener('click', function() {
+                navMenu.classList.toggle('active');
+                this.querySelector('i').classList.toggle('fa-bars');
+                this.querySelector('i').classList.toggle('fa-times');
+            });
+        }
+        
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // Close mobile menu when clicking on links
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                if (navMenu.classList.contains('active')) {
+                    navMenu.classList.remove('active');
+                    mobileToggle.querySelector('i').classList.add('fa-bars');
+                    mobileToggle.querySelector('i').classList.remove('fa-times');
+                }
+            });
+        });
+        
+        // Initialize counters
+        const counters = document.querySelectorAll('.stat-number');
+        let counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounter(entry.target);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        counters.forEach(counter => {
+            counterObserver.observe(counter);
+        });
+        
+        function animateCounter(element) {
+            const target = parseInt(element.getAttribute('data-count'));
+            const duration = 2000;
+            const startTime = performance.now();
+            
+            function updateCounter(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                // Easing function
+                const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+                const current = Math.floor(target * easeOutQuart);
+                
+                element.textContent = current.toLocaleString();
+                
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = target.toLocaleString();
+                }
+            }
+            
+            requestAnimationFrame(updateCounter);
+        }
+        
+        // Initialize charts
+        if (typeof Chart !== 'undefined') {
+            // Customers Chart
+            new Chart(document.getElementById('customersChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Active Users', 'Premium Members', 'Business Clients'],
+                    datasets: [{
+                        data: [70, 20, 10],
+                        backgroundColor: ['#1FB8CD', '#FFC185', '#B4413C'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    }
+                }
+            });
+            
+            // Products Chart
+            new Chart(document.getElementById('productsChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Electronics', 'Fashion', 'Health', 'Groceries'],
+                    datasets: [{
+                        data: [15000, 12000, 10000, 13000],
+                        backgroundColor: ['#1FB8CD', '#FFC185', '#B4413C', '#ECEBD5'],
+                        borderRadius: 4,
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            display: false
+                        },
+                        y: {
+                            display: false
+                        }
+                    }
+                }
+            });
+            
+            // Delivery Chart
+            new Chart(document.getElementById('deliveryChart'), {
+                type: 'line',
+                data: {
+                    labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                    datasets: [{
+                        data: [95, 97, 98, 99, 99.5, 99.8],
+                        borderColor: '#1FB8CD',
+                        backgroundColor: 'rgba(31, 184, 205, 0.1)',
+                        fill: true,
+                        tension: 0.4,
+                        borderWidth: 2,
+                        pointRadius: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            display: false
+                        },
+                        y: {
+                            display: false
+                        }
+                    }
+                }
+            });
+            
+            // Cities Chart
+            new Chart(document.getElementById('citiesChart'), {
+                type: 'radar',
+                data: {
+                    labels: ['North', 'South', 'East', 'West', 'Central'],
+                    datasets: [{
+                        data: [25, 30, 20, 15, 10],
+                        backgroundColor: 'rgba(236, 235, 213, 0.2)',
+                        borderColor: '#ECEBD5',
+                        borderWidth: 2,
+                        pointRadius: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        r: {
+                            display: false
+                        }
+                    }
+                }
+            });
+        }
+        
+        // FAQ toggle functionality
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            const answer = item.querySelector('.faq-answer');
+            
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                
+                // Close all FAQ items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                        otherItem.querySelector('.faq-answer').style.maxHeight = null;
+                    }
+                });
+                
+                // Toggle current item
+                if (!isActive) {
+                    item.classList.add('active');
+                    answer.style.maxHeight = answer.scrollHeight + 'px';
+                } else {
+                    item.classList.remove('active');
+                    answer.style.maxHeight = null;
+                }
+            });
+        });
+        
+        // Form submission handling
+        const contactForm = document.querySelector('.contact-form');
+        if (contactForm) {
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const submitButton = this.querySelector('button[type="submit"]');
+                const originalText = submitButton.textContent;
+                
+                // Show loading state
+                submitButton.disabled = true;
+                submitButton.innerHTML = '<span class="loading"></span> Sending...';
+                
+                // Simulate form submission
+                setTimeout(() => {
+                    submitButton.innerHTML = '✅ Message Sent!';
+                    submitButton.style.background = 'linear-gradient(135deg, #11998e 0%, #38ef7d 100%)';
+                    
+                    // Reset form
+                    setTimeout(() => {
+                        contactForm.reset();
+                        submitButton.textContent = originalText;
+                        submitButton.disabled = false;
+                        submitButton.style.background = '';
+                    }, 2000);
+                }, 1500);
+            });
+        }
+    });
+    </script>
+</body>
+</html>

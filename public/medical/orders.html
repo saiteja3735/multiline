@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="theme-color" content="#2563eb">
+  <title>Orders</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root{
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --gradient: linear-gradient(135deg,#6a11cb,#2575fc);
+      --surface:#fff;
+      --bg:#f8fafc;
+      --muted:#6b7280;
+      --ring:#dbeafe;
+      --border:#e5e7eb;
+      --radius:14px;
+      --shadow: 0 4px 20px rgba(0,0,0,.06);
+      --shadow-lg: 0 10px 30px rgba(0,0,0,.12);
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg);
+      color:#111827;
+      display:flex;
+      min-height:100vh;
+      flex-direction:column;
+    }
+
+    /* Sidebar - Responsive */
+    .sidebar{
+      width:100%;
+      background:var(--gradient);
+      color:#fff;
+      padding:1rem;
+      position:relative;
+      box-shadow:var(--shadow);
+      z-index: 100;
+    }
+    @media (min-width: 768px) {
+      body {
+        flex-direction: row;
+      }
+      .sidebar {
+        width: 280px;
+        min-width: 280px;
+        height: 100vh;
+        position: sticky;
+        top: 0;
+      }
+      .nav-container {
+        max-height: 100% !important;
+        overflow: visible !important;
+      }
+      .menu-toggle {
+        display: none;
+      }
+    }
+    .sidebar-header{
+      display:flex;align-items:center;justify-content:space-between;
+    }
+    .sidebar h2{margin:0;font-size:1.25rem}
+    .menu-toggle{
+      background:none;border:none;color:#fff;font-size:1.5rem;cursor:pointer
+    }
+    .nav-container{max-height:0;overflow:hidden;transition:max-height .3s ease}
+    .nav-container.active{max-height:500px}
+    .nav-btn{
+      display:flex;align-items:center;gap:.75rem;
+      color:#fff;text-decoration:none;font-weight:500;
+      padding:.75rem 1rem;border-radius:12px;margin:.4rem 0;
+      background:rgba(255,255,255,.08);transition:.25s;
+    }
+    .nav-btn:hover{background:rgba(255,255,255,.15)}
+    .nav-btn.active{background:rgba(255,255,255,.2);font-weight:600}
+
+    .main{flex:1;display:flex;flex-direction:column}
+    .header{
+      background:#fff;padding:1rem;display:flex;align-items:center;justify-content:space-between;
+      box-shadow:var(--shadow);position:sticky;top:0;z-index:10;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .header h1{margin:0;font-size:1.25rem; min-width: max-content;}
+    .actions{display:flex;gap:.5rem;align-items:center; flex-wrap: wrap;}
+    .btn{
+      display:inline-flex;align-items:center;gap:.5rem;
+      border:none;border-radius:12px;padding:.6rem .9rem;font-weight:600;cursor:pointer;
+      background:var(--primary);color:#fff;transition:.2s;
+      white-space: nowrap;
+    }
+    .btn:hover{background:var(--primary-dark)}
+    .btn.secondary{background:#eef2ff;color:#3730a3}
+    .btn.ghost{background:transparent;color:#111827;border:1px solid var(--border)}
+    .btn.success{background:var(--success);color:#fff}
+    .btn.warning{background:var(--warning);color:#fff}
+    .btn.danger{background:var(--danger);color:#fff}
+    .search{
+      display:flex;align-items:center;gap:.5rem;background:#fff;border:1px solid var(--border);
+      border-radius:12px;padding:.5rem .75rem;min-width:220px;
+      flex: 1;
+      max-width: 400px;
+    }
+    .search input{border:none;outline:none;flex:1;min-width:120px}
+
+    .tabs{
+      display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 1rem 0;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+      -ms-overflow-style: none;  /* IE and Edge */
+      scrollbar-width: none;  /* Firefox */
+    }
+    .tabs::-webkit-scrollbar {
+      display: none; /* Chrome, Safari and Opera */
+    }
+    .tab{
+      padding:.5rem .9rem;border-radius:999px;border:1px solid var(--border);background:#fff;cursor:pointer;
+      font-weight:600;color:#374151;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tab.active{background:var(--ring);border-color:#bfdbfe;color:#1e3a8a}
+
+    .content{padding:1rem}
+    
+    /* New vertical layout for large screens */
+    .orders-container {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    
+    @media (min-width: 1024px) {
+      .orders-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+      }
+    }
+
+    .card{
+      background:#fff;border:1px solid var(--border);border-radius:16px;box-shadow:var(--shadow);
+      overflow:hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    
+    /* Card layout for different screen sizes */
+    @media (max-width: 1023px) {
+      .card {
+        display: flex;
+        flex-direction: column;
+      }
+    }
+    
+    @media (min-width: 1024px) {
+      .card {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        min-height: 200px;
+      }
+    }
+    
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .card-media-container {
+      position: relative;
+    }
+    
+    .card-media{
+      width:100%;height:100%;object-fit:cover;background:#eef2ff;
+    }
+    
+    @media (max-width: 1023px) {
+      .card-media {
+        height: 160px;
+      }
+    }
+    
+    .card-type-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 2;
+    }
+    
+    .card-body{
+      padding:1.25rem;display:flex;flex-direction:column;gap:.75rem;
+      flex: 1;
+    }
+    
+    @media (min-width: 1024px) {
+      .card-body {
+        padding: 1.5rem;
+      }
+    }
+    
+    .title{font-weight:700; font-size: 1.1rem;}
+    
+    @media (min-width: 1024px) {
+      .title {
+        font-size: 1.2rem;
+      }
+    }
+    
+    .muted{color:var(--muted);font-size:.9rem}
+    .row{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+    .pill{
+      font-size:.75rem;padding:.25rem .6rem;border-radius:999px;border:1px solid var(--border);background:#f9fafb;
+      display:inline-flex;gap:.35rem;align-items:center;font-weight:700;
+      white-space: nowrap;
+    }
+    .pill.consultancy{background:#eef2ff;color:#3730a3;border-color:#c7d2fe}
+    .pill.op{background:#ecfeff;color:#155e75;border-color:#a5f3fc}
+    .pill.medicine{background:#fef9c3;color:#713f12;border-color:#fde68a}
+
+    .status{
+      font-size:.75rem;padding:.25rem .6rem;border-radius:999px;font-weight:700;
+      white-space: nowrap;
+    }
+    .status.pending{background:#fff7ed;color:#9a3412;border:1px solid #fed7aa}
+    .status.placed{background:#ecfeff;color:#075985;border:1px solid #bae6fd}
+    .status.done{background:#ecfdf5;color:#065f46;border:1px solid #bbf7d0}
+    .status.cancel{background:#fef2f2;color:#991b1b;border:1px solid #fecaca}
+
+    .meta{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;font-size:.9rem}
+    .meta div{background:#f9fafb;border:1px solid var(--border);padding:.5rem;border-radius:10px}
+
+    .empty{
+      text-align:center;padding:3rem 1rem;color:var(--muted);
+      grid-column: 1 / -1;
+    }
+
+    .toast{
+      position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+      background:#111827;color:#fff;padding:.75rem 1rem;border-radius:12px;opacity:0;pointer-events:none;transition:opacity .25s;
+      z-index: 1000;
+      max-width: 90%;
+      text-align: center;
+    }
+    .toast.show{opacity:1}
+    .toast.error{background:#dc2626}
+    .toast.success{background:#10b981}
+    .toast.warning{background:#f59e0b}
+
+    /* Mobile optimizations */
+    @media (max-width: 767px) {
+      .header {
+        padding: 0.75rem;
+      }
+      
+      .search {
+        min-width: unset;
+        width: 100%;
+        order: 3;
+        max-width: 100%;
+      }
+      
+      .actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      
+      .btn {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.9rem;
+      }
+      
+      .meta {
+        grid-template-columns: 1fr;
+      }
+      
+      .tabs {
+        margin: 0.75rem 0.75rem 0;
+      }
+      
+      .content {
+        padding: 0.75rem;
+      }
+    }
+
+    /* Very small screens */
+    @media (max-width: 360px) {
+      .sidebar {
+        padding: 0.75rem;
+      }
+      
+      .nav-btn {
+        padding: 0.6rem 0.8rem;
+        font-size: 0.9rem;
+      }
+      
+      .tabs {
+        gap: 0.25rem;
+      }
+      
+      .tab {
+        padding: 0.4rem 0.7rem;
+        font-size: 0.9rem;
+      }
+      
+      .header h1 {
+        font-size: 1.1rem;
+      }
+      
+      .card-body {
+        padding: 1rem;
+      }
+    }
+
+    /* Extra small screens (320px and below) */
+    @media (max-width: 320px) {
+      .btn {
+        font-size: 0.8rem;
+        padding: 0.4rem 0.6rem;
+      }
+      
+      .search {
+        padding: 0.4rem 0.6rem;
+      }
+      
+      .search input {
+        min-width: 100px;
+      }
+      
+      .card-body {
+        padding: 0.75rem;
+      }
+      
+      .meta div {
+        padding: 0.4rem;
+      }
+    }
+
+    /* Improved touch targets for mobile */
+    @media (max-width: 768px) {
+      .nav-btn, .btn, .tab {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+      }
+    }
+    
+    /* Prevent horizontal scrolling */
+    html, body {
+      overflow-x: hidden;
+    }
+    
+    /* Improved image handling */
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    /* Better focus states for accessibility */
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    
+    /* Improved empty state */
+    .empty {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 300px;
+    }
+    
+    .empty i {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: #d1d5db;
+    }
+    
+    /* Order details layout for large screens */
+    @media (min-width: 1024px) {
+      .card-details-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
+      }
+      
+      .card-main-info {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      
+      .card-additional-info {
+        border-left: 1px solid var(--border);
+        padding-left: 1rem;
+        margin-left: 1rem;
+      }
+    }
+    
+    /* Loading animation */
+    @keyframes pulse {
+      0% { opacity: 1; }
+      50% { opacity: 0.5; }
+      100% { opacity: 1; }
+    }
+    
+    .loading {
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    
+    /* Filter panel */
+    .filter-panel {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin: 0 1rem;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+    
+    .filter-panel.active {
+      display: block;
+    }
+    
+    .filter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    
+    .filter-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+    
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    
+    .filter-group label {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    
+    .filter-group select, .filter-group input {
+      padding: 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    
+    .filter-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    
+    /* Order actions */
+    .order-actions {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      flex-wrap: wrap;
+    }
+    
+    /* Status timeline */
+    .status-timeline {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    
+    .status-step {
+      height: 8px;
+      flex: 1;
+      background: #e5e7eb;
+      border-radius: 4px;
+    }
+    
+    .status-step.active {
+      background: var(--primary);
+    }
+    
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    
+    .modal {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      max-width: 500px;
+      width: 90%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+    }
+    
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+    
+    /* Skeleton loading */
+    .skeleton {
+      background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+      background-size: 200% 100%;
+      animation: loading 1.5s infinite;
+      border-radius: 4px;
+    }
+    
+    @keyframes loading {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    
+    .skeleton-text {
+      height: 1rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .skeleton-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+    }
+    
+    .skeleton-card {
+      padding: 1rem;
+      border-radius: var(--radius);
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <h2>Medical</h2>
+      <button class="menu-toggle" aria-label="Toggle menu">☰</button>
+    </div>
+    <nav class="nav-container">
+      <a href="medicaldashboard.html" class="nav-btn"><i class="fa-solid fa-home"></i> Dashboard</a>
+      <a href="op-booking.html" class="nav-btn"><i class="fa-solid fa-hospital-user"></i> OP Booking</a>
+      <a href="consultancy.html" class="nav-btn"><i class="fa-solid fa-user-doctor"></i> Consultancy</a>
+      <a href="cart.html" class="nav-btn"><i class="fas fa-shopping-cart"></i> Cart</a>
+      <a href="orders.html" class="nav-btn active"><i class="fa-solid fa-receipt"></i> Orders</a>
+      <a href="./index.html" id="logoutBtn" class="nav-btn"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <header class="header">
+      <h1>Orders</h1>
+      <div class="actions">
+        <button id="filterBtn" class="btn secondary"><i class="fa-solid fa-filter"></i> Filter</button>
+        <div class="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="searchInput" placeholder="Search doctor, hospital, problem…">
+        </div>
+        <button id="refreshBtn" class="btn secondary"><i class="fa-solid fa-rotate"></i> Refresh</button>
+      </div>
+    </header>
+
+    <div class="filter-panel" id="filterPanel">
+      <div class="filter-header">
+        <h3 style="margin: 0;">Filter Orders</h3>
+        <button class="btn ghost" id="closeFilterBtn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="filter-options">
+        <div class="filter-group">
+          <label for="statusFilter">Status</label>
+          <select id="statusFilter">
+            <option value="all">All Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="placed">Placed</option>
+            <option value="done">Completed</option>
+            <option value="cancel">Cancelled</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="dateFilter">Date Range</label>
+          <select id="dateFilter">
+            <option value="all">All Time</option>
+            <option value="today">Today</option>
+            <option value="week">This Week</option>
+            <option value="month">This Month</option>
+          </select>
+        </div>
+        <div class="filter-group">
+          <label for="sortBy">Sort By</label>
+          <select id="sortBy">
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="priceHigh">Price: High to Low</option>
+            <option value="priceLow">Price: Low to High</option>
+          </select>
+        </div>
+      </div>
+      <div class="filter-actions">
+        <button class="btn ghost" id="resetFilterBtn">Reset</button>
+        <button class="btn" id="applyFilterBtn">Apply Filters</button>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-type="all">All</button>
+      <button class="tab" data-type="consultancy">Consultancy</button>
+      <button class="tab" data-type="opBooking">OP Booking</button>
+      <button class="tab" data-type="medicine">Medicine</button>
+    </div>
+
+    <section class="content">
+      <div id="ordersContainer" class="orders-container">
+        <div class="skeleton-card" style="display: flex; flex-direction: column; gap: 1rem;">
+          <div class="skeleton-text" style="width: 60%; height: 1.5rem;"></div>
+          <div class="skeleton-text" style="width: 80%;"></div>
+          <div class="skeleton-text" style="width: 70%;"></div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text"></div>
+          </div>
+        </div>
+        <div class="skeleton-card" style="display: flex; flex-direction: column; gap: 1rem;">
+          <div class="skeleton-text" style="width: 60%; height: 1.5rem;"></div>
+          <div class="skeleton-text" style="width: 80%;"></div>
+          <div class="skeleton-text" style="width: 70%;"></div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast">Saved</div>
+
+  <div class="modal-overlay" id="orderModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle">Order Details</h2>
+        <button class="modal-close" id="closeModalBtn"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import {
+      getFirestore, collection, getDocs, query, where, doc, updateDoc
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+const firebaseConfig = {
+      apiKey: "AIzaSyCJ4T33_iDYz0RBCLP6AU10QTfOr6ycCts",
+      authDomain: "multiline-59141.firebaseapp.com",
+      projectId: "multiline-59141",
+      storageBucket: "multiline-59141.firebasestorage.app",
+      messagingSenderId: "355983086595",
+      appId: "1:355983086595:web:7248e240abd5f978a5aa36",
+      measurementId: "G-V46XB4P0CD"
+    };
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const $ = s => document.querySelector(s);
+    const $$ = s => document.querySelectorAll(s);
+    const container = $("#ordersContainer");
+
+    // UI Elements
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navContainer = document.querySelector('.nav-container');
+    const filterBtn = $("#filterBtn");
+    const filterPanel = $("#filterPanel");
+    const closeFilterBtn = $("#closeFilterBtn");
+    const applyFilterBtn = $("#applyFilterBtn");
+    const resetFilterBtn = $("#resetFilterBtn");
+    const orderModal = $("#orderModal");
+    const closeModalBtn = $("#closeModalBtn");
+    const modalTitle = $("#modalTitle");
+    const modalContent = $("#modalContent");
+
+    // Event Listeners
+    menuToggle.addEventListener('click', () => navContainer.classList.toggle('active'));
+    filterBtn.addEventListener('click', () => filterPanel.classList.toggle('active'));
+    closeFilterBtn.addEventListener('click', () => filterPanel.classList.remove('active'));
+    applyFilterBtn.addEventListener('click', applyFilters);
+    resetFilterBtn.addEventListener('click', resetFilters);
+    closeModalBtn.addEventListener('click', () => orderModal.classList.remove('active'));
+
+    // Close menu when clicking outside on mobile
+    document.addEventListener('click', (e) => {
+      if (window.innerWidth < 768 && 
+          !e.target.closest('.sidebar') && 
+          !e.target.closest('.menu-toggle') &&
+          navContainer.classList.contains('active')) {
+        navContainer.classList.remove('active');
+      }
+    });
+
+    $("#logoutBtn")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      localStorage.clear();
+      window.location.href = "./index.html";
+    });
+
+    let allOrders = [];
+    let activeType = "all";
+    let searchTerm = "";
+    let currentFilters = {
+      status: "all",
+      dateRange: "all",
+      sortBy: "newest"
+    };
+
+    async function loadOrders(){
+      const mobile = (localStorage.getItem("mobile") || "").trim();
+      
+      // Show skeleton loading
+      container.innerHTML = `
+        <div class="skeleton-card" style="display: flex; flex-direction: column; gap: 1rem;">
+          <div class="skeleton-text" style="width: 60%; height: 1.5rem;"></div>
+          <div class="skeleton-text" style="width: 80%;"></div>
+          <div class="skeleton-text" style="width: 70%;"></div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text"></div>
+          </div>
+        </div>
+        <div class="skeleton-card" style="display: flex; flex-direction: column; gap: 1rem;">
+          <div class="skeleton-text" style="width: 60%; height: 1.5rem;"></div>
+          <div class="skeleton-text" style="width: 80%;"></div>
+          <div class="skeleton-text" style="width: 70%;"></div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;">
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text"></div>
+            <div class="skeleton-text"></div>
+          </div>
+        </div>
+      `;
+
+      try{
+        const col = collection(db, "orders");
+        const qs = [];
+
+        if (mobile) {
+          qs.push(getDocs(query(col, where("userMobile","==", mobile))));
+          qs.push(getDocs(query(col, where("mobile","==", mobile))));
+          qs.push(getDocs(query(col, where("mobileno","==", mobile))));
+        } else {
+          qs.push(getDocs(col));
+        }
+
+        const snaps = await Promise.all(qs);
+        const map = new Map();
+
+        for (const snap of snaps){
+          snap.forEach(doc=>{
+            const data = doc.data();
+            data._id = doc.id;
+            data._createdAt = data.createdAt?.toMillis ? data.createdAt.toMillis() :
+              (typeof data.createdAt === "string" ? Date.parse(data.createdAt) : (typeof data.createdAt === "number" ? data.createdAt : 0));
+            data._type = data.type || (Array.isArray(data.cart) ? "medicine" : "unknown");
+            map.set(doc.id, data);
+          });
+        }
+        allOrders = Array.from(map.values())
+          .sort((a,b)=> (b._createdAt||0) - (a._createdAt||0));
+
+        render();
+      }catch(err){
+        console.error(err);
+        container.innerHTML = '<div class="empty"><i class="fa-solid fa-triangle-exclamation"></i> Failed to load orders.</div>';
+        showToast('Failed to load orders', 'error');
+      }
+    }
+
+    function applyFilters() {
+      currentFilters.status = $("#statusFilter").value;
+      currentFilters.dateRange = $("#dateFilter").value;
+      currentFilters.sortBy = $("#sortBy").value;
+      
+      filterPanel.classList.remove('active');
+      render();
+    }
+    
+    function resetFilters() {
+      $("#statusFilter").value = "all";
+      $("#dateFilter").value = "all";
+      $("#sortBy").value = "newest";
+      
+      currentFilters.status = "all";
+      currentFilters.dateRange = "all";
+      currentFilters.sortBy = "newest";
+      
+      render();
+    }
+
+    function filterOrders(orders) {
+      return orders.filter(o => {
+        // Type filter
+        const typeMatch = (activeType === "all") || (o._type === activeType);
+        if (!typeMatch) return false;
+        
+        // Status filter
+        if (currentFilters.status !== "all") {
+          const statusTxt = (o.status || "").toString().toLowerCase();
+          let statusMatch = false;
+          
+          switch(currentFilters.status) {
+            case "pending":
+              statusMatch = statusTxt.includes("pending");
+              break;
+            case "placed":
+              statusMatch = statusTxt.includes("placed") || statusTxt.includes("order");
+              break;
+            case "done":
+              statusMatch = statusTxt.includes("done") || statusTxt.includes("complete");
+              break;
+            case "cancel":
+              statusMatch = statusTxt.includes("cancel");
+              break;
+          }
+          
+          if (!statusMatch) return false;
+        }
+        
+        // Date range filter
+        if (currentFilters.dateRange !== "all" && o._createdAt) {
+          const now = new Date();
+          const orderDate = new Date(o._createdAt);
+          let dateMatch = false;
+          
+          switch(currentFilters.dateRange) {
+            case "today":
+              dateMatch = orderDate.toDateString() === now.toDateString();
+              break;
+            case "week":
+              const weekStart = new Date(now);
+              weekStart.setDate(now.getDate() - now.getDay());
+              weekStart.setHours(0, 0, 0, 0);
+              dateMatch = orderDate >= weekStart;
+              break;
+            case "month":
+              const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+              dateMatch = orderDate >= monthStart;
+              break;
+          }
+          
+          if (!dateMatch) return false;
+        }
+        
+        // Search term filter
+        if (searchTerm) {
+          const hay = [
+            o.doctorName, o.hospital, o.hospitalName, o.problem,
+            o.patientName, o.name, o.specialisation, o._type, o.date, o.time
+          ].filter(Boolean).join(" ").toLowerCase();
+          if (!hay.includes(searchTerm)) return false;
+        }
+        
+        return true;
+      }).sort((a, b) => {
+        // Sorting
+        switch(currentFilters.sortBy) {
+          case "oldest":
+            return (a._createdAt || 0) - (b._createdAt || 0);
+          case "priceHigh":
+            return (b.total || b.price || 0) - (a.total || a.price || 0);
+          case "priceLow":
+            return (a.total || a.price || 0) - (b.total || b.price || 0);
+          default: // newest
+            return (b._createdAt || 0) - (a._createdAt || 0);
+        }
+      });
+    }
+
+    function render(){
+      const filteredOrders = filterOrders(allOrders);
+
+      if(filteredOrders.length === 0){
+        container.innerHTML = '<div class="empty"><i class="fa-solid fa-inbox"></i> No matching orders found.</div>';
+        return;
+      }
+
+      container.innerHTML = filteredOrders.map(renderCard).join("");
+      
+      // Add event listeners to view details buttons
+      $$('.view-details').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const orderId = e.target.closest('.card').dataset.id;
+          showOrderDetails(orderId);
+        });
+      });
+      
+      // Add event listeners to action buttons
+      $$('.action-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const orderId = e.target.closest('.card').dataset.id;
+          const action = e.target.dataset.action;
+          handleOrderAction(orderId, action);
+        });
+      });
+    }
+
+    function showOrderDetails(orderId) {
+      const order = allOrders.find(o => o._id === orderId);
+      if (!order) return;
+      
+      modalTitle.textContent = `Order #${orderId.slice(-8)}`;
+      
+      const t = (order._type || "unknown");
+      const when = order.scheduledAt ? new Date(order.scheduledAt).toLocaleString() :
+        (order.date && order.time ? `${order.date} ${order.time}` : "");
+      const created = order._createdAt ? new Date(order._createdAt).toLocaleString() : "";
+      
+      let detailsContent = `
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+            <div><strong>Type:</strong> ${t}</div>
+            <div><strong>Status:</strong> ${order.status || "N/A"}</div>
+            <div><strong>Created:</strong> ${created}</div>
+            ${when ? `<div><strong>Scheduled:</strong> ${when}</div>` : ""}
+          </div>
+      `;
+      
+      if (t === "consultancy" || t === "opBooking") {
+        detailsContent += `
+          <div style="border-top: 1px solid var(--border); padding-top: 1rem;">
+            <h3>Appointment Details</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; ">
+              ${order.doctorName ? `<div><strong>Doctor:</strong> ${order.doctorName}</div>` : ""}
+              ${order.hospitalName || order.hospital ? `<div><strong>Hospital:</strong> ${order.hospitalName || order.hospital}</div>` : ""}
+              ${order.specialisation ? `<div><strong>Specialization:</strong> ${order.specialisation}</div>` : ""}
+              ${order.patientName ? `<div><strong>Patient:</strong> ${order.patientName}</div>` : ""}
+              ${order.patientName ? `<div><strong>Mobile:</strong> ${order.mobileno}</div>` : ""}
+              ${order.patientName ? `<div><strong>age:</strong> ${order.age}</div>` : ""}
+              
+              ${order.problem ? `<div><strong>Problem:</strong> ${order.problem}</div>` : ""}
+              ${order.price ? `<div><strong>Fee:</strong> ₹${order.price}</div>` : ""}
+            </div>
+          </div>
+        `;
+      } else if (t === "medicine") {
+        const items = Array.isArray(order.cart) ? order.cart : [];
+        detailsContent += `
+          <div style="border-top: 1px solid var(--border); padding-top: 1rem;">
+            <h3>Order Items (${items.length})</h3>
+            <ul style="margin: 0; padding-left: 1.2rem;">
+              ${items.map(item => `<li>${item.pname} - ₹${item.price} x ${item.quantity || 1}</li>`).join("")}
+            </ul>
+            <div style="margin-top: 1rem;"><strong>Total:</strong> ₹${order.total || order.fee || 0}</div>
+          </div>
+        `;
+      }
+      
+
+      modalContent.innerHTML = detailsContent;
+      orderModal.classList.add('active');
+    }
+    
+    async function handleOrderAction(orderId, action) {
+      const order = allOrders.find(o => o._id === orderId);
+      if (!order) return;
+      
+      try {
+        const orderRef = doc(db, "orders", orderId);
+        
+        switch(action) {
+          case 'cancel':
+            if (confirm("Are you sure you want to cancel this order?")) {
+              await updateDoc(orderRef, { status: "cancelled" });
+              order.status = "cancelled";
+              showToast('Order cancelled successfully', 'success');
+              render();
+            }
+            break;
+          case 'reschedule':
+            const newDate = prompt("Enter new date (YYYY-MM-DD):", order.date || "");
+            if (newDate) {
+              await updateDoc(orderRef, { date: newDate });
+              order.date = newDate;
+              showToast('Order rescheduled successfully', 'success');
+              render();
+            }
+            break;
+          
+          
+        }
+      } catch (error) {
+        console.error("Error updating order:", error);
+        showToast('Failed to update order', 'error');
+      }
+    }
+
+    function renderCard(o){
+      const t = (o._type || "unknown");
+      const when = o.scheduledAt ? new Date(o.scheduledAt).toLocaleString() :
+        (o.date && o.time ? `${o.date} ${o.time}` : "");
+      const created = o._createdAt ? new Date(o._createdAt).toLocaleString() : "";
+      const statusTxt = (o.status || "").toString().toLowerCase();
+      let statusClass = "pending";
+      
+      if (statusTxt.includes("done") || statusTxt.includes("complete")) statusClass = "done";
+      else if (statusTxt.includes("placed") || statusTxt.includes("order")) statusClass = "placed";
+      else if (statusTxt.includes("cancel")) statusClass = "cancel";
+      
+      const typeIcon = t === "consultancy" ? "fa-user-doctor" : 
+                      t === "opBooking" ? "fa-hospital-user" : 
+                      "fa-pills";
+      
+      const typeClass = t === "consultancy" ? "consultancy" : 
+                       t === "opBooking" ? "op" : 
+                       "medicine";
+      
+      const title = t === "consultancy" ? o.doctorName : 
+                   t === "opBooking" ? o.hospitalName || o.hospital : 
+                   "Medicine Order";
+      
+      const subtitle = t === "consultancy" ? o.specialisation : 
+                      t === "opBooking" ? o.problem : 
+                      "Pharmacy items";
+      
+      return `
+        <div class="card" data-id="${o._id}">
+          <div class="card-media-container">
+            <div class="card-type-badge">
+              <span class="pill ${typeClass}"><i class="fa-solid ${typeIcon}"></i> ${t}</span>
+            </div>
+            <div class="card-media" style="display: flex; align-items: center; justify-content: center;">
+              <i class="fa-solid ${typeIcon}" style="font-size: 2.5rem; color: #9ca3af;"></i>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-main-info">
+              <div class="title">${title || "N/A"}</div>
+              <div class="muted">${subtitle || ""}</div>
+              <div class="row">
+                <span class="muted">${when || created}</span>
+                <span class="status ${statusClass}">${o.status || "o.status"}</span>
+              </div>
+            </div>
+            
+            <div class="card-additional-info">
+              <div class="meta">
+                <div><i class="fa-solid fa-indian-rupee-sign"></i> ₹${o.price ||o.fee ||  o.total || 0}</div>
+                <div><i class="fa-solid fa-user"></i> ${o.patientName || o.name || "N/A"}</div>
+              </div>
+              
+              <div class="order-actions">
+                <button class="btn secondary view-details" style="flex: 1;">
+                  <i class="fa-solid fa-eye"></i> View Details
+                </button>
+                ${statusClass === "pending" || statusClass === "placed" ? `
+                  <button class="btn danger action-btn" data-action="cancel">
+                    <i class="fa-solid fa-xmark"></i> Cancel
+                  </button>
+                ` : ''}
+                ${t !== "medicine" && (statusClass === "pending" || statusClass === "placed") ? `
+                  
+                ` : ''}
+
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function showToast(msg, type = ""){
+      const toast = $("#toast");
+      toast.textContent = msg;
+      toast.className = `toast ${type}`;
+      toast.classList.add("show");
+      setTimeout(()=>toast.classList.remove("show"), 3000);
+    }
+
+    // Initialize the page
+    $$(".tab").forEach(tab => {
+      tab.addEventListener("click", (e) => {
+        $$(".tab").forEach(t => t.classList.remove("active"));
+        e.target.classList.add("active");
+        activeType = e.target.dataset.type;
+        render();
+      });
+    });
+
+    $("#searchInput").addEventListener("input", (e) => {
+      searchTerm = e.target.value.toLowerCase();
+      render();
+    });
+
+    $("#refreshBtn").addEventListener("click", loadOrders);
+
+    // Load orders on page load
+    loadOrders();
+  </script>
+</body>
+</html>

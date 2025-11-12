@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin | Orders - MultiLine Clothing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6a11cb',
+            secondary: '#2575fc',
+            stepCompleted: '#34d399', // green
+            stepActive: '#3b82f6', // blue
+            stepPending: '#d1d5db', // gray
+            stepCancelled: '#f87171', // red
+          },
+          fontFamily: { 'inter': ['Inter', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="font-inter bg-gray-50 text-gray-800">
+
+  <!-- Header -->
+  <header class="bg-white shadow sticky top-0 z-50">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="admindashboard.html" class="flex items-center space-x-2">
+        <div class="w-10 h-10 rounded-lg bg-gradient-to-r from-primary to-secondary flex items-center justify-center">
+          <i class="fas fa-user-shield text-white"></i>
+        </div>
+        <span class="text-xl font-bold">Admin Panel</span>
+      </a>
+      <div class="text-gray-500">Orders Management</div>
+    </div>
+  </header>
+
+  <!-- Orders -->
+  <main class="container mx-auto px-4 py-12">
+    <h1 class="text-3xl font-bold mb-8">All Orders</h1>
+
+    <!-- Filter -->
+    <div class="mb-6 flex items-center space-x-4">
+      <label class="font-semibold">Filter by Status:</label>
+      <select id="statusFilter" class="border rounded-lg p-2">
+        <option value="all">All</option>
+        <option value="Pending">Pending</option>
+        <option value="Shipped">Shipped</option>
+        <option value="NearYou">Near You</option>
+        <option value="Delivered">Delivered</option>
+        <option value="Cancelled">Cancelled</option>
+      </select>
+    </div>
+
+    <div id="ordersList" class="space-y-6">
+      <p class="text-gray-500">Loading all orders...</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-10 mt-16">
+    <div class="text-center text-gray-400">
+      © 2025 MultiLine Clothing Admin. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Firebase + Script -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getFirestore, collection, query, getDocs, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+  
+    const firebaseConfig = {
+      apiKey: "AIzaSyCJ4T33_iDYz0RBCLP6AU10QTfOr6ycCts",
+      authDomain: "multiline-59141.firebaseapp.com",
+      projectId: "multiline-59141",
+      storageBucket: "multiline-59141.firebasestorage.app",
+      messagingSenderId: "355983086595",
+      appId: "1:355983086595:web:7248e240abd5f978a5aa36",
+      measurementId: "G-V46XB4P0CD"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const ordersList = document.getElementById("ordersList");
+    const statusFilter = document.getElementById("statusFilter");
+
+    const steps = ["Pending", "Shipped", "NearYou", "Delivered"];
+
+    function renderTimeline(currentStatus) {
+      if(currentStatus === "Cancelled") {
+        return `<div class="flex items-center space-x-4 text-red-600 font-semibold">Cancelled</div>`;
+      }
+
+      return `<div class="flex items-center space-x-4">
+        ${steps.map((step, i) => {
+          let circleColor = 'bg-stepPending text-white';
+          let lineColor = 'bg-stepPending';
+          if (steps.indexOf(currentStatus) > i) circleColor = 'bg-stepCompleted text-white';
+          else if (steps.indexOf(currentStatus) === i) circleColor = 'bg-stepActive text-white';
+          if (i < steps.length - 1) {
+            if (steps.indexOf(currentStatus) > i) lineColor = 'bg-stepCompleted';
+            else lineColor = 'bg-stepPending';
+          }
+          return `
+            <div class="flex items-center">
+              <div class="w-6 h-6 rounded-full flex items-center justify-center ${circleColor}">${i+1}</div>
+              ${i < steps.length -1 ? `<div class="w-16 h-1 ${lineColor}"></div>` : ''}
+              <div class="ml-2 text-sm">${step}</div>
+            </div>
+          `;
+        }).join('')}
+      </div>`;
+    }
+
+    async function loadOrders(filterStatus = "all") {
+      ordersList.innerHTML = "<p class='text-gray-500'>Loading all orders...</p>";
+
+      try {
+        const ordersRef = collection(db, "clothingorders");
+        const snapshot = await getDocs(query(ordersRef));
+        let orders = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+
+        orders.sort((a, b) => {
+          if (!a.createdAt || !b.createdAt) return 0;
+          return b.createdAt.seconds - a.createdAt.seconds;
+        });
+
+        if (filterStatus !== "all") {
+          orders = orders.filter(o => o.status === filterStatus);
+        }
+
+        if (orders.length === 0) {
+          ordersList.innerHTML = "<p class='text-gray-500'>No orders found.</p>";
+          return;
+        }
+
+        ordersList.innerHTML = orders.map(order => {
+          const itemsHTML = order.items.map(item => `
+            <div class="flex justify-between items-center border-b pb-2 mb-2">
+              <div class="flex items-center space-x-4">
+                <img src="${item.image}" alt="${item.name}" class="w-12 h-12 rounded-lg object-cover">
+                <div>
+                  <h4 class="font-semibold">${item.name}</h4>
+                  <p class="text-sm text-gray-500">Size: ${item.size} | Color: ${item.color} | Qty: ${item.qty}</p>
+                </div>
+              </div>
+              <p class="font-semibold">₹${item.price * item.qty}</p>
+            </div>
+          `).join("");
+
+          return `
+            <div class="bg-white shadow-lg rounded-2xl p-6">
+              <div class="flex justify-between items-center mb-2">
+                <span class="font-semibold">Order ID: ${order.id}</span>
+                <span class="text-sm text-gray-500">Customer: ${order.name} (${order.mobile})</span>
+              </div>
+
+              <div class="mb-4 text-gray-600">Address: ${order.address}</div>
+              <div class="mb-4 text-gray-600">Pincode: ${order.pincode}</div>
+
+              <!-- Timeline -->
+              <div class="mb-4">${renderTimeline(order.status)}</div>
+
+              <div>${itemsHTML}</div>
+              <div class="flex justify-between mt-4 font-semibold text-gray-700">
+                <span>Total:</span>
+                <span>₹${order.total}</span>
+              </div>
+              <div class="mt-2 text-gray-500 text-sm">Payment: ${order.paymentMethod}</div>
+              <div class="mt-2 text-gray-500 text-sm">OTP: ${order.otp}</div>
+
+              <!-- Admin Controls -->
+              <div class="mt-4 flex space-x-3">
+                <select onchange="updateStatus('${order.id}', this.value)" class="border rounded-lg p-2">
+                  <option disabled selected>Update Status</option>
+                  <option value="Pending">Pending</option>
+                  <option value="Shipped">Shipped</option>
+                  <option value="NearYou">Near You</option>
+                  <option value="Delivered">Delivered</option>
+                  <option value="Cancelled">Cancelled</option>
+                </select>
+                <button onclick="deleteOrder('${order.id}')" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition">
+                  Delete
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+      } catch (err) {
+        console.error("Error fetching orders:", err);
+        ordersList.innerHTML = "<p class='text-red-500'>Failed to load orders. Try again.</p>";
+      }
+    }
+
+    async function updateStatus(orderId, newStatus) {
+      try {
+        await updateDoc(doc(db, "clothingorders", orderId), { status: newStatus });
+        alert(`✅ Order status updated to ${newStatus}`);
+        loadOrders(statusFilter.value);
+      } catch (err) {
+        console.error("Error updating status:", err);
+        alert("❌ Failed to update status.");
+      }
+    }
+
+    async function deleteOrder(orderId) {
+      if (!confirm("Are you sure you want to delete this order?")) return;
+      try {
+        await deleteDoc(doc(db, "clothingorders", orderId));
+        alert("✅ Order deleted successfully!");
+        loadOrders(statusFilter.value);
+      } catch (err) {
+        console.error("Error deleting order:", err);
+        alert("❌ Failed to delete order.");
+      }
+    }
+
+    statusFilter.addEventListener("change", () => loadOrders(statusFilter.value));
+    window.onload = () => loadOrders();
+    window.updateStatus = updateStatus;
+    window.deleteOrder = deleteOrder;
+  </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recharge Center | Mobile & WiFi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-slate-50 to-white flex flex-col items-center justify-center text-center p-6">
+
+  <h1 class="text-4xl font-bold mb-2">Recharge Center</h1>
+  <p class="text-slate-600 mb-10">Fast, safe, and reliable recharges for your mobile and broadband connections.</p>
+
+  <div class="flex flex-col md:flex-row gap-6">
+    <!-- Mobile Recharge Button -->
+    <div class="p-6 bg-white border rounded-2xl shadow-md w-72 hover:shadow-lg transition">
+      <h2 class="text-xl font-semibold mb-3">Mobile Recharge</h2>
+      <p class="text-sm text-slate-600 mb-4">Recharge prepaid and postpaid numbers across all major networks.</p>
+      <select id="mobileProvider" class="w-full border rounded-md px-3 py-2 mb-4">
+        <option value="">Select Mobile Provider</option>
+        <option value="https://pay.airtel.com/online-payments/">Airtel</option>
+        <option value="https://www.jio.com/selfcare/recharge/mobility/">Jio</option>
+        <option value="https://www.myvi.in/">Vi (Vodafone Idea)</option>
+        <option value="https://portal.bsnl.in/myportal/">BSNL</option>
+      </select>
+      <button onclick="redirectTo('mobile')" class="bg-slate-900 text-white px-4 py-2 rounded-md w-full hover:bg-slate-800">Go to Recharge</button>
+    </div>
+
+    <!-- WiFi / Broadband Recharge Button -->
+    <div class="p-6 bg-white border rounded-2xl shadow-md w-72 hover:shadow-lg transition">
+      <h2 class="text-xl font-semibold mb-3">WiFi / Broadband Recharge</h2>
+      <p class="text-sm text-slate-600 mb-4">Recharge or pay bills for your broadband or fiber connection.</p>
+      <select id="wifiProvider" class="w-full border rounded-md px-3 py-2 mb-4">
+        <option value="">Select WiFi Provider</option>
+        <option value="https://www.jio.com/selfcare/recharge/jiofiber/">JioFiber</option>
+        <option value="https://www.airtel.in/broadband-bill-payment/">Airtel Xstream Fiber</option>
+        <option value="https://selfcare.actcorp.in/">ACT Fibernet</option>
+        <option value="https://portal.bsnl.in/myportal/">BSNL Broadband</option>
+      </select>
+      <button onclick="redirectTo('wifi')" class="bg-slate-900 text-white px-4 py-2 rounded-md w-full hover:bg-slate-800">Go to Recharge</button>
+    </div>
+  </div>
+
+  <footer class="mt-12 text-xs text-slate-500">
+    © 2025 Recharge Center — Links redirect to official operator websites for secure transactions.
+  </footer>
+
+  <script>
+    function redirectTo(type) {
+      const select = type === 'mobile' ? document.getElementById('mobileProvider') : document.getElementById('wifiProvider');
+      const url = select.value;
+      if (!url) {
+        alert('Please select a provider first.');
+        return;
+      }
+      window.open(url, '_blank');
+    }
+  </script>
+</body>
+</html>

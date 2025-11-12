@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PAN Card Services</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f0f2f5;
+    }
+    header {
+      background: linear-gradient(to right, #1e3c72, #2a5298);
+      color: white;
+      padding: 30px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2em;
+    }
+    .back-button {
+      display: block;
+      margin: 20px auto;
+      width: fit-content;
+      padding: 10px 20px;
+      background: #2a5298;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+      text-align: center;
+    }
+    .back-button:hover {
+      background: #1e3c72;
+    }
+    .container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 30px;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .card {
+      background: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 25px;
+      text-align: center;
+      transition: transform 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+    .card .icon {
+      font-size: 40px;
+      color: #2a5298;
+      margin-bottom: 10px;
+    }
+    .card h3 {
+      margin-bottom: 10px;
+      color: #2a5298;
+    }
+    .card p {
+      font-size: 14px;
+      color: #555;
+    }
+    .card a {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #2a5298;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+    }
+    .card a:hover {
+      background: #1e3c72;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>PAN Card Services</h1>
+    <p>Explore all PAN-related services below</p>
+  </header>
+
+  <a href="onlineservicesdashboard.html" class="back-button"><i class="fas fa-arrow-left"></i> Back to Dashboard</a>
+
+  <div class="container">
+    <div class="card">
+      <div class="icon"><i class="fas fa-id-card"></i></div>
+      <h3>Apply for New PAN</h3>
+      <p>Start your application for a new PAN card online through NSDL or UTIITSL.</p>
+      <a href="https://www.onlineservices.nsdl.com/paam/endUserRegisterContact.html" target="_blank">Apply Now</a>
+    </div>
+    <div class="card">
+      <div class="icon"><i class="fas fa-edit"></i></div>
+      <h3>Update PAN Details</h3>
+      <p>Change your name, date of birth, or other details linked to your PAN.</p>
+      <a href="https://www.onlineservices.nsdl.com/paam/endUserRegisterContact.html" target="_blank">Update Info</a>
+    </div>
+    <div class="card">
+      <div class="icon"><i class="fas fa-search"></i></div>
+      <h3>Track PAN Application Status</h3>
+      <p>Check the status of your PAN application using your acknowledgment number.</p>
+      <a href="https://tin.tin.nsdl.com/pantan/StatusTrack.html" target="_blank">Track Status</a>
+    </div>
+    <div class="card">
+      <div class="icon"><i class="fas fa-download"></i></div>
+      <h3>Download e-PAN</h3>
+      <p>Get a digital copy of your PAN card instantly using Aadhaar or PAN number.</p>
+      <a href="https://www.incometax.gov.in/iec/foportal/" target="_blank">Download e-PAN</a>
+    </div>
+    <div class="card">
+      <div class="icon"><i class="fas fa-question-circle"></i></div>
+      <h3>Know Your PAN</h3>
+      <p>Find your PAN number using your name and date of birth.</p>
+      <a href="https://www.incometax.gov.in/iec/foportal/" target="_blank">Find PAN</a>
+    </div>
+    <div class="card">
+      <div class="icon"><i class="fas fa-headset"></i></div>
+      <h3>Support & Helpdesk</h3>
+      <p>Contact NSDL or UTIITSL for PAN-related queries and assistance.</p>
+      <a href="https://tinpan.proteantech.in" target="_blank">Get Help</a>
+    </div>
+  </div>
+</body>
+</html>

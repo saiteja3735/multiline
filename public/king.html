@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Delivery Dashboard — King</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+  <style>
+    :root {
+      --primary:#2563eb; --success:#10b981; --warn:#f59e0b; --out:#8b5cf6; --del:#6b7280;
+      --bg:#f8fafc; --card:#fff; --text:#111827; --muted:#6b7280; --line:#e5e7eb;
+      --danger:#ef4444; --hover:#eff6ff;
+    }
+    * { box-sizing: border-box; }
+    body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
+    header{background:var(--primary);color:#fff;padding:12px 18px;display:flex;align-items:center;justify-content:space-between; position: sticky; top: 0; z-index: 100;}
+    header .title{font-weight:700; display: flex; align-items: center; gap: 10px;}
+    header button{background:#fff;color:var(--primary);border:0;border-radius:10px;padding:.5rem .9rem;font-weight:600;cursor:pointer; transition: all 0.2s ease;}
+    header button:hover {background: var(--hover); transform: translateY(-2px); box-shadow: 0 4px 6px rgba(0,0,0,0.1);}
+    main{max-width:1200px;margin:0 auto;padding:18px}
+    .filters{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:16px; align-items: center;}
+    .filters input,.filters select{flex:1;min-width:170px;padding:.6rem .75rem;border:1px solid var(--line);border-radius:10px;font-size:.9rem}
+    .refresh-btn {background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 0.6rem; cursor: pointer; transition: all 0.2s ease; display: flex; align-items: center; justify-content: center;}
+    .refresh-btn:hover {background: var(--hover); transform: rotate(45deg);}
+    .stats {display: flex; gap: 12px; overflow-x: auto; margin-bottom: 20px; padding-bottom: 8px;}
+    .stat-card {background: var(--card); border-radius: 12px; padding: 16px; min-width: 180px; box-shadow: 0 4px 6px rgba(0,0,0,0.05);}
+    .stat-card h3 {margin: 0 0 8px 0; font-size: 0.9rem; color: var(--muted); font-weight: 600;}
+    .stat-card .value {font-size: 1.8rem; font-weight: 700; margin: 0;}
+    .stat-card.pending .value {color: var(--warn);}
+    .stat-card.preparing .value {color: var(--primary);}
+    .stat-card.outfordelivery .value {color: var(--out);}
+    .stat-card.delivered .value {color: var(--success);}
+    .orders-container {position: relative;}
+    .loading {position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,0.8); display: flex; align-items: center; justify-content: center; z-index: 10; border-radius: 12px;}
+    .spinner {width: 40px; height: 40px; border: 4px solid var(--line); border-top: 4px solid var(--primary); border-radius: 50%; animation: spin 1s linear infinite;}
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .order{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 18px rgba(0,0,0,.05);padding:16px;margin-bottom:14px; transition: all 0.3s ease;}
+    .order:hover {transform: translateY(-4px); box-shadow: 0 12px 24px rgba(0,0,0,0.08);}
+    .head{display:flex;justify-content:space-between;flex-wrap:wrap;margin-bottom:8px}
+    .oid{font-weight:700;color:var(--primary)}
+    .badges{display:flex;gap:6px;align-items:center}
+    .st{padding:6px 12px;border-radius:999px;font-size:.8rem;color:#fff;font-weight:700}
+    .st.pending{background:var(--warn)} 
+    .st.preparing{background:var(--primary)} 
+    .st.outfordelivery{background:var(--out)} 
+    .st.delivered{background:var(--success)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+    .cell{background:#f9fafb;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:.9rem}
+    .cell.full{grid-column:1/-1}
+    .map-link{display:inline-block;margin-top:6px;color:var(--primary);font-size:.85rem;text-decoration:none}
+    iframe.map{width:100%;height:220px;border:0;border-radius:12px;margin-top:8px}
+    .items{margin-top:12px;border-top:1px dashed var(--line);padding-top:10px}
+    .item{display:flex;justify-content:space-between;align-items:center;border-bottom:1px dashed #ddd;padding:6px 0;font-size:.9rem}
+    .item:last-child{border-bottom:0}
+    .item img{width:50px;height:50px;object-fit:cover;border-radius:8px;margin-right:8px}
+    .item-info{flex:1;display:flex;flex-direction:column}
+    .total{text-align:right;font-weight:800;margin-top:6px;font-size:1rem}
+    .actions{display:flex;gap:.6rem;margin-top:12px}
+    .btn{flex:1;border:0;border-radius:10px;padding:.65rem;font-weight:700;color:#fff;cursor:pointer;transition:all .2s ease}
+    .btn:hover{opacity:.9;transform:translateY(-2px)}
+    .btn:disabled{opacity:.6;cursor:not-allowed}
+    .btn.info{background:var(--primary)} .btn.out{background:var(--out)} .btn.done{background:var(--success)} .btn.cancel{background:var(--danger)}
+    .empty-state {text-align: center; padding: 40px 20px; color: var(--muted);}
+    .empty-state i {font-size: 3rem; margin-bottom: 16px; opacity: 0.5;}
+    .empty-state p {margin: 0; font-size: 1.1rem;}
+    .toast {position: fixed; bottom: 20px; right: 20px; background: #111827; color: #fff; padding: .75rem 1rem; border-radius: 8px; font-size: .9rem; box-shadow: 0 4px 10px rgba(0,0,0,.2); opacity: 0; transform: translateY(20px); transition: all .3s ease; z-index: 1000; display: flex; align-items: center; gap: 10px;}
+    .toast.show {opacity: 1; transform: translateY(0);}
+    .toast.success {background: var(--success);}
+    .toast.error {background: var(--danger);}
+    .toast.warning {background: var(--warn);}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title"><i class="fas fa-truck"></i> Delivery Dashboard</div>
+    <button onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+  </header>
+
+  <main>
+    <div class="filters">
+      <input id="q" type="text" placeholder="Search name, mobile, address, restaurant, item...">
+      <select id="fStatus">
+        <option value="all">All Status</option>
+        <option value="pending">Pending</option>
+        <option value="preparing">Preparing</option>
+        <option value="out for delivery">Out for Delivery</option>
+        <option value="delivered">Delivered</option>
+      </select>
+      <button class="refresh-btn" id="refreshBtn" title="Refresh orders">
+        <i class="fas fa-sync-alt"></i>
+      </button>
+    </div>
+
+    <div class="stats" id="stats"></div>
+
+    <div class="orders-container">
+      <div class="loading" id="loadingIndicator" style="display: none;">
+        <div class="spinner"></div>
+      </div>
+      <div id="orders"></div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getFirestore, collection, getDocs, doc, updateDoc, onSnapshot, getDoc, deleteField } 
+      from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+  apiKey: "AIzaSyCJ4T33_iDYz0RBCLP6AU10QTfOr6ycCts",
+  authDomain: "multiline-59141.firebaseapp.com",
+  projectId: "multiline-59141",
+  storageBucket: "multiline-59141.firebasestorage.app",
+  messagingSenderId: "355983086595",
+  appId: "1:355983086595:web:7248e240abd5f978a5aa36",
+  measurementId: "G-V46XB4P0CD"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const $orders = document.getElementById("orders");
+    const $q = document.getElementById("q"), $fStatus = document.getElementById("fStatus");
+    const $refreshBtn = document.getElementById("refreshBtn");
+    const $loadingIndicator = document.getElementById("loadingIndicator");
+    const $stats = document.getElementById("stats");
+    let allOrders = [];
+
+    function normalizeStatus(s){
+      if(!s) return "pending";
+      s=String(s).toLowerCase();
+      if(s.includes("delivered")) return "delivered";
+      if(s.includes("out")) return "out for delivery";
+      if(s.includes("prepar")) return "preparing";
+      if(s.includes("cancel")) return "cancelled";
+      return "pending";
+    }
+
+    async function loadOrders(){
+      $loadingIndicator.style.display = "flex";
+      try {
+        const snap = await getDocs(collection(db, "foodorders"));
+        allOrders = [];
+        snap.forEach(d => {
+          let o = d.data();
+          o._id = d.id;
+          o._createdAt = o.createdAt?.toDate ? o.createdAt.toDate() : new Date();
+          allOrders.push(o);
+        });
+        allOrders.sort((a, b) => b._createdAt - a._createdAt);
+        render(allOrders);
+        updateStats(allOrders);
+      } finally { $loadingIndicator.style.display = "none"; }
+    }
+
+    function updateStats(orders) {
+      const stats = {
+        pending: orders.filter(o => normalizeStatus(o.status) === "pending").length,
+        preparing: orders.filter(o => normalizeStatus(o.status) === "preparing").length,
+        outfordelivery: orders.filter(o => normalizeStatus(o.status) === "out for delivery").length,
+        delivered: orders.filter(o => normalizeStatus(o.status) === "delivered").length,
+        cancelled: orders.filter(o => normalizeStatus(o.status) === "cancelled").length,
+        total: orders.length
+      };
+      $stats.innerHTML = `
+        <div class="stat-card"><h3>Total Orders</h3><p class="value">${stats.total}</p></div>
+        <div class="stat-card pending"><h3>Pending</h3><p class="value">${stats.pending}</p></div>
+        <div class="stat-card preparing"><h3>Preparing</h3><p class="value">${stats.preparing}</p></div>
+        <div class="stat-card outfordelivery"><h3>Out for Delivery</h3><p class="value">${stats.outfordelivery}</p></div>
+        <div class="stat-card delivered"><h3>Delivered</h3><p class="value">${stats.delivered}</p></div>`;
+    }
+
+    function render(list){
+      const q = $q.value.toLowerCase(), fs = $fStatus.value;
+      const filtered = list.filter(o => {
+        const status = normalizeStatus(o.status);
+        const hay = [o.user?.name, o.user?.mobile, o.user?.address, o.restaurant,
+          ...(Array.isArray(o.items) ? o.items.map(i => i.dishname) : [])
+        ].filter(Boolean).join(" ").toLowerCase();
+        if(q && !hay.includes(q)) return false;
+        if(fs !== "all" && status !== fs) return false;
+        return true;
+      });
+      $orders.innerHTML = filtered.length === 0
+        ? `<div class="empty-state"><i class="fas fa-clipboard-list"></i><p>No matching orders found</p></div>`
+        : filtered.map(o => cardHTML(o)).join("");
+    }
+
+    function cardHTML(o){
+      const stat = normalizeStatus(o.status);
+      const lat = o.location?.lat, lng = o.location?.lng;
+      const mapLink = lat && lng ? `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}` : "";
+      const mapHtml = lat && lng ? `<iframe class="map" src="https://www.google.com/maps?q=${lat},${lng}&hl=en&z=15&output=embed"></iframe>` : "";
+      const restaurant = o.restaurant || (o.items?.length ? o.items[0].restaurant : "N/A");
+
+      let items = "";
+      if(Array.isArray(o.items)){
+        o.items.forEach(it => {
+          items += `
+            <div class="item">
+              <img src="${it.image}" alt="${it.dishname}" onerror="this.src='https://via.placeholder.com/50'">
+              <div class="item-info">
+                <span><strong>${it.dishname}</strong></span>
+                <span style="color:var(--muted);font-size:.8rem">${it.restaurant || restaurant}</span>
+                <span>Qty: ${it.qty}</span>
+              </div>
+              <span>₹${it.price * it.qty}</span>
+            </div>`;
+        });
+      }
+
+      let actions = "";
+      if (stat === "pending") {
+        actions = `<div class="actions">
+          <button class="btn info" onclick="updateStatus('${o._id}','preparing',this)">Mark Preparing</button>
+          <button class="btn cancel" onclick="updateStatus('${o._id}','cancelled',this)">Cancel</button>
+        </div>`;
+      } else if (stat === "preparing") {
+        actions = `<div class="actions">
+          <button class="btn out" onclick="updateStatus('${o._id}','out for delivery',this)">Out for Delivery</button>
+          <button class="btn cancel" onclick="updateStatus('${o._id}','cancelled',this)">Cancel</button>
+        </div>`;
+      } else if (stat === "out for delivery") {
+        actions = `<div class="actions">
+          <input type="text" id="otp-${o._id}" placeholder="Enter OTP" 
+            style="flex:2;padding:.6rem;border:1px solid var(--line);border-radius:10px;">
+          <button class="btn done" onclick="verifyAndDeliver('${o._id}', this)">Mark Delivered</button>
+        </div>`;
+      } else if (stat === "delivered") {
+        actions = `<div class="actions"><button class="btn" disabled style="background: var(--success);">Order Completed</button></div>`;
+      } else if (stat === "cancelled") {
+        actions = `<div class="actions"><button class="btn" disabled style="background: var(--del);">Order Cancelled</button></div>`;
+      }
+
+      return `<div class="order">
+        <div class="head">
+          <div>
+            <div class="oid">Order #${o._id.slice(-6)}</div>
+            <div class="muted" style="font-size:.82rem">${o._createdAt.toLocaleString()}</div>
+          </div>
+          <div class="badges"><span class="st ${stat.replace(/\s/g,'')}">${stat}</span></div>
+        </div>
+        <div class="grid">
+          <div class="cell"><strong>Name:</strong> ${o.user?.name || "N/A"}</div>
+          <div class="cell"><strong>Mobile:</strong> ${o.user?.mobile || "N/A"}</div>
+          <div class="cell"><strong>Pincode:</strong> ${o.user?.pincode || "—"}</div>
+          <div class="cell"><strong>Instructions:</strong> ${o.user?.instructions || "None"}</div>
+          <div class="cell full"><strong>Restaurant:</strong> ${restaurant}</div>
+          <div class="cell full"><strong>Address:</strong> ${o.user?.address || "N/A"}
+            ${o.user?.address && mapLink ? `<br><a class="map-link" href="${mapLink}" target="_blank"><i class="fas fa-map-marker-alt"></i> Navigate</a>` : ""}
+            ${mapHtml}
+          </div>
+        </div>
+        <div class="items"><h4 style="margin:0 0 6px 0">Items</h4>${items}<div class="total">Total: ₹${o.total || "0"}</div></div>
+        ${actions}
+      </div>`;
+    }
+
+    function showToast(msg, type="default"){
+      const t=document.getElementById("toast");
+      t.textContent=msg; t.className="toast"; if(type!=="default") t.classList.add(type);
+      t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),3000);
+    }
+
+    window.verifyAndDeliver = async function(id, btn){
+      try {
+        const otpInput = document.getElementById(`otp-${id}`).value.trim();
+        if (!otpInput) { showToast("Please enter OTP","warning"); return; }
+        const orderRef = doc(db,"foodorders",id);
+        const snap = await getDoc(orderRef);
+        if (!snap.exists()) { showToast("Order not found","error"); return; }
+        const correctOtp = snap.data().otp;
+        if (otpInput !== String(correctOtp)) { showToast("Invalid OTP","error"); return; }
+        if(btn){ btn.disabled=true; btn.textContent="Updating..."; }
+        await updateDoc(orderRef,{ status:"Delivered", otp: deleteField() }); // ✅ delete OTP
+        showToast("Order marked as Delivered","success");
+        loadOrders();
+      } catch(e){ console.error(e); showToast("Failed to verify OTP","error"); if(btn){btn.disabled=false;btn.textContent="Retry";}}
+    }
+
+    window.updateStatus = async function(id,newStatus,btn){
+      try{ if(btn){btn.disabled=true;btn.textContent="Updating...";}
+        await updateDoc(doc(db,"foodorders",id),{status:newStatus});
+        showToast(`Order marked as ${newStatus}`,"success"); loadOrders();
+      }catch(e){console.error(e);showToast("Failed to update","error"); if(btn){btn.disabled=false;btn.textContent="Retry";}}
+    }
+
+    window.logout=function(){localStorage.clear();sessionStorage.clear();location.href="login.html";}
+    $q.addEventListener("input",()=>render(allOrders));
+    $fStatus.addEventListener("change",()=>render(allOrders));
+    $refreshBtn.addEventListener("click",loadOrders);
+    onSnapshot(collection(db,"foodorders"),()=>loadOrders());
+    loadOrders();
+  </script>
+</body>
+</html>

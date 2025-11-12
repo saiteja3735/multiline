@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Temple Services — MultiLine</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Philosopher:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <style>
+    :root {
+      --saffron: #f59e0b;
+      --deep-orange: #c2410c;
+      --cream: #fffaf0;
+      --text-dark: #3b2f2f;
+      --radius: 16px;
+      --shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+      --transition: 0.3s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", sans-serif;
+      background: linear-gradient(145deg, #fff8e1, #ffe9b1, #fff);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Background aura animation */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at 15% 20%, rgba(251,191,36,0.25), transparent 40%),
+                  radial-gradient(circle at 80% 80%, rgba(245,158,11,0.25), transparent 40%);
+      animation: aura 8s ease-in-out infinite alternate;
+      z-index: -1;
+    }
+    @keyframes aura { from { opacity: 0.7; } to { opacity: 1; } }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background: linear-gradient(180deg, var(--saffron), var(--deep-orange));
+      color: white;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+      padding: 25px 20px;
+      display: flex; flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 40px;
+    }
+    .brand img {
+      width: 46px; height: 46px;
+      border-radius: 10px;
+    }
+    .brand h1 {
+      font-family: 'Philosopher', sans-serif;
+      font-size: 1.4rem;
+      color: #fff;
+    }
+
+    .nav a {
+      display: flex; align-items: center; gap: 10px;
+      text-decoration: none;
+      color: rgba(255,255,255,0.9);
+      padding: 10px 14px;
+      border-radius: 10px;
+      transition: var(--transition);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+    .nav a:hover, .nav a.active {
+      background: rgba(255,255,255,0.2);
+      color: #fff;
+    }
+
+    /* Main Content */
+    .main {
+      margin-left: 250px;
+      padding: 25px;
+    }
+
+    .header {
+      background: white;
+      border-radius: var(--radius);
+      padding: 18px 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .header h2 {
+      font-family: 'Philosopher', sans-serif;
+      color: var(--deep-orange);
+    }
+
+    .user {
+      display: flex; align-items: center; gap: 10px;
+    }
+    .avatar {
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--saffron);
+      color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1.1rem;
+    }
+
+    /* Service Cards */
+    .services {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      text-align: center;
+      padding: 20px 16px;
+      transition: var(--transition);
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+    }
+    .card i {
+      font-size: 2rem;
+      color: var(--saffron);
+      margin-bottom: 10px;
+    }
+    .card h3 {
+      font-family: 'Philosopher', sans-serif;
+      color: var(--deep-orange);
+      margin-bottom: 6px;
+    }
+    .card p {
+      color: #4b5563;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+    .card button {
+      background: linear-gradient(135deg, var(--saffron), var(--deep-orange));
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .card button:hover { transform: scale(1.05); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px; right: 20px;
+      background: var(--deep-orange);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.3s;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="https://res.cloudinary.com/dai1kdjom/image/upload/v1756625852/image_eurmpc.png" alt="Temple Logo">
+      <h1>Temple Portal</h1>
+    </div>
+    <nav class="nav">
+      <a href="../dashboard.html"><i class="fas fa-home"></i> Dashboard</a>
+      <a class="active" href="#"><i class="fas fa-praying-hands"></i> Temple Services</a>
+      <a href="../onlineservices/onlineservicesdashboard.html"><i class="fas fa-globe"></i> Online Services</a>
+      <a href="../profile.html"><i class="fas fa-user"></i> Profile</a>
+    </nav>
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+    <div class="header">
+      <h2 id="greeting">Namaste 🙏</h2>
+      <div class="user">
+        <span id="username">User</span>
+        <div id="avatar" class="avatar">U</div>
+      </div>
+    </div>
+
+    <section class="services">
+      <div class="card">
+        <i class="fas fa-eye"></i>
+        <h3>Darshan Booking</h3>
+        <p>Book your divine darshan slot online.</p>
+        <button onclick="goToService('darshanbooking.html')">Visit Service</button>
+      </div>
+
+      <div class="card">
+        <i class="fas fa-hands-helping"></i>
+        <h3>Pooja Booking</h3>
+        <p>Book special poojas and archana offerings.</p>
+        <button onclick="goToService('poojabooking.html')">Visit Service</button>
+      </div>
+
+      <div class="card">
+        <i class="fas fa-hand-holding-heart"></i>
+        <h3>Donation Portal</h3>
+        <p>Support temple activities and community welfare.</p>
+        <button onclick="goToService('donation.html')">Visit Service</button>
+      </div>
+
+      <div class="card">
+        <i class="fas fa-broadcast-tower"></i>
+        <h3>Live Darshan</h3>
+        <p>Experience divine blessings from home.</p>
+        <button onclick="goToService('livedarshan.html')">Visit Service</button>
+      </div>
+
+      <div class="card">
+        <i class="fas fa-gift"></i>
+        <h3>Prasad Delivery</h3>
+        <p>Receive holy prasad directly at your home.</p>
+        <button onclick="goToService('prasad.html')">Visit Service</button>
+      </div>
+
+      <div class="card">
+        <i class="fas fa-om"></i>
+        <h3>Festival Seva</h3>
+        <p>Participate in temple festivals and rituals.</p>
+        <button onclick="goToService('festivals.html')">Visit Service</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCJ4T33_iDYz0RBCLP6AU10QTfOr6ycCts",
+      authDomain: "multiline-59141.firebaseapp.com",
+      projectId: "multiline-59141",
+      storageBucket: "multiline-59141.firebasestorage.app",
+      messagingSenderId: "355983086595",
+      appId: "1:355983086595:web:7248e240abd5f978a5aa36"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // Load User Data
+    const mobile = localStorage.getItem("mobile");
+    async function loadUser() {
+      if (!mobile) return;
+      try {
+        const ref = doc(db, "users", mobile);
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          const data = snap.data();
+          const name = data.name || "Devotee";
+          document.getElementById("username").textContent = name;
+          document.getElementById("avatar").textContent = name.charAt(0).toUpperCase();
+          document.getElementById("greeting").textContent = `Namaste, ${name} 🙏`;
+        }
+      } catch (err) {
+        console.error("Error loading user:", err);
+      }
+    }
+    loadUser();
+
+    // Toast + Redirect
+    window.goToService = function(page) {
+      const toast = document.getElementById("toast");
+      toast.textContent = "Redirecting to " + page + "...";
+      toast.classList.add("show");
+      setTimeout(() => {
+        toast.classList.remove("show");
+        window.location.href = page;
+      }, 1000);
+    };
+  </script>
+</body>
+</html>

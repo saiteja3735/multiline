@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Medical Admin — Dashboard</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <style>
+    :root{
+      --primary:#2563eb; --primary-dark:#1d4ed8;
+      --bg:#f8fafc; --card:#fff; --muted:#6b7280; --text:#111827;
+      --border:#e5e7eb; --shadow:0 6px 20px rgba(0,0,0,.06); --shadow-lg:0 8px 28px rgba(0,0,0,.12);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh}
+    .sidebar{width:270px;background:linear-gradient(135deg,#6a11cb 0%,#2575fc 100%);color:#fff;padding:22px 16px;box-shadow:var(--shadow);position:sticky;top:0;height:100vh}
+    .brand{display:flex;align-items:center;gap:10px;margin-bottom:26px}
+    .brand i{font-size:22px}
+    .brand h2{font-size:18px;margin:0}
+    .nav a{display:flex;align-items:center;gap:10px;padding:12px 14px;margin:6px 0;border-radius:12px;color:#fff;text-decoration:none;background:rgba(255,255,255,.06)}
+    .nav a.active,.nav a:hover{background:rgba(255,255,255,.16)}
+    .main{flex:1;display:flex;flex-direction:column}
+    .header{background:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,.05);position:sticky;top:0;z-index:2}
+    .header h1{font-size:18px;margin:0}
+    .content{padding:22px}
+    .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+    .toolbar .search{flex:1;min-width:220px}
+    input,select,textarea{padding:10px;border:1px solid var(--border);border-radius:10px;font-family:inherit}
+    button{font-family:inherit}
+    .btn{padding:10px 14px;border:none;border-radius:10px;background:var(--primary);color:#fff;cursor:pointer;font-weight:600}
+    .btn:hover{background:var(--primary-dark)}
+    .btn-outline{background:#fff;color:var(--primary);border:1px solid var(--primary)}
+    .btn-danger{background:#ef4444;color:#fff}
+    .btn-gray{background:#e5e7eb;color:#111827}
+    .card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+    .table-wrap{overflow:auto;border:1px solid var(--border);border-radius:12px}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:12px 10px;border-bottom:1px solid var(--border);vertical-align:top}
+    th{background:#f3f4f6;text-align:left;font-size:13px}
+    tr:hover td{background:#fafafa}
+    .status{padding:6px 10px;border-radius:999px;font-size:12px;display:inline-block}
+    .st-pending{background:#fff7ed;color:#c2410c}
+    .st-paid,.st-completed{background:#ecfdf5;color:#065f46}
+    .st-cancelled{background:#fef2f2;color:#b91c1c}
+    .hidden{display:none!important}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+    .chip{padding:8px 12px;border-radius:20px;background:#e5e7eb;cursor:pointer}
+    .chip.active{background:linear-gradient(135deg,#6a11cb 0%,#2575fc 100%);color:#fff}
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:center;justify-content:center;z-index:40}
+    .modal.show{display:flex}
+    .modal .box{background:#fff;border-radius:12px;box-shadow:var(--shadow-lg);padding:18px;max-width:980px;width:100%}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .box h3{margin:0 0 10px}
+    .muted{color:var(--muted);font-size:13px}
+    .row-actions{display:flex;gap:6px;flex-wrap:wrap}
+    .toast{position:fixed;right:20px;bottom:20px;background:#111827;color:#fff;padding:12px 14px;border-radius:12px;opacity:0;transform:translateY(12px);transition:.25s;z-index:50}
+    .toast.show{opacity:1;transform:none}
+    img.small{width:60px;height:60px;object-fit:cover;border-radius:8px}
+    .muted-block{color:var(--muted);font-size:13px;padding:8px 0}
+    .flex-row{display:flex;gap:10px;align-items:center}
+    .toolbar-right{display:flex;gap:8px;align-items:center}
+    @media (max-width:880px){ .sidebar{display:none} .main{margin-left:0} }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><i class="fa-solid fa-kit-medical"></i><h2>Medical Admin</h2></div>
+    <nav class="nav">
+      <a href="#" data-tab="med" class="active"><i class="fa-solid fa-pills"></i> Medicines</a>
+      <a href="#" data-tab="docs"><i class="fa-solid fa-user-doctor"></i> Online Consultations</a>
+      <a href="#" data-tab="opb"><i class="fa-solid fa-hospital"></i> OP Booking</a>
+      <a href="#" data-tab="orders"><i class="fa-solid fa-file-invoice"></i> Orders</a>
+      <a href="#" data-tab="users"><i class="fa-solid fa-users"></i> Users</a>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div class="header">
+      <h1 id="title">Medicines</h1>
+      <div class="muted">Signed in as Admin</div>
+    </div>
+
+    <div class="content">
+      <!-- MEDICINES -->
+      <section id="tab-med">
+        <div class="toolbar">
+          <input class="search" id="search-med" placeholder="Search medicines by name, description, category" />
+          <div class="toolbar-right">
+            <button class="btn" id="btn-add-med"><i class="fa fa-plus"></i>&nbsp;Add Medicine</button>
+            <button class="btn-outline" id="export-meds">Export CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap card">
+          <table id="table-med">
+            <thead>
+              <tr>
+                <th>Image</th><th>Name</th><th>Price</th><th>Original</th><th>Category</th><th>Description</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ONLINE CONSULTATIONS -->
+      <section id="tab-docs" class="hidden">
+        <div class="toolbar">
+          <input class="search" id="search-docs" placeholder="Search by doctor, hospital, speciality, pincode"/>
+          <div class="toolbar-right">
+            <button class="btn" id="btn-add-doc"><i class="fa fa-plus"></i>&nbsp;Add Doctor</button>
+            <button class="btn-outline" id="export-docs">Export CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap card">
+          <table id="table-docs">
+            <thead>
+              <tr><th>Doctor</th><th>Specialisation</th><th>Hospital</th><th>Pincode</th><th>Fee</th><th>Images</th><th>Actions</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- OP BOOKING -->
+      <section id="tab-opb" class="hidden">
+        <div class="toolbar">
+          <input class="search" id="search-op" placeholder="Search by hospital, doctor, pincode"/>
+          <div class="toolbar-right">
+            <button class="btn" id="btn-add-op"><i class="fa fa-plus"></i>&nbsp;Add OP</button>
+            <button class="btn-outline" id="export-op">Export CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap card">
+          <table id="table-op">
+            <thead>
+              <tr><th>Hospital</th><th>Doctor</th><th>Timings</th><th>Pincode</th><th>Fee</th><th>Images</th><th>Actions</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ORDERS -->
+      <section id="tab-orders" class="hidden">
+        <div class="toolbar">
+          <input class="search" id="search-orders" placeholder="Search by order id, mobile, type, status"/>
+          <div class="toolbar-right">
+            <select id="filter-status">
+              <option value="all">All statuses</option>
+              <option value="Pending">Pending</option>
+              <option value="Paid">Paid</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+            <button class="btn-outline" id="export-orders-csv">Export CSV</button>
+            <button class="btn-outline" id="export-orders-json">Export JSON</button>
+          </div>
+        </div>
+
+        <div class="tabs" id="order-type-tabs">
+          <span class="chip active" data-type="all">All</span>
+          <span class="chip" data-type="medicine">Medicine</span>
+          <span class="chip" data-type="consultancy">Consultancy</span>
+          <span class="chip" data-type="opBooking">OP Booking</span>
+        </div>
+
+        <div class="table-wrap card">
+          <table id="table-orders">
+            <thead>
+              <tr>
+                <th>ID</th><th>Type</th><th>Mobile</th><th>Summary</th><th>Status</th><th>Created</th><th>Actions</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- USERS -->
+      <section id="tab-users" class="hidden">
+        <div class="toolbar">
+          <input class="search" id="search-users" placeholder="Search by mobile, name, email"/>
+          <div class="toolbar-right">
+            <button class="btn" id="btn-add-user"><i class="fa fa-plus"></i>&nbsp;Add User</button>
+            <button class="btn-outline" id="export-users">Export CSV</button>
+          </div>
+        </div>
+        <div class="table-wrap card">
+          <table id="table-users">
+            <thead><tr><th>Mobile (Doc ID)</th><th>Name</th><th>Email</th><th>Actions</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modals: medicine, doc, op, user, order details -->
+  <div class="modal" id="modal-med">
+    <div class="box">
+      <h3 id="med-title">Add Medicine</h3>
+      <div class="grid">
+        <div><label>Name</label><input id="m-pname"></div>
+        <div><label>Price</label><input id="m-pprice" type="number" step="0.01"></div>
+        <div><label>Original Price</label><input id="m-originalPrice" type="number" step="0.01"></div>
+        <div><label>Category</label><input id="m-category"></div>
+        <div style="grid-column:1/-1;"><label>Description</label><textarea id="m-pdescription" rows="2"></textarea></div>
+        <div style="grid-column:1/-1;"><label>Image URL</label><input id="m-pimg" placeholder="https://..."></div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+        <button class="btn-gray" data-close="#modal-med">Cancel</button>
+        <button class="btn" id="save-med">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-doc">
+    <div class="box">
+      <h3 id="doc-title">Add Doctor</h3>
+      <div class="grid">
+        <div><label>Doctor Name</label><input id="d-doctorName"></div>
+        <div><label>Specialisation</label><input id="d-specialisation"></div>
+        <div><label>Hospital</label><input id="d-hospitalName"></div>
+        <div><label>Pincode</label><input id="d-pincode"></div>
+        <div><label>Fee</label><input id="d-fee" type="number"></div>
+        <div style="grid-column:1/-1"><label>Doctor Image URL</label><input id="d-doctorImgUrl"></div>
+        <div style="grid-column:1/-1"><label>Hospital Image URL</label><input id="d-hospitalImgUrl"></div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+        <button class="btn-gray" data-close="#modal-doc">Cancel</button>
+        <button class="btn" id="save-doc">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-op">
+    <div class="box">
+      <h3 id="op-title">Add OP Entry</h3>
+      <div class="grid">
+        <div><label>Hospital</label><input id="o-hospitalName"></div>
+        <div><label>Doctor</label><input id="o-doctorName"></div>
+        <div><label>Timings</label><input id="o-hospitalTimings" placeholder="Mon–Fri 9am–5pm"></div>
+        <div><label>Pincode</label><input id="o-pincode"></div>
+        <div><label>Fee</label><input id="o-price" type="number"></div>
+        <div style="grid-column:1/-1"><label>Hospital Image URL</label><input id="o-hospitalImg"></div>
+        <div style="grid-column:1/-1"><label>Doctor Image URL</label><input id="o-doctorImg"></div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+        <button class="btn-gray" data-close="#modal-op">Cancel</button>
+        <button class="btn" id="save-op">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-user">
+    <div class="box">
+      <h3 id="user-title">Add User</h3>
+      <div class="grid">
+        <div><label>Mobile (Doc ID)</label><input id="u-mobile" placeholder="e.g. 9876543210"></div>
+        <div><label>Name</label><input id="u-name"></div>
+        <div style="grid-column:1/-1"><label>Email</label><input id="u-email"></div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
+        <button class="btn-gray" data-close="#modal-user">Cancel</button>
+        <button class="btn" id="save-user">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="modal-order">
+    <div class="box">
+      <h3>Order Details</h3>
+      <div id="order-details" style="max-height:60vh;overflow:auto;padding:8px"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px">
+        <div class="muted-block" id="order-meta"></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn-outline" id="copy-address">Copy Address</button>
+          <button class="btn-outline" id="assign-delivery">Assign Delivery</button>
+          <button class="btn" id="print-invoice"><i class="fa fa-print"></i>&nbsp;Print</button>
+          <button class="btn-gray" data-close="#modal-order">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- Firebase (modules) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import {
+      getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc,
+      onSnapshot, query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+const firebaseConfig = {
+      apiKey: "AIzaSyCJ4T33_iDYz0RBCLP6AU10QTfOr6ycCts",
+      authDomain: "multiline-59141.firebaseapp.com",
+      projectId: "multiline-59141",
+      storageBucket: "multiline-59141.firebasestorage.app",
+      messagingSenderId: "355983086595",
+      appId: "1:355983086595:web:7248e240abd5f978a5aa36",
+      measurementId: "G-V46XB4P0CD"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    // === Helpers ===
+    const $ = s => document.querySelector(s);
+    const $$ = s => Array.from(document.querySelectorAll(s));
+    const toast = (msg) => {
+      const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+      setTimeout(()=>t.classList.remove("show"), 2400);
+    };
+    const niceDate = (ts) => {
+      try {
+        if (!ts) return "-";
+        if (ts?.toDate) return ts.toDate().toLocaleString();
+        return new Date(ts).toLocaleString();
+      } catch { return "-"; }
+    };
+
+    // Sidebar tabs
+    const tabs = { med:"#tab-med", docs:"#tab-docs", opb:"#tab-opb", orders:"#tab-orders", users:"#tab-users" };
+    $$(".nav a").forEach(a=>{
+      a.onclick = (e)=>{ e.preventDefault();
+        $$(".nav a").forEach(x=>x.classList.remove("active"));
+        a.classList.add("active");
+        Object.values(tabs).forEach(id=>$(id).classList.add("hidden"));
+        const k = a.dataset.tab; $("#title").textContent = a.textContent.trim();
+        $(tabs[k]).classList.remove("hidden");
+      }
+    });
+
+    /**********************
+     * MEDICINES CRUD
+     **********************/
+    let medEditId = null, meds = [];
+    $("#btn-add-med").onclick = ()=> {
+      medEditId = null; $("#med-title").textContent = "Add Medicine";
+      $("#m-pname").value = ""; $("#m-pprice").value = ""; $("#m-originalPrice").value = "";
+      $("#m-pdescription").value = ""; $("#m-pimg").value = ""; $("#m-category").value = "";
+      $("#modal-med").classList.add("show");
+    };
+    $("[data-close=\"#modal-med\"]").onclick = ()=> $("#modal-med").classList.remove("show");
+    $("#save-med").onclick = async ()=>{
+      const data = {
+        pname: $("#m-pname").value.trim(),
+        pprice: Number($("#m-pprice").value || 0),
+        originalPrice: $("#m-originalPrice").value ? Number($("#m-originalPrice").value) : null,
+        pdescription: $("#m-pdescription").value.trim(),
+        pimg: $("#m-pimg").value.trim(),
+        category: $("#m-category").value.trim()
+      };
+      if(!data.pname){ return toast("Name required"); }
+      try{
+        if(medEditId) { await updateDoc(doc(db,"medicineProducts",medEditId), data); toast("Medicine updated"); }
+        else { data.createdAt = serverTimestamp(); await addDoc(collection(db,"medicineProducts"), data); toast("Medicine added"); }
+        $("#modal-med").classList.remove("show");
+      }catch(e){ console.error(e); toast("Error saving medicine") }
+    };
+    $("#search-med").addEventListener("input", ()=> renderMed());
+    onSnapshot(query(collection(db,"medicineProducts"), orderBy("pname")), snap=>{
+      meds = snap.docs.map(d=>({id:d.id, ...d.data()}));
+      renderMed();
+    });
+    function renderMed(){
+      const term = $("#search-med").value.toLowerCase().trim();
+      const body = $("#table-med tbody"); body.innerHTML = "";
+      meds.filter(m=>{
+        const hay = (m.pname||"") + " " + (m.pdescription||"") + " " + (m.category||"");
+        return hay.toLowerCase().includes(term);
+      }).forEach(m=>{
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><img src="${m.pimg||'https://via.placeholder.com/60'}" class="small"></td>
+          <td>${m.pname||"-"}</td>
+          <td>₹${Number(m.pprice||0)}</td>
+          <td>${m.originalPrice ? "₹"+m.originalPrice : "-"}</td>
+          <td>${m.category||"-"}</td>
+          <td style="max-width:300px">${m.pdescription||"-"}</td>
+          <td class="row-actions">
+            <button class="btn-outline" data-act="edit">Edit</button>
+            <button class="btn-danger" data-act="del">Delete</button>
+          </td>`;
+        tr.querySelector('[data-act="edit"]').onclick = ()=>{
+          medEditId = m.id; $("#med-title").textContent = "Edit Medicine";
+          $("#m-pname").value = m.pname||""; $("#m-pprice").value = m.pprice||"";
+          $("#m-originalPrice").value = m.originalPrice||""; $("#m-pdescription").value = m.pdescription||"";
+          $("#m-pimg").value = m.pimg||""; $("#m-category").value = m.category||"";
+          $("#modal-med").classList.add("show");
+        };
+        tr.querySelector('[data-act="del"]').onclick = async ()=>{
+          if(!confirm("Delete this medicine?")) return;
+          try{ await deleteDoc(doc(db,"medicineProducts",m.id)); toast("Medicine deleted") }catch(e){console.error(e); toast("Delete failed")}
+        };
+        body.appendChild(tr);
+      });
+    }
+    // optional export
+    $("#export-meds").onclick = ()=>{
+      if(!meds.length) return toast("No medicines to export");
+      const csv = [["id","name","price","originalPrice","category","description","image"].join(",")].concat(meds.map(m=>[
+        `"${m.id}"`,`"${(m.pname||"").replace(/"/g,'""')}"`,m.pprice||0,m.originalPrice||"",`"${(m.category||"").replace(/"/g,'""')}"`,`"${(m.pdescription||"").replace(/"/g,'""')}"`,`"${m.pimg||""}"`
+      ].join(","))).join("\n");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
+      a.download = `medicines_${Date.now()}.csv`; a.click(); URL.revokeObjectURL(a.href);
+    };
+
+    /**********************
+     * ONLINE CONSULTATIONS CRUD
+     **********************/
+    let docEditId = null, docsList = [];
+    $("#btn-add-doc").onclick = ()=> {
+      docEditId = null; $("#doc-title").textContent = "Add Doctor";
+      $("#d-doctorName").value = ""; $("#d-specialisation").value = ""; $("#d-hospitalName").value = "";
+      $("#d-pincode").value = ""; $("#d-fee").value = ""; $("#d-doctorImgUrl").value = ""; $("#d-hospitalImgUrl").value = "";
+      $("#modal-doc").classList.add("show");
+    };
+    $("[data-close=\"#modal-doc\"]").onclick = ()=> $("#modal-doc").classList.remove("show");
+    $("#save-doc").onclick = async ()=>{
+      const data = {
+        doctorName: $("#d-doctorName").value.trim(),
+        specialisation: $("#d-specialisation").value.trim(),
+        hospitalName: $("#d-hospitalName").value.trim(),
+        pincode: $("#d-pincode").value.trim(),
+        fee: Number($("#d-fee").value || 0),
+        doctorImgUrl: $("#d-doctorImgUrl").value.trim(),
+        hospitalImgUrl: $("#d-hospitalImgUrl").value.trim()
+      };
+      if(!data.doctorName){ return toast("Doctor name required") }
+      try{
+        if(docEditId) { await updateDoc(doc(db,"onlineConsultations",docEditId), data); toast("Doctor updated"); }
+        else { data.createdAt = serverTimestamp(); await addDoc(collection(db,"onlineConsultations"), data); toast("Doctor added"); }
+        $("#modal-doc").classList.remove("show");
+      }catch(e){ console.error(e); toast("Error saving doctor") }
+    };
+    $("#search-docs").addEventListener("input", ()=> renderDocs());
+    onSnapshot(query(collection(db,"onlineConsultations"), orderBy("doctorName")), snap=>{
+      docsList = snap.docs.map(d=>({id:d.id, ...d.data()}));
+      renderDocs();
+    });
+    function renderDocs(){
+      const term = $("#search-docs").value.toLowerCase().trim();
+      const body = $("#table-docs tbody"); body.innerHTML="";
+      docsList.filter(d=>{
+        const hay = `${d.doctorName||""} ${d.hospitalName||""} ${d.specialisation||""} ${d.pincode||""}`;
+        return hay.toLowerCase().includes(term);
+      }).forEach(d=>{
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${d.doctorName||"-"}</td>
+          <td>${d.specialisation||"-"}</td>
+          <td>${d.hospitalName||"-"}</td>
+          <td>${d.pincode||"-"}</td>
+          <td>₹${Number(d.fee||0)}</td>
+          <td>
+            <div class="muted">Doctor:</div><img src="${d.doctorImgUrl||'https://via.placeholder.com/60'}" class="small">
+            <div class="muted" style="margin-top:6px">Hospital:</div><img src="${d.hospitalImgUrl||'https://via.placeholder.com/60'}" class="small">
+          </td>
+          <td class="row-actions">
+            <button class="btn-outline" data-act="edit">Edit</button>
+            <button class="btn-danger" data-act="del">Delete</button>
+          </td>`;
+        tr.querySelector('[data-act="edit"]').onclick = ()=>{
+          docEditId = d.id; $("#doc-title").textContent = "Edit Doctor";
+          $("#d-doctorName").value = d.doctorName||""; $("#d-specialisation").value = d.specialisation||"";
+          $("#d-hospitalName").value = d.hospitalName||""; $("#d-pincode").value = d.pincode||"";
+          $("#d-fee").value = d.fee||""; $("#d-doctorImgUrl").value = d.doctorImgUrl||""; $("#d-hospitalImgUrl").value = d.hospitalImgUrl||"";
+          $("#modal-doc").classList.add("show");
+        };
+        tr.querySelector('[data-act="del"]').onclick = async ()=>{
+          if(!confirm("Delete this doctor entry?")) return;
+          try{ await deleteDoc(doc(db,"onlineConsultations",d.id)); toast("Doctor entry deleted") }catch(e){console.error(e); toast("Delete failed")}
+        };
+        body.appendChild(tr);
+      });
+    }
+    $("#export-docs").onclick = ()=>{
+      if(!docsList.length) return toast("No entries to export");
+      const csv = [["id","doctorName","specialisation","hospitalName","pincode","fee","doctorImgUrl","hospitalImgUrl"].join(",")].concat(docsList.map(r=>[
+        `"${r.id}"`,`"${(r.doctorName||"").replace(/"/g,'""')}"`,`"${(r.specialisation||"").replace(/"/g,'""')}"`,`"${(r.hospitalName||"").replace(/"/g,'""')}"`,r.pincode||"",r.fee||0,`"${r.doctorImgUrl||""}"`,`"${r.hospitalImgUrl||""}"`
+      ].join(","))).join("\n");
+      const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download=`doctors_${Date.now()}.csv`; a.click(); URL.revokeObjectURL(a.href);
+    };
+
+    /**********************
+     * OP BOOKING CRUD
+     **********************/
+    let opEditId = null, ops = [];
+    $("#btn-add-op").onclick = ()=> {
+      opEditId = null; $("#op-title").textContent = "Add OP Entry";
+      $("#o-hospitalName").value=""; $("#o-doctorName").value=""; $("#o-hospitalTimings").value=""; $("#o-pincode").value=""; $("#o-price").value=""; $("#o-hospitalImg").value=""; $("#o-doctorImg").value="";
+      $("#modal-op").classList.add("show");
+    };
+    $("[data-close=\"#modal-op\"]").onclick = ()=> $("#modal-op").classList.remove("show");
+    $("#save-op").onclick = async ()=>{
+      const data = {
+        hospitalName: $("#o-hospitalName").value.trim(),
+        doctorName: $("#o-doctorName").value.trim(),
+        hospitalTimings: $("#o-hospitalTimings").value.trim(),
+        pincode: $("#o-pincode").value.trim(),
+        price: Number($("#o-price").value || 0),
+        hospitalImg: $("#o-hospitalImg").value.trim(),
+        doctorImg: $("#o-doctorImg").value.trim()
+      };
+      if(!data.hospitalName){ return toast("Hospital name required") }
+      try{
+        if(opEditId){ await updateDoc(doc(db,"opbooking",opEditId), data); toast("OP entry updated") }
+        else { data.createdAt = serverTimestamp(); await addDoc(collection(db,"opbooking"), data); toast("OP entry added") }
+        $("#modal-op").classList.remove("show");
+      }catch(e){console.error(e); toast("Error saving OP entry")}
+    };
+    $("#search-op").addEventListener("input", ()=> renderOp());
+    onSnapshot(query(collection(db,"opbooking"), orderBy("hospitalName")), snap=>{ ops = snap.docs.map(d=>({id:d.id, ...d.data()})); renderOp(); });
+    function renderOp(){
+      const term = $("#search-op").value.toLowerCase().trim();
+      const body = $("#table-op tbody"); body.innerHTML="";
+      ops.filter(o=>{const hay=`${o.hospitalName||""} ${o.doctorName||""} ${o.pincode||""}`; return hay.toLowerCase().includes(term);}).forEach(o=>{
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${o.hospitalName||"-"}</td>
+          <td>${o.doctorName||"-"}</td>
+          <td>${o.hospitalTimings||"-"}</td>
+          <td>${o.pincode||"-"}</td>
+          <td>₹${Number(o.price||0)}</td>
+          <td>
+            <div class="muted">Hospital:</div><img src="${o.hospitalImg||'https://via.placeholder.com/60'}" class="small">
+            <div class="muted" style="margin-top:6px">Doctor:</div><img src="${o.doctorImg||'https://via.placeholder.com/60'}" class="small">
+          </td>
+          <td class="row-actions">
+            <button class="btn-outline" data-act="edit">Edit</button>
+            <button class="btn-danger" data-act="del">Delete</button>
+          </td>`;
+        tr.querySelector('[data-act="edit"]').onclick = ()=>{
+          opEditId = o.id; $("#op-title").textContent="Edit OP Entry";
+          $("#o-hospitalName").value=o.hospitalName||""; $("#o-doctorName").value=o.doctorName||""; $("#o-hospitalTimings").value=o.hospitalTimings||"";
+          $("#o-pincode").value=o.pincode||""; $("#o-price").value=o.price||""; $("#o-hospitalImg").value=o.hospitalImg||""; $("#o-doctorImg").value=o.doctorImg||"";
+          $("#modal-op").classList.add("show");
+        }
+        tr.querySelector('[data-act="del"]').onclick = async ()=>{ if(!confirm("Delete this OP entry?")) return; try{await deleteDoc(doc(db,"opbooking",o.id)); toast("OP entry deleted")}catch(e){console.error(e); toast("Delete failed")} };
+        body.appendChild(tr);
+      });
+    }
+    $("#export-op").onclick = ()=>{
+      if(!ops.length) return toast("No OP entries to export");
+      const csv = [["id","hospitalName","doctorName","timings","pincode","price","hospitalImg","doctorImg"].join(",")].concat(ops.map(r=>[
+        `"${r.id}"`,`"${(r.hospitalName||"").replace(/"/g,'""')}"`,`"${(r.doctorName||"").replace(/"/g,'""')}"`,`"${(r.hospitalTimings||"").replace(/"/g,'""')}"`,r.pincode||"",r.price||0,`"${r.hospitalImg||""}"`,`"${r.doctorImg||""}"`
+      ].join(","))).join("\n");
+      const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download=`opbooking_${Date.now()}.csv`; a.click(); URL.revokeObjectURL(a.href);
+    };
+
+    /**********************
+     * USERS CRUD
+     **********************/
+    let users = [], userEditId = null;
+    $("#btn-add-user").onclick = ()=>{ userEditId=null; $("#user-title").textContent="Add User"; $("#u-mobile").disabled=false; $("#u-mobile").value=""; $("#u-name").value=""; $("#u-email").value=""; $("#modal-user").classList.add("show"); };
+    $("[data-close=\"#modal-user\"]").onclick = ()=> $("#modal-user").classList.remove("show");
+    $("#save-user").onclick = async ()=>{
+      const id = $("#u-mobile").value.trim();
+      const data = { name: $("#u-name").value.trim(), email: $("#u-email").value.trim(), updatedAt: serverTimestamp() };
+      if(!id) return toast("Mobile (doc id) is required");
+      try { await setDoc(doc(db,"users", id), data, { merge:true }); toast(userEditId ? "User updated" : "User saved"); $("#modal-user").classList.remove("show"); } catch(e){ console.error(e); toast("Error saving user") }
+    };
+    $("#search-users").addEventListener("input", ()=> renderUsers());
+    onSnapshot(collection(db,"users"), snap=>{ users = snap.docs.map(d=>({id:d.id, ...d.data()})); renderUsers(); });
+    function renderUsers(){
+      const term=$("#search-users").value.toLowerCase().trim(); const body=$("#table-users tbody"); body.innerHTML="";
+      users.filter(u=>{const hay=`${u.id||""} ${u.name||""} ${u.email||""}`; return hay.toLowerCase().includes(term);}).forEach(u=>{
+        const tr=document.createElement("tr");
+        tr.innerHTML = `
+          <td>${u.id}</td>
+          <td>${u.name||"-"}</td>
+          <td>${u.email||"-"}</td>
+          <td class="row-actions">
+            <button class="btn-outline" data-act="edit">Edit</button>
+            <button class="btn-danger" data-act="del">Delete</button>
+          </td>`;
+        tr.querySelector('[data-act="edit"]').onclick = ()=>{ userEditId = u.id; $("#user-title").textContent="Edit User"; $("#u-mobile").value=u.id; $("#u-mobile").disabled=true; $("#u-name").value=u.name||""; $("#u-email").value=u.email||""; $("#modal-user").classList.add("show"); };
+        tr.querySelector('[data-act="del"]').onclick = async ()=>{ if(!confirm("Delete this user?")) return; try{ await deleteDoc(doc(db,"users",u.id)); toast("User deleted") }catch(e){console.error(e); toast("Delete failed")} };
+        body.appendChild(tr);
+      });
+    }
+    $("#export-users").onclick = ()=>{
+      if(!users.length) return toast("No users");
+      const csv = [["mobile","name","email"].join(",")].concat(users.map(u=>[`"${u.id}"`,`"${(u.name||"").replace(/"/g,'""')}"`,`"${(u.email||"").replace(/"/g,'""')}"`].join(","))).join("\n");
+      const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download=`users_${Date.now()}.csv`; a.click(); URL.revokeObjectURL(a.href);
+    };
+
+    /**********************
+     * ORDERS (detailed)
+     **********************/
+    let orders = [], orderFilterType = "all", selectedOrder = null;
+    const orderTypeTabs = $("#order-type-tabs");
+    orderTypeTabs.querySelectorAll(".chip").forEach(ch=>{ ch.onclick = ()=> { orderTypeTabs.querySelectorAll(".chip").forEach(x=>x.classList.remove("active")); ch.classList.add("active"); orderFilterType = ch.dataset.type; renderOrders(); }});
+    $("#search-orders").addEventListener("input", ()=> renderOrders());
+    $("#filter-status").addEventListener("change", ()=> renderOrders());
+
+    onSnapshot(query(collection(db,"orders"), orderBy("createdAt")), snap=>{ orders = snap.docs.map(d=>({id:d.id, ...d.data()})).reverse(); renderOrders(); });
+
+    function renderOrders(){
+      const term = $("#search-orders").value.toLowerCase().trim();
+      const reqStatus = $("#filter-status").value;
+      const body = $("#table-orders tbody"); body.innerHTML = "";
+      orders.filter(o=>{
+        if(orderFilterType !== "all"){
+          if(orderFilterType === "medicine" && !o.cart) return false;
+          if(["consultancy","opBooking"].includes(orderFilterType) && o.type !== orderFilterType) return false;
+        }
+        if(reqStatus !== "all" && ( (o.status||"").toLowerCase() !== reqStatus.toLowerCase() )) return false;
+        const hay = `${o.id} ${o.mobile||o.mobileno||""} ${o.type|| (o.cart ? "medicine" : "")} ${o.status||""}`;
+        return hay.toLowerCase().includes(term);
+      }).forEach(o=>{
+        const status = (o.status||"Pending").toLowerCase();
+        const created = niceDate(o.createdAt);
+        let summary = "-";
+        if (o.cart) summary = `${o.cart.length} item(s), Total ₹${o.total||0}`;
+        else if (o.type === "consultancy") summary = `Dr. ${o.doctorName||o.doctor||"-"}`;
+        else if (o.type === "opBooking") summary = `${o.hospital||"-"} • ${o.doctor||"-"} • ${o.date||"-"} ${o.time||""}`;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${o.id}</td>
+          <td>${o.cart ? "medicine" : (o.type || "-")}</td>
+          <td>${o.mobile||o.mobileno||"-"}</td>
+          <td>${summary}</td>
+          <td><span class="status ${status==='pending'?'st-pending': status==='paid'?'st-paid': status==='completed'?'st-completed':'st-cancelled'}">${o.status||'Pending'}</span></td>
+          <td>${created}</td>
+          <td class="row-actions">
+            <button class="btn" data-act="view">View</button>
+            <button class="btn-outline" data-act="invoice">Invoice</button>
+            <select data-act="stsel">${["Pending","Paid","Completed","Cancelled"].map(s=>`<option ${((o.status||"Pending").toLowerCase()===s.toLowerCase()) ? 'selected' : '' }>${s}</option>`).join("")}</select>
+            <button class="btn-outline" data-act="save">Update</button>
+            <button class="btn-danger" data-act="del">Delete</button>
+          </td>`;
+
+        // View details
+        tr.querySelector('[data-act="view"]').onclick = ()=> openOrderModal(o);
+        // Invoice (print)
+        tr.querySelector('[data-act="invoice"]').onclick = ()=> printInvoice(o);
+        // Update status
+        tr.querySelector('[data-act="save"]').onclick = async ()=>{
+          const val = tr.querySelector('[data-act="stsel"]').value;
+          try{ await updateDoc(doc(db,"orders",o.id), { status: val }); toast("Order status updated"); } catch(e){ console.error(e); toast("Failed to update") }
+        };
+        // Delete
+        tr.querySelector('[data-act="del"]').onclick = async ()=>{
+          if(!confirm("Delete this order?")) return;
+          try{ await deleteDoc(doc(db,"orders",o.id)); toast("Order deleted") } catch(e){ console.error(e); toast("Failed to delete") }
+        };
+
+        body.appendChild(tr);
+      });
+    }
+
+    // Open detailed order modal
+    function openOrderModal(o){
+      selectedOrder = o;
+      const box = $("#order-details"), meta = $("#order-meta");
+      meta.textContent = `Order ID: ${o.id} — Status: ${o.status||"Pending"}`;
+      let html = `
+        <p><strong>Order ID:</strong> ${o.id}</p>
+        <p><strong>Type:</strong> ${o.cart ? "Medicine" : (o.type || "-")}</p>
+        <p><strong>Status:</strong> ${o.status||"Pending"}</p>
+        <p><strong>Created:</strong> ${niceDate(o.createdAt)}</p>
+        <hr/>
+        <p><strong>Patient:</strong> ${o.patientName||"-"} (${o.age||"-"} yrs, ${o.gender||"-"})</p>
+        <p><strong>Contact:</strong> ${o.mobile||o.mobileno||o.email||"-"}</p>
+        <p><strong>Address:</strong> ${o.address||"-"} ${o.pincode? ' - ' + o.pincode : ''}</p>
+        <hr/>`;
+
+      if(o.type === "opBooking"){
+        html += `<p><strong>Hospital:</strong> ${o.hospital||"-"} ${o.hospitalPincode?('('+o.hospitalPincode+')'):""}</p>`;
+        if(o.hospitalImg) html += `<p><img src="${o.hospitalImg}" style="width:220px;border-radius:8px"></p>`;
+        html += `<p><strong>Doctor:</strong> ${o.doctor||"-"}</p>`;
+        if(o.doctorImg) html += `<p><img src="${o.doctorImg}" style="width:160px;border-radius:8px"></p>`;
+        html += `<p><strong>Timings:</strong> ${o.hospitalTimings||"-"}</p>`;
+        html += `<p><strong>Date/Time:</strong> ${o.date||"-"} ${o.time||""}</p>`;
+        html += `<p><strong>Problem:</strong> ${o.problem||"-"}</p>`;
+        html += `<p><strong>Price:</strong> ₹${o.price||0}</p>`;
+      }
+
+      if(o.cart){
+        html += `<h4>Cart Items</h4><table style="width:100%;border-collapse:collapse"><thead><tr style="background:#f3f4f6"><th>Image</th><th>Name</th><th>Price</th><th>Qty</th><th>Total</th></tr></thead><tbody>`;
+        o.cart.forEach(it=>{
+          html += `<tr>
+            <td><img src="${it.pimg||''}" class="small"></td>
+            <td>${it.pname||"-"}</td>
+            <td>₹${it.price||0}</td>
+            <td>${it.quantity||0}</td>
+            <td>₹${(it.price||0) * (it.quantity||0)}</td>
+          </tr>`;
+        });
+        html += `</tbody></table><p style="margin-top:8px"><strong>Cart Total:</strong> ₹${o.total||0}</p>`;
+      }
+
+      // Notes / Misc
+      if(o.notes) html += `<hr/><p><strong>Notes:</strong> ${o.notes}</p>`;
+      // Delivery assignment UI
+      html += `<hr/><div style="display:flex;gap:8px;align-items:center"><input id="delivery-person" placeholder="Delivery person name / phone" style="flex:1;padding:10px;border:1px solid var(--border);border-radius:10px"><button class="btn" id="save-delivery">Save</button></div>`;
+
+      box.innerHTML = html;
+      // attach save-delivery handler
+      setTimeout(()=>{
+        $("#save-delivery").onclick = async ()=>{
+          const person = $("#delivery-person").value.trim();
+          if(!person) return toast("Enter delivery person");
+          try{ await updateDoc(doc(db,"orders",selectedOrder.id), { assignedTo: person }); toast("Assigned to "+person); openOrderModal({...selectedOrder, assignedTo: person}); }catch(e){console.error(e); toast("Failed to assign") }
+        };
+      },50);
+
+      $("#modal-order").classList.add("show");
+    }
+
+    // Copy address
+    $("#copy-address").onclick = ()=>{
+      if(!selectedOrder) return toast("Open an order first");
+      const txt = `${selectedOrder.patientName||""}\n${selectedOrder.address||""}\n${selectedOrder.pincode||""}\nPhone: ${selectedOrder.mobile||selectedOrder.mobileno||""}`;
+      if(navigator.clipboard) navigator.clipboard.writeText(txt).then(()=>toast("Address copied to clipboard"));
+      else { prompt("Copy address", txt); }
+    };
+
+    // Assign delivery (quick)
+    $("#assign-delivery").onclick = ()=>{
+      if(!selectedOrder) return toast("Open an order first");
+      const person = prompt("Assign to delivery person (name or phone):", selectedOrder.assignedTo || "");
+      if(person === null) return;
+      if(!person.trim()) return toast("No value provided");
+      updateDoc(doc(db,"orders",selectedOrder.id), { assignedTo: person.trim() }).then(()=>{ toast("Assigned"); selectedOrder.assignedTo = person.trim(); openOrderModal(selectedOrder) }).catch(e=>{ console.error(e); toast("Failed to assign") });
+    };
+
+    // Print invoice
+    function printInvoice(o){
+      const win = window.open("","_blank","width=900,height=800");
+      const created = niceDate(o.createdAt);
+      const orderHtml = `
+        <html><head><title>Invoice ${o.id}</title>
+        <style>body{font-family:Inter,Arial,Helvetica,sans-serif;padding:20px;color:#111}h1{font-size:20px}table{width:100%;border-collapse:collapse}th,td{padding:8px;border:1px solid #ddd;text-align:left}img.small{width:50px;height:50px;object-fit:cover;border-radius:6px}</style>
+        </head><body>
+        <h1>Invoice — Order ${o.id}</h1>
+        <p><strong>Created:</strong> ${created}</p>
+        <p><strong>Customer:</strong> ${o.patientName||"-"} — ${o.mobile||o.mobileno||"-"}</p>
+        <p><strong>Address:</strong> ${o.address||"-"} ${o.pincode||""}</p>
+        ${o.cart ? `<h3>Items</h3><table><thead><tr><th>Image</th><th>Name</th><th>Price</th><th>Qty</th><th>Total</th></tr></thead><tbody>${o.cart.map(it=>`<tr><td><img src="${it.pimg||''}" class="small"></td><td>${it.pname||'-'}</td><td>₹${it.price||0}</td><td>${it.quantity||0}</td><td>₹${(it.price||0)*(it.quantity||0)}</td></tr>`).join("")}</tbody></table><p><strong>Total:</strong> ₹${o.total||0}</p>` : (o.type==="opBooking" ? `<p><strong>Service price:</strong> ₹${o.price||0}</p>` : "")}
+        <hr/>
+        <p>Thank you.</p>
+        </body></html>`;
+      win.document.write(orderHtml);
+      win.document.close();
+      win.focus();
+      setTimeout(()=>win.print(),500);
+    }
+
+    // Export orders CSV/JSON
+    $("#export-orders-csv").onclick = ()=>{
+      if(!orders.length) return toast("No orders to export");
+      const rows = [["id","type","status","createdAt","patientName","mobile","address","total","itemsCount"]];
+      orders.forEach(o=>{
+        rows.push([o.id, (o.type|| (o.cart ? "medicine":"") ), (o.status||""), (o.createdAt?.toDate? o.createdAt.toDate().toISOString() : (o.createdAt||"")), `"${(o.patientName||"").replace(/"/g,'""')}"`, `"${(o.mobile||o.mobileno||"").replace(/"/g,'""')}"`, `"${(o.address||"").replace(/"/g,'""')}"`, o.total||0, o.cart ? o.cart.length : 0].join(","));
+      });
+      const csv = rows.map(r=>Array.isArray(r)? r.join(","): r).join("\n");
+      const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download=`orders_${Date.now()}.csv`; a.click(); URL.revokeObjectURL(a.href);
+    };
+    $("#export-orders-json").onclick = ()=>{ if(!orders.length) return toast("No orders to export"); const blob = new Blob([JSON.stringify(orders, null, 2)],{type:"application/json"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`orders_${Date.now()}.json`; a.click(); URL.revokeObjectURL(a.href); };
+
+    /**********************
+     * Modal & keyboard close
+     **********************/
+    $$(".modal").forEach(m=>{ m.addEventListener("click",(e)=>{ if(e.target===m) m.classList.remove("show"); }); });
+    $$("[data-close]").forEach(btn=>{ btn.onclick = ()=>{ const sel = btn.getAttribute("data-close"); if(sel) $(sel).classList.remove("show"); }; });
+    document.addEventListener("keydown",(e)=>{ if(e.key==="Escape") $$(".modal").forEach(m=>m.classList.remove("show")); });
+
+    // Small UX: make first tab visible initially (already set in markup)
+  </script>
+</body>
+</html>

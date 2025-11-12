@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Secure MultiLine Registration">
+  <title>MultiLine - Secure Registration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+        * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 20px;
+      color: #333;
+      position: relative;
+    }
+
+    /* Animated background elements */
+    .background-elements {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .background-elements div {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      animation: float 15s infinite linear;
+    }
+
+    .background-elements div:nth-child(1) {
+      width: 80px;
+      height: 80px;
+      top: 10%;
+      left: 15%;
+      animation-delay: 0s;
+      animation-duration: 20s;
+    }
+
+    .background-elements div:nth-child(2) {
+      width: 120px;
+      height: 120px;
+      top: 60%;
+      left: 5%;
+      animation-delay: 2s;
+      animation-duration: 18s;
+    }
+
+    .background-elements div:nth-child(3) {
+      width: 100px;
+      height: 100px;
+      top: 30%;
+      right: 10%;
+      animation-delay: 4s;
+      animation-duration: 22s;
+    }
+
+    .background-elements div:nth-child(4) {
+      width: 60px;
+      height: 60px;
+      bottom: 15%;
+      right: 20%;
+      animation-delay: 1s;
+      animation-duration: 17s;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.7;
+      }
+      50% {
+        transform: translateY(-30px) rotate(180deg);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(0) rotate(360deg);
+        opacity: 0.7;
+      }
+    }
+
+    /* Main container */
+    .container {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      overflow: hidden;
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+      animation: containerSlideIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      margin: 20px 0;
+    }
+
+    @keyframes containerSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Header section */
+    .header {
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      padding: 25px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+      background-size: 100% 100%;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 15px;
+      animation: logoAppear 1s ease;
+      flex-direction: column;
+    }
+
+    @media (min-width: 576px) {
+      .logo-container {
+        flex-direction: row;
+      }
+    }
+
+    @keyframes logoAppear {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    .logo {
+      height: 60px;
+      width: auto;
+      margin-right: 0;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.2));
+    }
+
+    @media (min-width: 576px) {
+      .logo {
+        height: 70px;
+        margin-right: 15px;
+        margin-bottom: 0;
+      }
+    }
+
+    .header h1 {
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (min-width: 576px) {
+      .header h1 {
+        font-size: 2.2rem;
+      }
+    }
+
+    .header p {
+      font-size: 0.9rem;
+      max-width: 500px;
+      opacity: 0.9;
+      font-weight: 300;
+      padding: 0 10px;
+    }
+
+    @media (min-width: 576px) {
+      .header p {
+        font-size: 1rem;
+        padding: 0;
+      }
+    }
+
+    /* Card body */
+    .card {
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      gap: 20px;
+    }
+
+    @media (min-width: 992px) {
+      .card {
+        flex-direction: row;
+        align-items: center;
+        padding: 30px;
+        gap: 30px;
+      }
+    }
+
+    /* Illustration section */
+    .illustration {
+      flex: 1;
+      text-align: center;
+      padding: 15px;
+      animation: illustrationFloat 6s ease-in-out infinite;
+    }
+
+    @media (min-width: 992px) {
+      .illustration {
+        padding: 20px;
+      }
+    }
+
+    @keyframes illustrationFloat {
+      0%, 100% {
+        transform: translateY(0);
+      }
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    .illustration img {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+    }
+
+    @media (min-width: 768px) {
+      .illustration img {
+        max-width: 400px;
+      }
+    }
+
+    .illustration-content {
+      margin-top: 15px;
+    }
+
+    .illustration-content h3 {
+      font-size: 1.2rem;
+      color: #6a11cb;
+      margin-bottom: 10px;
+    }
+
+    @media (min-width: 768px) {
+      .illustration-content h3 {
+        font-size: 1.3rem;
+      }
+    }
+
+    .services-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .service-tag {
+      background: rgba(106, 17, 203, 0.1);
+      color: #6a11cb;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
+    @media (min-width: 576px) {
+      .service-tag {
+        font-size: 0.8rem;
+        padding: 5px 12px;
+      }
+    }
+
+    /* Form section */
+    .form-container {
+      flex: 1;
+      background: #f9f9ff;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    }
+
+    @media (min-width: 768px) {
+      .form-container {
+        padding: 30px;
+      }
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+
+    @media (min-width: 768px) {
+      form {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+    }
+
+    .form-header {
+      grid-column: 1 / -1;
+      margin-bottom: 5px;
+    }
+
+    .form-header h2 {
+      font-size: 1.6rem;
+      color: #6a11cb;
+      margin-bottom: 5px;
+    }
+
+    @media (min-width: 768px) {
+      .form-header h2 {
+        font-size: 1.8rem;
+      }
+    }
+
+    .form-header p {
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 768px) {
+      .form-header p {
+        font-size: 0.95rem;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 5px;
+    }
+
+    .form-group.full-width {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-weight: 500;
+      margin-bottom: 8px;
+      display: block;
+      color: #444;
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 768px) {
+      label {
+        font-size: 0.95rem;
+      }
+    }
+
+    .input-with-icon {
+      position: relative;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6a11cb;
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 768px) {
+      .input-icon {
+        font-size: 1rem;
+      }
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #6a11cb;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: color 0.3s ease;
+    }
+
+    @media (min-width: 768px) {
+      .password-toggle {
+        font-size: 0.9rem;
+      }
+    }
+
+    .password-toggle:hover {
+      color: #2575fc;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 14px 15px 14px 45px;
+      border: 2px solid #eaeaea;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      background: white;
+    }
+
+    @media (min-width: 768px) {
+      input, textarea {
+        padding: 15px 15px 15px 45px;
+        font-size: 1rem;
+      }
+    }
+
+    .password-input {
+      padding-right: 45px !important;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #6a11cb;
+      box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.2);
+    }
+
+    textarea {
+      resize: none;
+      height: 100px;
+      padding-left: 15px;
+    }
+
+    .hint {
+      font-size: 0.75rem;
+      margin-top: 5px;
+      display: block;
+    }
+
+    @media (min-width: 768px) {
+      .hint {
+        font-size: 0.8rem;
+      }
+    }
+
+    .hint.error {
+      color: #e74c3c;
+    }
+
+    .hint.success {
+      color: #27ae60;
+    }
+
+    .hint.warning {
+      color: #f39c12;
+    }
+
+    /* Password strength indicator */
+    .password-strength {
+      margin-top: 8px;
+    }
+
+    .strength-meter {
+      height: 4px;
+      background: #e0e0e0;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 5px;
+    }
+
+    .strength-fill {
+      height: 100%;
+      transition: all 0.3s ease;
+      border-radius: 2px;
+    }
+
+    .strength-text {
+      font-size: 0.7rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    @media (min-width: 768px) {
+      .strength-text {
+        font-size: 0.75rem;
+      }
+    }
+
+    .strength-weak .strength-fill {
+      width: 25%;
+      background: #e74c3c;
+    }
+
+    .strength-fair .strength-fill {
+      width: 50%;
+      background: #f39c12;
+    }
+
+    .strength-good .strength-fill {
+      width: 75%;
+      background: #f1c40f;
+    }
+
+    .strength-strong .strength-fill {
+      width: 100%;
+      background: #27ae60;
+    }
+
+    .strength-weak .strength-text { color: #e74c3c; }
+    .strength-fair .strength-text { color: #f39c12; }
+    .strength-good .strength-text { color: #f1c40f; }
+    .strength-strong .strength-text { color: #27ae60; }
+
+    button {
+      grid-column: 1 / -1;
+      padding: 15px;
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: white;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: 10px;
+      box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      button {
+        padding: 16px;
+        font-size: 1.1rem;
+      }
+    }
+
+    button:disabled {
+      background: #bdc3c7;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: 0.5s;
+    }
+
+    button:hover:not(:disabled)::before {
+      left: 100%;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(106, 17, 203, 0.4);
+    }
+
+    button:active:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    #message {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 12px;
+      border-radius: 10px;
+      margin-top: 12px;
+      font-weight: 500;
+      display: none;
+      animation: messageAppear 0.5s ease;
+      font-size: 0.9rem;
+    }
+
+    @media (min-width: 768px) {
+      #message {
+        padding: 15px;
+        font-size: 1rem;
+      }
+    }
+
+    @keyframes messageAppear {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    #message.success {
+      background: rgba(39, 174, 96, 0.15);
+      color: #27ae60;
+      display: block;
+    }
+
+    #message.error {
+      background: rgba(231, 76, 60, 0.15);
+      color: #e74c3c;
+      display: block;
+    }
+
+    #message.warning {
+      background: rgba(241, 196, 15, 0.15);
+      color: #f39c12;
+      display: block;
+    }
+
+    .login-link {
+      grid-column: 1 / -1;
+      text-align: center;
+      margin-top: 15px;
+      font-size: 0.9rem;
+      color: #777;
+    }
+
+    @media (min-width: 768px) {
+      .login-link {
+        font-size: 0.95rem;
+      }
+    }
+
+    .login-link a {
+      color: #6a11cb;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .login-link a:hover {
+      text-decoration: underline;
+    }
+
+    /* Mobile-specific adjustments */
+    @media (max-width: 575px) {
+      body {
+        padding: 10px;
+      }
+      
+      .container {
+        border-radius: 15px;
+      }
+      
+      .header {
+        padding: 20px 15px;
+      }
+      
+      .card {
+        padding: 15px;
+      }
+      
+      .form-container {
+        padding: 15px;
+      }
+      
+      input, textarea {
+        padding: 12px 12px 12px 40px;
+        font-size: 0.9rem;
+      }
+      
+      .input-icon {
+        left: 12px;
+        font-size: 0.85rem;
+      }
+      
+      .password-toggle {
+        right: 12px;
+        font-size: 0.8rem;
+      }
+    }
+
+    /* Extra small devices */
+    @media (max-width: 360px) {
+      .header h1 {
+        font-size: 1.6rem;
+      }
+      
+      .header p {
+        font-size: 0.8rem;
+      }
+      
+      .illustration-content h3 {
+        font-size: 1.1rem;
+      }
+      
+      .service-tag {
+        font-size: 0.7rem;
+        padding: 3px 8px;
+      }
+      
+      .form-header h2 {
+        font-size: 1.4rem;
+      }
+    }
+    * { 
+      box-sizing: border-box; 
+      margin: 0; 
+      padding: 0; 
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 20px;
+      color: #333;
+      position: relative;
+    }
+
+    /* ... (all your existing CSS styles remain exactly the same) ... */
+  </style>
+</head>
+<body>
+  <!-- Animated background elements -->
+  <div class="background-elements">
+    <div></div>
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <div class="container">
+    <div class="header">
+      <div class="logo-container">
+        <img src="https://res.cloudinary.com/dai1kdjom/image/upload/v1756625852/image_eurmpc.png" alt="MultiLine Logo" class="logo">
+        <h1>MultiLine</h1>
+      </div>
+      <p>Your one-stop destination for online services - Medicine, Clothing, Electronics, and more!</p>
+    </div>
+
+    <div class="card">
+      <!-- Illustration Section -->
+      <div class="illustration">
+        <img src="https://cdni.iconscout.com/illustration/premium/thumb/online-registration-4489363-3723270.png" alt="Online Registration">
+        <div class="illustration-content">
+          <h3>All Services in One Place</h3>
+          <div class="services-list">
+            <span class="service-tag"><i class="fas fa-pills"></i> Medicine</span>
+            <span class="service-tag"><i class="fas fa-tshirt"></i> Clothing</span>
+            <span class="service-tag"><i class="fas fa-mobile-alt"></i> Electronics</span>
+            <span class="service-tag"><i class="fas fa-concierge-bell"></i> Services</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Registration Form -->
+      <div class="form-container">
+        <form id="registerForm">
+          <div class="form-header">
+            <h2>Create Account</h2>
+            <p>Join MultiLine today to access all our services</p>
+          </div>
+
+          <!-- CSRF Protection Token -->
+          <input type="hidden" id="csrfToken" name="csrfToken">
+
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <div class="input-with-icon">
+              <i class="fas fa-user input-icon"></i>
+              <input type="text" id="name" placeholder="Enter your full name" required maxlength="100">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="mobile">Mobile Number</label>
+            <div class="input-with-icon">
+              <i class="fas fa-mobile-alt input-icon"></i>
+              <input type="tel" id="mobile" pattern="[6-9][0-9]{9}" placeholder="10-digit mobile number" required>
+            </div>
+            <span class="hint">Must be a valid 10-digit mobile number</span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <div class="input-with-icon">
+              <i class="fas fa-envelope input-icon"></i>
+              <input type="email" id="email" placeholder="your@email.com" required maxlength="255">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="pincode">Pincode</label>
+            <div class="input-with-icon">
+              <i class="fas fa-map-marker-alt input-icon"></i>
+              <input type="text" id="pincode" pattern="[1-9][0-9]{5}" placeholder="6-digit pincode" required maxlength="6">
+            </div>
+            <span id="pinStatus" class="hint">Enter your 6-digit pincode</span>
+          </div>
+
+          <div class="form-group">
+            <label for="dob">Date of Birth</label>
+            <div class="input-with-icon">
+              <i class="fas fa-calendar-day input-icon"></i>
+              <input type="date" id="dob" required max="2010-12-31">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="age">Age</label>
+            <div class="input-with-icon">
+              <i class="fas fa-birthday-cake input-icon"></i>
+              <input type="number" id="age" readonly>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="city">City</label>
+            <div class="input-with-icon">
+              <i class="fas fa-city input-icon"></i>
+              <input type="text" id="city" readonly>
+            </div>
+          </div>
+
+          <!-- Password Field -->
+          <div class="form-group">
+            <label for="password">Password</label>
+            <div class="input-with-icon">
+              <i class="fas fa-lock input-icon"></i>
+              <input type="password" id="password" class="password-input" placeholder="Create a strong password" required minlength="8" maxlength="128">
+              <i class="fas fa-eye password-toggle" id="togglePassword"></i>
+            </div>
+            <div class="password-strength" id="passwordStrength">
+              <div class="strength-meter">
+                <div class="strength-fill"></div>
+              </div>
+              <div class="strength-text">Enter password</div>
+            </div>
+          </div>
+
+          <!-- Confirm Password Field -->
+          <div class="form-group">
+            <label for="confirmPassword">Re-enter Password</label>
+            <div class="input-with-icon">
+              <i class="fas fa-lock input-icon"></i>
+              <input type="password" id="confirmPassword" class="password-input" placeholder="Confirm your password" required minlength="8" maxlength="128">
+              <i class="fas fa-eye password-toggle" id="toggleConfirmPassword"></i>
+            </div>
+            <span id="passwordMatch" class="hint">Passwords must match</span>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="address">Full Address</label>
+            <textarea id="address" placeholder="Enter your complete address" required maxlength="500"></textarea>
+          </div>
+
+          <!-- Rate Limiting Indicator -->
+          <div id="rateLimitMessage" class="hint" style="display: none;"></div>
+
+          <div id="message"></div>
+
+          <button type="submit" id="submitBtn">
+            <i class="fas fa-user-plus"></i> Register Now
+          </button>
+
+          <div class="login-link">
+            Already have an account? <a href="login.html">Login here</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getFirestore, doc, getDoc, setDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    // Security: Validate Firebase config structure
+    const firebaseConfig = {
+      apiKey: "AIzaSyCJ4T33_iDYz0RBCLP6AU10QTfOr6ycCts",
+      authDomain: "multiline-59141.firebaseapp.com",
+      projectId: "multiline-59141",
+      storageBucket: "multiline-59141.firebasestorage.app",
+      messagingSenderId: "355983086595",
+      appId: "1:355983086595:web:7248e240abd5f978a5aa36",
+      measurementId: "G-V46XB4P0CD"
+    };
+
+    // Security: Validate Firebase configuration
+    if (!firebaseConfig.apiKey || !firebaseConfig.projectId) {
+      console.error('Invalid Firebase configuration');
+      showMessage('Configuration error. Please contact support.', 'error');
+    }
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const $ = (id) => document.getElementById(id);
+    
+    // Security: Input sanitization function
+    const sanitizeInput = (input) => {
+      if (typeof input !== 'string') return input;
+      return input
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#x27;')
+        .replace(/\//g, '&#x2F;')
+        .trim();
+    };
+
+    // Security: Generate CSRF Token
+    const generateCSRFToken = () => {
+      const token = crypto.getRandomValues(new Uint8Array(32))
+        .reduce((acc, byte) => acc + byte.toString(16).padStart(2, '0'), '');
+      sessionStorage.setItem('csrfToken', token);
+      return token;
+    };
+
+    // Security: Validate CSRF Token
+    const validateCSRFToken = (token) => {
+      const storedToken = sessionStorage.getItem('csrfToken');
+      return storedToken && storedToken === token;
+    };
+
+    // Security: Rate limiting
+    const rateLimit = {
+      attempts: 0,
+      lastAttempt: 0,
+      check: function() {
+        const now = Date.now();
+        if (now - this.lastAttempt < 2000) { // 2 second cooldown
+          return false;
+        }
+        this.lastAttempt = now;
+        this.attempts++;
+        return true;
+      },
+      reset: function() {
+        this.attempts = 0;
+        this.lastAttempt = 0;
+      }
+    };
+
+    // Security: Password hashing (using Web Crypto API)
+    const hashPassword = async (password) => {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(password);
+      const hash = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hash))
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
+    };
+
+    const pinMsg = (text, cls="") => { 
+      const el = $("pinStatus"); 
+      el.className = "hint " + cls; 
+      el.textContent = text; 
+    };
+
+    const passwordMatchMsg = (text, cls="") => { 
+      const el = $("passwordMatch"); 
+      el.className = "hint " + cls; 
+      el.textContent = text; 
+    };
+
+    const showMessage = (text, type="") => { 
+      const el = $("message"); 
+      el.className = type; 
+      el.textContent = text; 
+      el.style.display = "block"; 
+    };
+
+    // Security: Enhanced password visibility toggle
+    const togglePasswordVisibility = (inputId, toggleId) => {
+      const input = $(inputId);
+      const toggle = $(toggleId);
+
+      const toggleVisibility = () => {
+        const type = input.getAttribute('type') === 'password' ? 'text' : 'password';
+        input.setAttribute('type', type);
+        toggle.className = type === 'password' ? 'fas fa-eye password-toggle' : 'fas fa-eye-slash password-toggle';
+        
+        // Security: Log visibility changes (in production, send to security monitoring)
+        console.log(`Password visibility ${type === 'password' ? 'hidden' : 'shown'}`);
+      };
+
+      // Security: Prevent multiple listeners
+      toggle.removeEventListener('click', toggleVisibility);
+      toggle.addEventListener('click', toggleVisibility);
+    };
+
+    // Initialize password toggles
+    togglePasswordVisibility('password', 'togglePassword');
+    togglePasswordVisibility('confirmPassword', 'toggleConfirmPassword');
+
+    // Security: Enhanced password strength checker
+    const checkPasswordStrength = (password) => {
+      let score = 0;
+      let feedback = [];
+
+      // Length check
+      if (password.length >= 12) score += 2;
+      else if (password.length >= 8) score += 1;
+      else feedback.push("at least 8 characters (12+ recommended)");
+
+      // Character variety checks
+      if (/[A-Z]/.test(password)) score += 1;
+      else feedback.push("uppercase letter");
+
+      if (/[a-z]/.test(password)) score += 1;
+      else feedback.push("lowercase letter");
+
+      if (/[0-9]/.test(password)) score += 1;
+      else feedback.push("number");
+
+      if (/[^A-Za-z0-9]/.test(password)) score += 1;
+      else feedback.push("special character");
+
+      // Security: Check for common patterns
+      const commonPatterns = [
+        '123456', 'password', 'qwerty', 'admin', 'welcome'
+      ];
+      
+      if (commonPatterns.some(pattern => 
+        password.toLowerCase().includes(pattern))) {
+        score = Math.max(0, score - 2);
+        feedback.push("avoid common patterns");
+      }
+
+      return { score, feedback };
+    };
+
+    const updatePasswordStrength = () => {
+      const password = $("password").value;
+      const strengthContainer = $("passwordStrength");
+
+      if (!password) {
+        strengthContainer.className = "password-strength";
+        strengthContainer.querySelector('.strength-text').textContent = "Enter password";
+        return;
+      }
+
+      const { score, feedback } = checkPasswordStrength(password);
+      let strengthClass = "";
+      let strengthText = "";
+
+      if (score <= 2) {
+        strengthClass = "strength-weak";
+        strengthText = `Weak - Add: ${feedback.slice(0, 3).join(", ")}`;
+      } else if (score === 3) {
+        strengthClass = "strength-fair";
+        strengthText = `Fair - Add: ${feedback.join(", ")}`;
+      } else if (score >= 4 && score <= 5) {
+        strengthClass = "strength-good";
+        strengthText = "Good password";
+      } else {
+        strengthClass = "strength-strong";
+        strengthText = "Strong password!";
+      }
+
+      strengthContainer.className = `password-strength ${strengthClass}`;
+      strengthContainer.querySelector('.strength-text').textContent = strengthText;
+    };
+
+    // Security: Enhanced password matching validation
+    const validatePasswordMatch = () => {
+      const password = $("password").value;
+      const confirmPassword = $("confirmPassword").value;
+      const submitBtn = $("submitBtn");
+
+      if (!confirmPassword) {
+        passwordMatchMsg("Passwords must match", "");
+        submitBtn.disabled = true;
+        return;
+      }
+
+      if (password === confirmPassword) {
+        passwordMatchMsg("✓ Passwords match", "success");
+        submitBtn.disabled = false;
+      } else {
+        passwordMatchMsg("✗ Passwords do not match", "error");
+        submitBtn.disabled = true;
+      }
+    };
+
+    // Security: Input validation with sanitization
+    const validateEmail = (email) => {
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return emailRegex.test(email);
+    };
+
+    const validateMobile = (mobile) => {
+      const mobileRegex = /^[6-9][0-9]{9}$/;
+      return mobileRegex.test(mobile);
+    };
+
+    // Event listeners for password validation
+    $("password").addEventListener("input", () => {
+      updatePasswordStrength();
+      validatePasswordMatch();
+    });
+
+    $("confirmPassword").addEventListener("input", validatePasswordMatch);
+
+    // Security: Enhanced pincode validation with timeout
+    $("pincode").addEventListener("blur", async () => {
+      const pincode = sanitizeInput($("pincode").value.trim());
+      $("city").value = "";
+      
+      if (!/^[1-9][0-9]{5}$/.test(pincode)) {
+        pinMsg("Enter a valid 6-digit pincode.", "error"); 
+        return;
+      }
+      
+      pinMsg("Searching...");
+      
+      try {
+        // Security: Add timeout to prevent hanging requests
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 10000);
+        
+        const res = await fetch(`https://api.postalpincode.in/pincode/${pincode}`, {
+          signal: controller.signal
+        });
+        
+        clearTimeout(timeoutId);
+        
+        if (!res.ok) throw new Error('Network response was not ok');
+        
+        const data = await res.json();
+        
+        if (data[0].Status !== "Success") { 
+          pinMsg("Pincode not found", "error"); 
+          return; 
+        }
+        
+        const offices = data[0].PostOffice || [];
+        let chosen = offices.find(o => o.DeliveryStatus && o.DeliveryStatus.toLowerCase() === "delivery") || offices[0];
+        
+        if (chosen) {
+          const cityText = `${sanitizeInput(chosen.Name)}, ${sanitizeInput(chosen.District)}, ${sanitizeInput(chosen.State)}`;
+          $("city").value = cityText;
+          pinMsg(`Auto-filled: ${cityText}`, "success");
+        } else {
+          pinMsg("No post office found for this pincode", "error");
+        }
+      } catch (error) {
+        if (error.name === 'AbortError') {
+          pinMsg("Request timeout. Please try again.", "error");
+        } else {
+          pinMsg("Error fetching post office data", "error");
+        }
+      }
+    });
+
+    // Security: Enhanced age calculation with validation
+    $("dob").addEventListener("change", () => {
+      const dob = new Date($("dob").value);
+      const today = new Date();
+      
+      // Security: Validate date is not in future
+      if (dob > today) {
+        showMessage("Date of birth cannot be in the future", "error");
+        $("dob").value = "";
+        $("age").value = "";
+        return;
+      }
+      
+      // Security: Validate minimum age (13 years)
+      let age = today.getFullYear() - dob.getFullYear();
+      const m = today.getMonth() - dob.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) age--;
+      
+      if (age < 13) {
+        showMessage("You must be at least 13 years old to register", "error");
+        $("dob").value = "";
+        $("age").value = "";
+        return;
+      }
+      
+      if (age > 120) {
+        showMessage("Please enter a valid date of birth", "error");
+        $("dob").value = "";
+        $("age").value = "";
+        return;
+      }
+      
+      $("age").value = (isFinite(age) && age >= 0) ? age : "";
+    });
+
+    // Security: Enhanced registration with comprehensive validation
+    $("registerForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      // Security: Rate limiting check
+      if (!rateLimit.check()) {
+        showMessage("Too many attempts. Please wait a moment.", "error");
+        return;
+      }
+
+      // Security: CSRF token validation
+      const csrfToken = $("csrfToken").value;
+      if (!validateCSRFToken(csrfToken)) {
+        showMessage("Security validation failed. Please refresh the page.", "error");
+        return;
+      }
+
+      // Form validation with sanitization
+      const name = sanitizeInput($("name").value.trim());
+      const mobile = sanitizeInput($("mobile").value.trim());
+      const email = sanitizeInput($("email").value.trim());
+      const pincode = sanitizeInput($("pincode").value.trim());
+      const dob = $("dob").value;
+      const age = $("age").value.trim();
+      const city = sanitizeInput($("city").value.trim());
+      const address = sanitizeInput($("address").value.trim());
+      const password = $("password").value;
+      const confirmPassword = $("confirmPassword").value;
+
+      // Security: Comprehensive input validation
+      if (!name || name.length < 2) {
+        showMessage("Please enter a valid name", "error");
+        return;
+      }
+
+      if (!validateMobile(mobile)) {
+        showMessage("Please enter a valid 10-digit mobile number", "error");
+        return;
+      }
+
+      if (!validateEmail(email)) {
+        showMessage("Please enter a valid email address", "error");
+        return;
+      }
+
+      if (!/^[1-9][0-9]{5}$/.test(pincode)) {
+        showMessage("Please enter a valid 6-digit pincode", "error");
+        return;
+      }
+
+      if (!dob) {
+        showMessage("Please enter your date of birth", "error");
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        showMessage("❌ Passwords do not match!", "error");
+        return;
+      }
+
+      const { score } = checkPasswordStrength(password);
+      if (score < 3) {
+        showMessage("❌ Password is too weak. Please create a stronger password.", "error");
+        return;
+      }
+
+      try {
+        // Security: Check if user already exists
+        const userRef = doc(db, "users", mobile);
+        const snap = await getDoc(userRef);
+        
+        if (snap.exists()) {
+          showMessage("⚠️ Already registered, redirecting to login...", "warning");
+          setTimeout(() => window.location.href = "login.html", 2000);
+          return;
+        }
+
+        // Security: Hash password before storing
+        const hashedPassword = await hashPassword(password);
+
+        // Security: Store user data with hashed password
+        await setDoc(userRef, { 
+          name,
+          mobile,
+          email: email.toLowerCase(), // Normalize email
+          password: hashedPassword, // Store only the hash
+          pincode,
+          dob,
+          age: parseInt(age),
+          city,
+          address,
+          type: "user", 
+          createdAt: serverTimestamp(),
+          lastUpdated: serverTimestamp()
+        });
+
+        // Security: Clear sensitive data from form
+        $("password").value = "";
+        $("confirmPassword").value = "";
+        $("csrfToken").value = generateCSRFToken(); // Refresh CSRF token
+
+        showMessage("✅ Registration successful! Redirecting...", "success");
+        
+        // Security: Use POST for sensitive data redirect (in production)
+        setTimeout(() => {
+          // Consider using session-based authentication instead of URL parameters
+          window.location.href = `dashboard.html?mobile=${encodeURIComponent(mobile)}`;
+        }, 1500);
+        
+      } catch(err) { 
+        console.error('Registration error:', err);
+        showMessage(`❌ Registration failed. Please try again.`, "error");
+        
+        // Security: Log the error (in production, send to monitoring service)
+        if (err.code) {
+          console.error(`Firebase error: ${err.code} - ${err.message}`);
+        }
+      }
+    });
+
+    // Security: Initialize CSRF token on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      $("csrfToken").value = generateCSRFToken();
+      
+      // Security: Set maximum date for DOB (13 years old minimum)
+      const today = new Date();
+      const maxDob = new Date(today.getFullYear() - 13, today.getMonth(), today.getDate());
+      $("dob").max = maxDob.toISOString().split('T')[0];
+      
+      // Security: Initialize password strength
+      updatePasswordStrength();
+    });
+
+    // Security: Clear sensitive data on page unload
+    window.addEventListener('beforeunload', () => {
+      $("password").value = "";
+      $("confirmPassword").value = "";
+    });
+  </script>
+</body>
+</html>
